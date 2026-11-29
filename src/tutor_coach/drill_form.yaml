@@ -1,0 +1,22 @@
+# The questions a tutor answers in every drill (decision D-5, guided free text).
+# Single source of truth for the app UI, simulated tutors and the human-labelled sample.
+# Rule: wording must shape HOW tutors write, never hint WHAT the answer is —
+# no taxonomy label names or definitions may appear here (see tests/test_drill_form.py).
+version: 1
+questions:
+  - id: mistake
+    text: What did the student get wrong?
+    help: Point to the exact part of the student's answer that is wrong.
+    feeds: context for feedback (not graded)
+  - id: why
+    text: Why do you think they made this mistake — what was going on in their head?
+    help: Explain the cause you believe is behind the answer, specific to this conversation.
+    feeds: error type (diagnosis family)
+  - id: next_step
+    text: What will you do next, and why that approach?
+    help: Describe how you plan to respond and what you want it to achieve.
+    feeds: strategy (S2) and intention (feedback only, D-2)
+  - id: reply
+    text: Your reply to the student
+    help: Write exactly what you would send to the student.
+    feeds: reply quality (S3)

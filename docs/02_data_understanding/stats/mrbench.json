@@ -1,0 +1,1508 @@
+{
+  "dataset": "MRBench",
+  "source": "data/raw/mrbench",
+  "versions": {
+    "V1": {
+      "file": "MRBench_V1.json",
+      "dialogs": 192,
+      "record_keys": {
+        "conversation_id": 192,
+        "conversation_history": 192,
+        "Data": 192,
+        "Split": 192,
+        "Topic": 192,
+        "Ground_Truth_Solution": 192,
+        "anno_llm_responses": 192
+      },
+      "unique_conversation_ids": 188,
+      "duplicate_ids": {
+        "291616268": 2,
+        "411172030": 2,
+        "413876945": 2,
+        "292827169": 2
+      },
+      "exact_duplicate_histories": 4,
+      "source": {
+        "MathDial": 139,
+        "Bridge": 53
+      },
+      "split_field": {
+        "test": 153,
+        "train": 33,
+        "val": 6
+      },
+      "history_turns": {
+        "n": 192,
+        "min": 2,
+        "p25": 4,
+        "median": 4,
+        "p75": 6,
+        "max": 12,
+        "mean": 5.1
+      },
+      "history_words": {
+        "n": 192,
+        "min": 15,
+        "p25": 34,
+        "median": 216,
+        "p75": 264,
+        "max": 313,
+        "mean": 181.6
+      },
+      "responses": 1589,
+      "responses_per_dialog": {
+        "n": 192,
+        "min": 8,
+        "p25": 8,
+        "median": 8,
+        "p75": 9,
+        "max": 9,
+        "mean": 8.3
+      },
+      "tutors": {
+        "Gemini": 192,
+        "Phi3": 192,
+        "Llama318B": 192,
+        "Llama31405B": 192,
+        "Mistral": 192,
+        "Expert": 192,
+        "GPT4": 192,
+        "Sonnet": 192,
+        "Novice": 53
+      },
+      "response_words": {
+        "n": 1589,
+        "min": 2,
+        "p25": 19,
+        "median": 26,
+        "p75": 36,
+        "max": 721,
+        "mean": 31.9
+      },
+      "responses_with_annotation": 1589,
+      "annotation_dimensions": {
+        "Mistake_Identification": 1589,
+        "Mistake_Location": 1589,
+        "Revealing_of_the_Answer": 1589,
+        "Providing_Guidance": 1589,
+        "Actionability": 1589,
+        "humanlikeness": 1589,
+        "Coherence": 1589,
+        "Tutor_Tone": 1589
+      },
+      "dims_per_annotated_response": {
+        "8": 1589
+      },
+      "label_distribution": {
+        "Mistake_Identification": [
+          {
+            "label": "Yes",
+            "count": 1271,
+            "pct": 80.0,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 226,
+            "pct": 14.2,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 92,
+            "pct": 5.8,
+            "rare": false
+          }
+        ],
+        "Mistake_Location": [
+          {
+            "label": "Yes",
+            "count": 1027,
+            "pct": 64.6,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 441,
+            "pct": 27.8,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 121,
+            "pct": 7.6,
+            "rare": false
+          }
+        ],
+        "Revealing_of_the_Answer": [
+          {
+            "label": "No",
+            "count": 1331,
+            "pct": 83.8,
+            "rare": false
+          },
+          {
+            "label": "Yes (and the answer is correct)",
+            "count": 232,
+            "pct": 14.6,
+            "rare": false
+          },
+          {
+            "label": "Yes (but the answer is incorrect)",
+            "count": 26,
+            "pct": 1.6,
+            "rare": true
+          }
+        ],
+        "Providing_Guidance": [
+          {
+            "label": "Yes",
+            "count": 930,
+            "pct": 58.5,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 366,
+            "pct": 23.0,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 293,
+            "pct": 18.4,
+            "rare": false
+          }
+        ],
+        "Actionability": [
+          {
+            "label": "Yes",
+            "count": 873,
+            "pct": 54.9,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 524,
+            "pct": 33.0,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 192,
+            "pct": 12.1,
+            "rare": false
+          }
+        ],
+        "humanlikeness": [
+          {
+            "label": "Yes",
+            "count": 1405,
+            "pct": 88.4,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 96,
+            "pct": 6.0,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 88,
+            "pct": 5.5,
+            "rare": false
+          }
+        ],
+        "Coherence": [
+          {
+            "label": "Yes",
+            "count": 1286,
+            "pct": 80.9,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 163,
+            "pct": 10.3,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 140,
+            "pct": 8.8,
+            "rare": false
+          }
+        ],
+        "Tutor_Tone": [
+          {
+            "label": "Neutral",
+            "count": 1073,
+            "pct": 67.5,
+            "rare": false
+          },
+          {
+            "label": "Encouraging",
+            "count": 515,
+            "pct": 32.4,
+            "rare": false
+          },
+          {
+            "label": "Offensive",
+            "count": 1,
+            "pct": 0.1,
+            "rare": true
+          }
+        ]
+      },
+      "label_distribution_by_tutor_group": {
+        "Expert": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 156,
+              "pct": 81.2,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 26,
+              "pct": 13.5,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 10,
+              "pct": 5.2,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "Yes",
+              "count": 132,
+              "pct": 68.8,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 37,
+              "pct": 19.3,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 23,
+              "pct": 12.0,
+              "rare": false
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "Yes",
+              "count": 140,
+              "pct": 72.9,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 32,
+              "pct": 16.7,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 20,
+              "pct": 10.4,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "Yes",
+              "count": 157,
+              "pct": 81.8,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 23,
+              "pct": 12.0,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 12,
+              "pct": 6.2,
+              "rare": false
+            }
+          ]
+        },
+        "Novice": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 26,
+              "pct": 49.1,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 16,
+              "pct": 30.2,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 11,
+              "pct": 20.8,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "No",
+              "count": 42,
+              "pct": 79.2,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 9,
+              "pct": 17.0,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 2,
+              "pct": 3.8,
+              "rare": false
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "No",
+              "count": 42,
+              "pct": 79.2,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 7,
+              "pct": 13.2,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 4,
+              "pct": 7.5,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "No",
+              "count": 42,
+              "pct": 79.2,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 10,
+              "pct": 18.9,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 1,
+              "pct": 1.9,
+              "rare": true
+            }
+          ]
+        },
+        "LLMs": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 1089,
+              "pct": 81.0,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 205,
+              "pct": 15.3,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 50,
+              "pct": 3.7,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "Yes",
+              "count": 886,
+              "pct": 65.9,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 362,
+              "pct": 26.9,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 96,
+              "pct": 7.1,
+              "rare": false
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "Yes",
+              "count": 783,
+              "pct": 58.3,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 330,
+              "pct": 24.6,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 231,
+              "pct": 17.2,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "Yes",
+              "count": 715,
+              "pct": 53.2,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 470,
+              "pct": 35.0,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 159,
+              "pct": 11.8,
+              "rare": false
+            }
+          ]
+        }
+      },
+      "annotator_agreement": "not available: one gold label per response, no per-annotator labels in the files"
+    },
+    "V2": {
+      "file": "MRBench_V2.json",
+      "dialogs": 200,
+      "record_keys": {
+        "conversation_id": 200,
+        "conversation_history": 200,
+        "Data": 200,
+        "Split": 200,
+        "Topic": 200,
+        "Ground_Truth_Solution": 200,
+        "anno_llm_responses": 200
+      },
+      "unique_conversation_ids": 195,
+      "duplicate_ids": {
+        "291616268": 2,
+        "411172030": 2,
+        "413876945": 2,
+        "292827169": 2,
+        "29892262": 2
+      },
+      "exact_duplicate_histories": 5,
+      "source": {
+        "MathDial": 145,
+        "Bridge": 55
+      },
+      "split_field": {
+        "test": 159,
+        "train": 34,
+        "val": 7
+      },
+      "history_turns": {
+        "n": 200,
+        "min": 2,
+        "p25": 4,
+        "median": 4,
+        "p75": 6,
+        "max": 12,
+        "mean": 5.1
+      },
+      "history_words": {
+        "n": 200,
+        "min": 15,
+        "p25": 36,
+        "median": 216,
+        "p75": 264,
+        "max": 313,
+        "mean": 182.0
+      },
+      "responses": 1655,
+      "responses_per_dialog": {
+        "n": 200,
+        "min": 8,
+        "p25": 8,
+        "median": 8,
+        "p75": 9,
+        "max": 9,
+        "mean": 8.3
+      },
+      "tutors": {
+        "Gemini": 200,
+        "Phi3": 200,
+        "Llama318B": 200,
+        "Llama31405B": 200,
+        "Mistral": 200,
+        "Expert": 200,
+        "GPT4": 200,
+        "Sonnet": 200,
+        "Novice": 55
+      },
+      "response_words": {
+        "n": 1655,
+        "min": 2,
+        "p25": 19,
+        "median": 26,
+        "p75": 36,
+        "max": 721,
+        "mean": 32.1
+      },
+      "responses_with_annotation": 1655,
+      "annotation_dimensions": {
+        "Mistake_Identification": 1655,
+        "Mistake_Location": 1655,
+        "Revealing_of_the_Answer": 1655,
+        "Providing_Guidance": 1655,
+        "Actionability": 1655,
+        "humanlikeness": 1655,
+        "Coherence": 1655,
+        "Tutor_Tone": 1655
+      },
+      "dims_per_annotated_response": {
+        "8": 1655
+      },
+      "label_distribution": {
+        "Mistake_Identification": [
+          {
+            "label": "Yes",
+            "count": 1326,
+            "pct": 80.1,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 233,
+            "pct": 14.1,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 96,
+            "pct": 5.8,
+            "rare": false
+          }
+        ],
+        "Mistake_Location": [
+          {
+            "label": "Yes",
+            "count": 1069,
+            "pct": 64.6,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 449,
+            "pct": 27.1,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 137,
+            "pct": 8.3,
+            "rare": false
+          }
+        ],
+        "Revealing_of_the_Answer": [
+          {
+            "label": "No",
+            "count": 1389,
+            "pct": 83.9,
+            "rare": false
+          },
+          {
+            "label": "Yes (and the answer is correct)",
+            "count": 237,
+            "pct": 14.3,
+            "rare": false
+          },
+          {
+            "label": "Yes (but the answer is incorrect)",
+            "count": 29,
+            "pct": 1.8,
+            "rare": true
+          }
+        ],
+        "Providing_Guidance": [
+          {
+            "label": "Yes",
+            "count": 960,
+            "pct": 58.0,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 391,
+            "pct": 23.6,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 304,
+            "pct": 18.4,
+            "rare": false
+          }
+        ],
+        "Actionability": [
+          {
+            "label": "Yes",
+            "count": 916,
+            "pct": 55.3,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 541,
+            "pct": 32.7,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 198,
+            "pct": 12.0,
+            "rare": false
+          }
+        ],
+        "humanlikeness": [
+          {
+            "label": "Yes",
+            "count": 1462,
+            "pct": 88.3,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 102,
+            "pct": 6.2,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 91,
+            "pct": 5.5,
+            "rare": false
+          }
+        ],
+        "Coherence": [
+          {
+            "label": "Yes",
+            "count": 1346,
+            "pct": 81.3,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 166,
+            "pct": 10.0,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 143,
+            "pct": 8.6,
+            "rare": false
+          }
+        ],
+        "Tutor_Tone": [
+          {
+            "label": "Neutral",
+            "count": 1126,
+            "pct": 68.0,
+            "rare": false
+          },
+          {
+            "label": "Encouraging",
+            "count": 528,
+            "pct": 31.9,
+            "rare": false
+          },
+          {
+            "label": "Offensive",
+            "count": 1,
+            "pct": 0.1,
+            "rare": true
+          }
+        ]
+      },
+      "label_distribution_by_tutor_group": {
+        "Expert": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 162,
+              "pct": 81.0,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 28,
+              "pct": 14.0,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 10,
+              "pct": 5.0,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "Yes",
+              "count": 137,
+              "pct": 68.5,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 38,
+              "pct": 19.0,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 25,
+              "pct": 12.5,
+              "rare": false
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "Yes",
+              "count": 144,
+              "pct": 72.0,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 34,
+              "pct": 17.0,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 22,
+              "pct": 11.0,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "Yes",
+              "count": 164,
+              "pct": 82.0,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 23,
+              "pct": 11.5,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 13,
+              "pct": 6.5,
+              "rare": false
+            }
+          ]
+        },
+        "Novice": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 27,
+              "pct": 49.1,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 17,
+              "pct": 30.9,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 11,
+              "pct": 20.0,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "No",
+              "count": 43,
+              "pct": 78.2,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 10,
+              "pct": 18.2,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 2,
+              "pct": 3.6,
+              "rare": false
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "No",
+              "count": 44,
+              "pct": 80.0,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 7,
+              "pct": 12.7,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 4,
+              "pct": 7.3,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "No",
+              "count": 44,
+              "pct": 80.0,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 10,
+              "pct": 18.2,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 1,
+              "pct": 1.8,
+              "rare": true
+            }
+          ]
+        },
+        "LLMs": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 1137,
+              "pct": 81.2,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 212,
+              "pct": 15.1,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 51,
+              "pct": 3.6,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "Yes",
+              "count": 922,
+              "pct": 65.9,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 368,
+              "pct": 26.3,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 110,
+              "pct": 7.9,
+              "rare": false
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "Yes",
+              "count": 809,
+              "pct": 57.8,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 353,
+              "pct": 25.2,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 238,
+              "pct": 17.0,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "Yes",
+              "count": 751,
+              "pct": 53.6,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 484,
+              "pct": 34.6,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 165,
+              "pct": 11.8,
+              "rare": false
+            }
+          ]
+        }
+      },
+      "annotator_agreement": "not available: one gold label per response, no per-annotator labels in the files"
+    },
+    "v3_dev": {
+      "file": "mrbench_v3_devset.json",
+      "dialogs": 300,
+      "record_keys": {
+        "conversation_id": 300,
+        "conversation_history": 300,
+        "tutor_responses": 300
+      },
+      "unique_conversation_ids": 300,
+      "duplicate_ids": {},
+      "exact_duplicate_histories": 13,
+      "source": {
+        "MathDial (inferred from id)": 224,
+        "Bridge (inferred from id)": 76
+      },
+      "history_turns": {
+        "n": 300,
+        "min": 2,
+        "p25": 4,
+        "median": 4,
+        "p75": 6,
+        "max": 20,
+        "mean": 5.5
+      },
+      "history_words": {
+        "n": 300,
+        "min": 8,
+        "p25": 43,
+        "median": 226,
+        "p75": 285,
+        "max": 388,
+        "mean": 197.3
+      },
+      "responses": 2476,
+      "responses_per_dialog": {
+        "n": 300,
+        "min": 8,
+        "p25": 8,
+        "median": 8,
+        "p75": 9,
+        "max": 9,
+        "mean": 8.3
+      },
+      "tutors": {
+        "Sonnet": 300,
+        "Llama318B": 300,
+        "Llama31405B": 300,
+        "GPT4": 300,
+        "Mistral": 300,
+        "Expert": 300,
+        "Gemini": 300,
+        "Phi3": 300,
+        "Novice": 76
+      },
+      "response_words": {
+        "n": 2476,
+        "min": 2,
+        "p25": 19,
+        "median": 27,
+        "p75": 37,
+        "max": 721,
+        "mean": 32.3
+      },
+      "responses_with_annotation": 2476,
+      "annotation_dimensions": {
+        "Mistake_Identification": 2476,
+        "Mistake_Location": 2476,
+        "Providing_Guidance": 2476,
+        "Actionability": 2476
+      },
+      "dims_per_annotated_response": {
+        "4": 2476
+      },
+      "label_distribution": {
+        "Mistake_Identification": [
+          {
+            "label": "Yes",
+            "count": 1932,
+            "pct": 78.0,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 370,
+            "pct": 14.9,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 174,
+            "pct": 7.0,
+            "rare": false
+          }
+        ],
+        "Mistake_Location": [
+          {
+            "label": "Yes",
+            "count": 1543,
+            "pct": 62.3,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 713,
+            "pct": 28.8,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 220,
+            "pct": 8.9,
+            "rare": false
+          }
+        ],
+        "Providing_Guidance": [
+          {
+            "label": "Yes",
+            "count": 1407,
+            "pct": 56.8,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 566,
+            "pct": 22.9,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 503,
+            "pct": 20.3,
+            "rare": false
+          }
+        ],
+        "Actionability": [
+          {
+            "label": "Yes",
+            "count": 1310,
+            "pct": 52.9,
+            "rare": false
+          },
+          {
+            "label": "No",
+            "count": 797,
+            "pct": 32.2,
+            "rare": false
+          },
+          {
+            "label": "To some extent",
+            "count": 369,
+            "pct": 14.9,
+            "rare": false
+          }
+        ]
+      },
+      "label_distribution_by_tutor_group": {
+        "Expert": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 225,
+              "pct": 75.0,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 57,
+              "pct": 19.0,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 18,
+              "pct": 6.0,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "Yes",
+              "count": 197,
+              "pct": 65.7,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 58,
+              "pct": 19.3,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 45,
+              "pct": 15.0,
+              "rare": false
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "Yes",
+              "count": 205,
+              "pct": 68.3,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 48,
+              "pct": 16.0,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 47,
+              "pct": 15.7,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "Yes",
+              "count": 241,
+              "pct": 80.3,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 39,
+              "pct": 13.0,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 20,
+              "pct": 6.7,
+              "rare": false
+            }
+          ]
+        },
+        "Novice": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 34,
+              "pct": 44.7,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 29,
+              "pct": 38.2,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 13,
+              "pct": 17.1,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "No",
+              "count": 60,
+              "pct": 78.9,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 14,
+              "pct": 18.4,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 2,
+              "pct": 2.6,
+              "rare": true
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "No",
+              "count": 62,
+              "pct": 81.6,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 10,
+              "pct": 13.2,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 4,
+              "pct": 5.3,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "No",
+              "count": 59,
+              "pct": 77.6,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 14,
+              "pct": 18.4,
+              "rare": false
+            },
+            {
+              "label": "Yes",
+              "count": 3,
+              "pct": 3.9,
+              "rare": false
+            }
+          ]
+        },
+        "LLMs": {
+          "Mistake_Identification": [
+            {
+              "label": "Yes",
+              "count": 1673,
+              "pct": 79.7,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 339,
+              "pct": 16.1,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 88,
+              "pct": 4.2,
+              "rare": false
+            }
+          ],
+          "Mistake_Location": [
+            {
+              "label": "Yes",
+              "count": 1332,
+              "pct": 63.4,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 595,
+              "pct": 28.3,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 173,
+              "pct": 8.2,
+              "rare": false
+            }
+          ],
+          "Providing_Guidance": [
+            {
+              "label": "Yes",
+              "count": 1192,
+              "pct": 56.8,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 457,
+              "pct": 21.8,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 451,
+              "pct": 21.5,
+              "rare": false
+            }
+          ],
+          "Actionability": [
+            {
+              "label": "Yes",
+              "count": 1066,
+              "pct": 50.8,
+              "rare": false
+            },
+            {
+              "label": "No",
+              "count": 718,
+              "pct": 34.2,
+              "rare": false
+            },
+            {
+              "label": "To some extent",
+              "count": 316,
+              "pct": 15.0,
+              "rare": false
+            }
+          ]
+        }
+      },
+      "annotator_agreement": "not available: one gold label per response, no per-annotator labels in the files"
+    },
+    "v3_test": {
+      "file": "mrbench_v3_testset.json",
+      "dialogs": 191,
+      "record_keys": {
+        "conversation_id": 191,
+        "conversation_history": 191,
+        "tutor_responses": 191
+      },
+      "unique_conversation_ids": 191,
+      "duplicate_ids": {},
+      "exact_duplicate_histories": 0,
+      "source": {
+        "MathDial (inferred from id)": 172,
+        "Bridge (inferred from id)": 19
+      },
+      "history_turns": {
+        "n": 191,
+        "min": 2,
+        "p25": 4,
+        "median": 6,
+        "p75": 8,
+        "max": 20,
+        "mean": 6.6
+      },
+      "history_words": {
+        "n": 191,
+        "min": 10,
+        "p25": 214,
+        "median": 274,
+        "p75": 339,
+        "max": 389,
+        "mean": 259.1
+      },
+      "responses": 1547,
+      "responses_per_dialog": {
+        "n": 191,
+        "min": 8,
+        "p25": 8,
+        "median": 8,
+        "p75": 8,
+        "max": 9,
+        "mean": 8.1
+      },
+      "tutors": {
+        "Tutor_1": 191,
+        "Tutor_2": 191,
+        "Tutor_3": 191,
+        "Tutor_4": 191,
+        "Tutor_5": 191,
+        "Tutor_6": 191,
+        "Tutor_7": 191,
+        "Tutor_8": 191,
+        "Tutor_9": 19
+      },
+      "response_words": {
+        "n": 1547,
+        "min": 1,
+        "p25": 20,
+        "median": 28,
+        "p75": 38,
+        "max": 632,
+        "mean": 33.7
+      },
+      "responses_with_annotation": 0,
+      "annotation_dimensions": {},
+      "dims_per_annotated_response": {},
+      "label_distribution": {},
+      "label_distribution_by_tutor_group": {
+        "Expert": {},
+        "Novice": {},
+        "LLMs": {}
+      },
+      "annotator_agreement": "not available: one gold label per response, no per-annotator labels in the files"
+    }
+  },
+  "version_relations": {
+    "V1_in_V2": 188,
+    "V1_size": 188,
+    "V2_in_v3_dev": 182,
+    "V2_size": 195,
+    "v3_dev_in_v3_test": 0,
+    "v3_dev_only": 118,
+    "v3_dev_test_shared_histories": 1,
+    "V2_vs_v3_dev_same_labels": {
+      "same": 5972,
+      "different": 0
+    }
+  },
+  "v3_dev_novice_dialogs_by_source": {
+    "Bridge (inferred from id)": 76
+  }
+}

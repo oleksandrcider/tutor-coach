@@ -1,0 +1,37 @@
+{
+  "run_id": "s1_dev_v2",
+  "generator_model": "claude-haiku-5-5",
+  "prompt_version": "simulated_tutor/v2",
+  "split": "dev",
+  "personas": 15,
+  "answers": 300,
+  "injected": 77,
+  "injected_by_reason": {
+    "top_weakness": 37,
+    "secondary_weakness": 6,
+    "base_rate": 34
+  },
+  "seeds": {
+    "P01": 101,
+    "P02": 102,
+    "P03": 103,
+    "P04": 104,
+    "P05": 105,
+    "P06": 106,
+    "P07": 107,
+    "P08": 108,
+    "P09": 109,
+    "P10": 110,
+    "P11": 111,
+    "P12": 112,
+    "P13": 113,
+    "P14": 114,
+    "P15": 115
+  },
+  "new_api_cost_usd": 0.0655,
+  "cached_calls": 8,
+  "input_tokens": 291017,
+  "output_tokens": 76257,
+  "seconds": 132.5,
+  "graders_must_not_use_model": "claude-haiku-5-5"
+}

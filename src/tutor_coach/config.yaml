@@ -1,0 +1,10 @@
+# Model ids per role. Never hard-code model ids elsewhere (AGENTS.md).
+# Component models are chosen in phase 4.1 by measured comparison on dev.
+models:
+  simulator: claude-haiku-5-5   # simulated tutors: a different tier from the graders (04_project_plan.md)
+
+# USD per 1M tokens, for cost logging (Anthropic published rates, checked 2026-11-29)
+prices:
+  claude-haiku-5-5: {input: 0.10, output: 0.50}
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}
+  claude-opus-5-5: {input: 4.00, output: 20.00}

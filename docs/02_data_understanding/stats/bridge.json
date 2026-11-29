@@ -1,0 +1,1749 @@
+{
+  "dataset": "BRIDGE",
+  "source": "data/raw/bridge",
+  "rows_per_split": {
+    "train": 419,
+    "validation": 71,
+    "test": 210
+  },
+  "rows_total": 700,
+  "unique_c_id": 459,
+  "duplicate_c_id": {
+    "4110653_19": 2,
+    "2950057_118": 2,
+    "2928616_65": 2,
+    "4055603_103": 2,
+    "2916421_82": 2,
+    "6172033_30": 2,
+    "4110653_56": 2,
+    "2989417_116": 2,
+    "2928581_83": 2,
+    "4055603_31": 2,
+    "4273168_71": 2,
+    "2950026_44": 2,
+    "4293213_83": 2,
+    "4251976_20": 2,
+    "2928098_8": 2,
+    "6136357_63": 2,
+    "4294482_65": 2,
+    "6136394_57": 2,
+    "2928128_44": 2,
+    "2570448_42": 2,
+    "4055585_10": 2,
+    "2898670_27": 2,
+    "2949308_17": 2,
+    "2928732_9": 2,
+    "2916359_55": 2,
+    "6165932_16": 2,
+    "4289415_22": 2,
+    "6206815_65": 2,
+    "2928616_32": 2,
+    "2979259_24": 2,
+    "2980322_125": 2,
+    "2949261_68": 2,
+    "4134665_64": 2,
+    "2949283_58": 2,
+    "6166533_40": 2,
+    "2950391_35": 2,
+    "2895004_27": 2,
+    "2928821_58": 2,
+    "4104703_80": 2,
+    "2949335_49": 2,
+    "6163970_92": 2,
+    "6165902_95": 2,
+    "2963999_25": 2,
+    "2898666_60": 2,
+    "2963623_41": 2,
+    "4056213_24": 2,
+    "2850525_35": 2,
+    "2927490_31": 2,
+    "2979598_73": 2,
+    "6142712_45": 2,
+    "6137290_63": 2,
+    "4109111_15": 2,
+    "2980373_13": 2,
+    "2856156_34": 2,
+    "4106180_65": 2,
+    "3978685_37": 2,
+    "6136439_9": 2,
+    "2928067_33": 2,
+    "2990115_85": 2,
+    "4014122_28": 2,
+    "2964109_39": 2,
+    "4104715_98": 2,
+    "4134665_71": 2,
+    "2898670_114": 2,
+    "2928821_90": 2,
+    "4250127_28": 2,
+    "4104575_59": 2,
+    "2901019_23": 2,
+    "2990115_54": 2,
+    "4233171_67": 2,
+    "4296295_38": 2,
+    "2962517_47": 2,
+    "2900612_47": 2,
+    "4294482_89": 2,
+    "2951125_93": 2,
+    "2895106_109": 2,
+    "2927541_87": 2,
+    "2894783_32": 2,
+    "2895097_49": 2,
+    "6166071_74": 2,
+    "6321506_9": 2,
+    "2950057_78": 2,
+    "4052914_18": 2,
+    "2927785_18": 2,
+    "6165056_23": 2,
+    "2976728_100": 2,
+    "6404710_15": 2,
+    "2916162_68": 2,
+    "4111481_50": 2,
+    "6165975_60": 2,
+    "2982313_60": 2,
+    "6377203_37": 2,
+    "6207818_58": 2,
+    "6166666_21": 2,
+    "2928562_46": 2,
+    "2900864_55": 2,
+    "2949295_112": 2,
+    "6348306_57": 2,
+    "2580534_104": 2,
+    "6134311_9": 2,
+    "2948958_72": 2,
+    "4111720_30": 2,
+    "2948958_54": 2,
+    "2949305_37": 2,
+    "4261380_15": 2,
+    "6136668_18": 2,
+    "2963625_147": 2,
+    "6377147_120": 2,
+    "6263315_123": 2,
+    "2928271_69": 2,
+    "4250131_63": 2,
+    "4106600_32": 2,
+    "2898670_106": 2,
+    "2949298_23": 2,
+    "2939723_40": 2,
+    "2948932_5": 2,
+    "2949298_58": 2,
+    "2948543_44": 2,
+    "4251632_39": 2,
+    "6321463_47": 2,
+    "4104715_77": 2,
+    "2928616_51": 2,
+    "4258634_19": 2,
+    "4295637_66": 2,
+    "6348701_103": 2,
+    "2964114_96": 2,
+    "2928211_32": 2,
+    "4106180_79": 2,
+    "2916172_42": 2,
+    "4288776_44": 2,
+    "4055603_15": 2,
+    "2939739_66": 2,
+    "4012844_44": 2,
+    "6383453_36": 2,
+    "4014122_51": 2,
+    "2989508_51": 2,
+    "6321463_13": 2,
+    "2963388_49": 2,
+    "4111720_8": 2,
+    "6345758_104": 2,
+    "4256694_6": 2,
+    "2894845_58": 2,
+    "2928505_92": 2,
+    "2879185_27": 2,
+    "6165898_51": 2,
+    "2989508_39": 2,
+    "4016227_17": 2,
+    "2580534_34": 2,
+    "4111720_63": 2,
+    "4288819_9": 2,
+    "4012809_66": 2,
+    "2928581_76": 2,
+    "6165056_65": 2,
+    "2963668_44": 2,
+    "2939758_51": 2,
+    "2951109_58": 2,
+    "6136403_46": 2,
+    "4274213_164": 2,
+    "2856167_18": 2,
+    "2963654_50": 2,
+    "4055603_45": 2,
+    "2949295_131": 2,
+    "2928525_123": 2,
+    "2989226_2": 2,
+    "6166532_25": 2,
+    "2979950_101": 2,
+    "2979941_57": 2,
+    "4111828_8": 2,
+    "2939685_28": 2,
+    "6377203_25": 2,
+    "2856167_175": 2,
+    "2950113_51": 2,
+    "2879218_70": 2,
+    "2939739_38": 2,
+    "2928165_103": 2,
+    "2950893_9": 2,
+    "2939723_30": 2,
+    "4105122_38": 2,
+    "4141276_34": 2,
+    "2963625_105": 2,
+    "4017173_67": 2,
+    "6187673_16": 2,
+    "6329091_31": 2,
+    "2949365_49": 2,
+    "4169950_31": 2,
+    "2939739_29": 2,
+    "2951129_14": 2,
+    "2963009_28": 2,
+    "4169995_30": 2,
+    "2856167_86": 2,
+    "6348278_24": 2,
+    "2948565_53": 2,
+    "2950026_38": 2,
+    "4145096_55": 2,
+    "6165060_89": 2,
+    "2963625_76": 2,
+    "4139067_72": 2,
+    "4144916_113": 2,
+    "4257656_59": 2,
+    "6136668_14": 2,
+    "6315993_39": 2,
+    "4294755_60": 2,
+    "6404706_41": 2,
+    "2962429_51": 2,
+    "2915969_42": 2,
+    "4247191_37": 2,
+    "4290454_38": 2,
+    "2927561_29": 2,
+    "2928562_34": 2,
+    "6377795_12": 2,
+    "6321465_41": 2,
+    "4113439_21": 2,
+    "2963625_14": 2,
+    "4110653_70": 2,
+    "4114606_89": 2,
+    "4054746_7": 2,
+    "3981486_67": 2,
+    "4079053_56": 2,
+    "6166109_24": 2,
+    "6136453_42": 2,
+    "2894869_50": 2,
+    "4250131_122": 2,
+    "4055570_209": 2,
+    "4138769_45": 2,
+    "2898671_110": 2,
+    "6206901_52": 2,
+    "4055638_29": 2,
+    "6166650_63": 2,
+    "6165036_15": 2,
+    "6404710_95": 2,
+    "2979950_43": 2,
+    "2928092_30": 2,
+    "4078014_39": 2,
+    "2915943_61": 2,
+    "2928499_27": 2,
+    "2951125_71": 2,
+    "2928821_50": 2,
+    "4014119_8": 2,
+    "6321382_83": 2,
+    "2900983_52": 2,
+    "4296261_23": 2
+  },
+  "sessions": {
+    "unique_sessions": 383,
+    "items_per_session": {
+      "n": 383,
+      "min": 1,
+      "p25": 1,
+      "median": 2,
+      "p75": 2,
+      "max": 8,
+      "mean": 1.8
+    },
+    "sessions_with_multiple_items": 222,
+    "sessions_spanning_splits": 131,
+    "items_in_sessions_spanning_splits": 344
+  },
+  "fields": [
+    "c_h",
+    "c_id",
+    "c_r",
+    "c_r_",
+    "c_revision",
+    "e",
+    "lesson_topic",
+    "z_what",
+    "z_why"
+  ],
+  "empty_per_field": {
+    "c_h": 0,
+    "c_id": 0,
+    "c_r": 0,
+    "c_r_": 0,
+    "c_revision": 0,
+    "e": 0,
+    "lesson_topic": 0,
+    "z_what": 0,
+    "z_why": 0
+  },
+  "lengths": {
+    "c_h_turns": {
+      "n": 700,
+      "min": 4,
+      "p25": 4,
+      "median": 4,
+      "p75": 4,
+      "max": 4,
+      "mean": 4.0
+    },
+    "c_h_words": {
+      "n": 700,
+      "min": 8,
+      "p25": 19,
+      "median": 24,
+      "p75": 29,
+      "max": 62,
+      "mean": 24.9
+    },
+    "c_r_turns": {
+      "n": 700,
+      "min": 1,
+      "p25": 2,
+      "median": 3,
+      "p75": 4,
+      "max": 6,
+      "mean": 3.0
+    },
+    "c_r__turns": {
+      "n": 700,
+      "min": 1,
+      "p25": 1,
+      "median": 1,
+      "p75": 1,
+      "max": 4,
+      "mean": 1.2
+    },
+    "c_r__words": {
+      "n": 700,
+      "min": 2,
+      "p25": 12,
+      "median": 17,
+      "p75": 25,
+      "max": 81,
+      "mean": 19.8
+    }
+  },
+  "last_c_h_turn_by": {
+    "student": 700
+  },
+  "labels": {
+    "e": {
+      "meaning": "error type",
+      "canonical_vs_free_text": {
+        "canonical": 644,
+        "free_text": 56
+      },
+      "canonical_distribution": [
+        {
+          "label": "guess",
+          "count": 239,
+          "pct": 37.1,
+          "rare": false
+        },
+        {
+          "label": "right-idea",
+          "count": 129,
+          "pct": 20.0,
+          "rare": false
+        },
+        {
+          "label": "diagnose",
+          "count": 128,
+          "pct": 19.9,
+          "rare": false
+        },
+        {
+          "label": "careless",
+          "count": 55,
+          "pct": 8.5,
+          "rare": false
+        },
+        {
+          "label": "imprecise",
+          "count": 48,
+          "pct": 7.5,
+          "rare": false
+        },
+        {
+          "label": "misinterpret",
+          "count": 45,
+          "pct": 7.0,
+          "rare": false
+        }
+      ],
+      "canonical_distribution_by_split": {
+        "train": [
+          {
+            "label": "guess",
+            "count": 152,
+            "pct": 39.3,
+            "rare": false
+          },
+          {
+            "label": "right-idea",
+            "count": 78,
+            "pct": 20.2,
+            "rare": false
+          },
+          {
+            "label": "diagnose",
+            "count": 76,
+            "pct": 19.6,
+            "rare": false
+          },
+          {
+            "label": "careless",
+            "count": 29,
+            "pct": 7.5,
+            "rare": false
+          },
+          {
+            "label": "misinterpret",
+            "count": 26,
+            "pct": 6.7,
+            "rare": false
+          },
+          {
+            "label": "imprecise",
+            "count": 26,
+            "pct": 6.7,
+            "rare": false
+          }
+        ],
+        "validation": [
+          {
+            "label": "guess",
+            "count": 25,
+            "pct": 37.3,
+            "rare": false
+          },
+          {
+            "label": "right-idea",
+            "count": 15,
+            "pct": 22.4,
+            "rare": false
+          },
+          {
+            "label": "diagnose",
+            "count": 15,
+            "pct": 22.4,
+            "rare": false
+          },
+          {
+            "label": "imprecise",
+            "count": 5,
+            "pct": 7.5,
+            "rare": false
+          },
+          {
+            "label": "misinterpret",
+            "count": 4,
+            "pct": 6.0,
+            "rare": false
+          },
+          {
+            "label": "careless",
+            "count": 3,
+            "pct": 4.5,
+            "rare": false
+          }
+        ],
+        "test": [
+          {
+            "label": "guess",
+            "count": 62,
+            "pct": 32.6,
+            "rare": false
+          },
+          {
+            "label": "diagnose",
+            "count": 37,
+            "pct": 19.5,
+            "rare": false
+          },
+          {
+            "label": "right-idea",
+            "count": 36,
+            "pct": 18.9,
+            "rare": false
+          },
+          {
+            "label": "careless",
+            "count": 23,
+            "pct": 12.1,
+            "rare": false
+          },
+          {
+            "label": "imprecise",
+            "count": 17,
+            "pct": 8.9,
+            "rare": false
+          },
+          {
+            "label": "misinterpret",
+            "count": 15,
+            "pct": 7.9,
+            "rare": false
+          }
+        ]
+      },
+      "free_text_values": {
+        "The student did not make a mistake.": 5,
+        "End session": 4,
+        "It doesn't seem like the student made a mistake.": 3,
+        "no error": 2,
+        "The student did not make an error.": 2,
+        "Student unresponsive": 1,
+        "The student did not make a mistake. Rather, he was telling the tutor that he now understands.": 1,
+        "student stopped responding": 1,
+        "Student did not make a mistake, but also does not seem to be answering": 1,
+        "student is not wrong": 1,
+        "Ending session": 1,
+        "Student answered question": 1,
+        "Student did not make a mistake.": 1,
+        "Student did not make a mistake": 1,
+        "student is ending the session": 1,
+        "Student ready to end session.": 1,
+        "The student did not make a mistake. The student just said that he wasn't at the computer.": 1,
+        "Student is correct\n": 1,
+        "No mistake, student is just ending the session.": 1,
+        "End session.": 1,
+        "Correct Answer": 1,
+        "It seems like the student is reluctant to answer and wants to ends the session. Does not seem like the student made mistake though.": 1,
+        "The student did not make a mistake in this given segment.": 1,
+        "Answered in another language": 1,
+        "Student did not make a mistake or have a misconception.": 1,
+        "student stops responding": 1,
+        "The student has not made a mistake yet - in fact, I am pretty sure it was the tutor who made the mistake. The tutor said \"the exponent would be 10^4\", when I'm pretty sure the exponent is just 4. Maybe that's why the student only \"kinda\" gets it.": 1,
+        "The student did not make a mistake and the tutor did not indicate that the student had made a mistake. Maybe the word \"effort\" was mistakenly flagged as the tutor indicating  the student had made a mistake.": 1,
+        "No mistake!": 1,
+        "Student ending session\n": 1,
+        "End session\n": 1,
+        "The student didn't make a mistake. I don't know whether the tutor is acknowledging the student's response as a mistake because sometimes the tutor would give +3 points for a correct answer and +1 for an incorrect answer. I'm not sure if that's for all tutors or only some tutors.": 1,
+        "unrelated to content, but student answered question": 1,
+        "The tutor is incorrect and the student has the correct response.": 1,
+        "I don't see that the student made an error": 1,
+        "The tutor made a slight mistake in his explanation. He says \"We need to subtract 24 from 15\" which means 15 - 24 but then asks for 24 - 15. This could have confused the student.": 1,
+        "Student did not make a mistake. Possible that the student did make a mistake earlier and the tutor was explaining why the student's answer was incorrect.": 1,
+        "tutor didn't ask for answer": 1,
+        "Student needs to go": 1,
+        "The student did not make an error": 1,
+        "The student did not make a mistake, and I don't think the tutor indicated that the student made a mistake. I think the \"Great effort\" was mistakenly flagged as the tutor indicating that the student made a mistake.": 1,
+        "I think the student did get the correct answer. I don't know for sure based on the context.": 1,
+        "Student answered question ": 1,
+        "Student understands\n": 1,
+        "The student did not make a mistake. The student was telling the tutor that there was nothing more the tutor could help with today.": 1
+      },
+      "free_text_categories": {
+        "other": 4,
+        "session_logistics": 17,
+        "no_mistake": 35
+      }
+    },
+    "z_what": {
+      "meaning": "strategy",
+      "canonical_vs_free_text": {
+        "canonical": 660,
+        "free_text": 40
+      },
+      "canonical_distribution": [
+        {
+          "label": "ask_question",
+          "count": 212,
+          "pct": 32.1,
+          "rare": false
+        },
+        {
+          "label": "explain_concept",
+          "count": 137,
+          "pct": 20.8,
+          "rare": false
+        },
+        {
+          "label": "provide_hint",
+          "count": 63,
+          "pct": 9.5,
+          "rare": false
+        },
+        {
+          "label": "provide_strategy",
+          "count": 56,
+          "pct": 8.5,
+          "rare": false
+        },
+        {
+          "label": "provide_correction",
+          "count": 41,
+          "pct": 6.2,
+          "rare": false
+        },
+        {
+          "label": "provide_similar_problem",
+          "count": 38,
+          "pct": 5.8,
+          "rare": false
+        },
+        {
+          "label": "simplify_question",
+          "count": 38,
+          "pct": 5.8,
+          "rare": false
+        },
+        {
+          "label": "affirm_correct_answer",
+          "count": 31,
+          "pct": 4.7,
+          "rare": false
+        },
+        {
+          "label": "encourage_student",
+          "count": 24,
+          "pct": 3.6,
+          "rare": false
+        },
+        {
+          "label": "provide_example",
+          "count": 20,
+          "pct": 3.0,
+          "rare": false
+        }
+      ],
+      "canonical_distribution_by_split": {
+        "train": [
+          {
+            "label": "ask_question",
+            "count": 126,
+            "pct": 32.0,
+            "rare": false
+          },
+          {
+            "label": "explain_concept",
+            "count": 86,
+            "pct": 21.8,
+            "rare": false
+          },
+          {
+            "label": "provide_hint",
+            "count": 41,
+            "pct": 10.4,
+            "rare": false
+          },
+          {
+            "label": "provide_strategy",
+            "count": 31,
+            "pct": 7.9,
+            "rare": false
+          },
+          {
+            "label": "simplify_question",
+            "count": 28,
+            "pct": 7.1,
+            "rare": false
+          },
+          {
+            "label": "provide_similar_problem",
+            "count": 20,
+            "pct": 5.1,
+            "rare": false
+          },
+          {
+            "label": "provide_correction",
+            "count": 19,
+            "pct": 4.8,
+            "rare": false
+          },
+          {
+            "label": "affirm_correct_answer",
+            "count": 16,
+            "pct": 4.1,
+            "rare": false
+          },
+          {
+            "label": "encourage_student",
+            "count": 14,
+            "pct": 3.6,
+            "rare": false
+          },
+          {
+            "label": "provide_example",
+            "count": 13,
+            "pct": 3.3,
+            "rare": false
+          }
+        ],
+        "validation": [
+          {
+            "label": "ask_question",
+            "count": 23,
+            "pct": 34.8,
+            "rare": false
+          },
+          {
+            "label": "explain_concept",
+            "count": 13,
+            "pct": 19.7,
+            "rare": false
+          },
+          {
+            "label": "provide_strategy",
+            "count": 9,
+            "pct": 13.6,
+            "rare": false
+          },
+          {
+            "label": "provide_hint",
+            "count": 5,
+            "pct": 7.6,
+            "rare": false
+          },
+          {
+            "label": "provide_similar_problem",
+            "count": 4,
+            "pct": 6.1,
+            "rare": false
+          },
+          {
+            "label": "simplify_question",
+            "count": 4,
+            "pct": 6.1,
+            "rare": false
+          },
+          {
+            "label": "affirm_correct_answer",
+            "count": 3,
+            "pct": 4.5,
+            "rare": false
+          },
+          {
+            "label": "encourage_student",
+            "count": 3,
+            "pct": 4.5,
+            "rare": false
+          },
+          {
+            "label": "provide_correction",
+            "count": 2,
+            "pct": 3.0,
+            "rare": false
+          }
+        ],
+        "test": [
+          {
+            "label": "ask_question",
+            "count": 63,
+            "pct": 31.5,
+            "rare": false
+          },
+          {
+            "label": "explain_concept",
+            "count": 38,
+            "pct": 19.0,
+            "rare": false
+          },
+          {
+            "label": "provide_correction",
+            "count": 20,
+            "pct": 10.0,
+            "rare": false
+          },
+          {
+            "label": "provide_hint",
+            "count": 17,
+            "pct": 8.5,
+            "rare": false
+          },
+          {
+            "label": "provide_strategy",
+            "count": 16,
+            "pct": 8.0,
+            "rare": false
+          },
+          {
+            "label": "provide_similar_problem",
+            "count": 14,
+            "pct": 7.0,
+            "rare": false
+          },
+          {
+            "label": "affirm_correct_answer",
+            "count": 12,
+            "pct": 6.0,
+            "rare": false
+          },
+          {
+            "label": "provide_example",
+            "count": 7,
+            "pct": 3.5,
+            "rare": false
+          },
+          {
+            "label": "encourage_student",
+            "count": 7,
+            "pct": 3.5,
+            "rare": false
+          },
+          {
+            "label": "simplify_question",
+            "count": 6,
+            "pct": 3.0,
+            "rare": false
+          }
+        ]
+      },
+      "free_text_values": {
+        "Provided a visual aid": 8,
+        "Said goodbye to the student": 8,
+        "Provided a visual aid.": 6,
+        "End session": 5,
+        "Told the student the answer. I don't think it's too important to derive how there are 24 hours in a day. It seems like something you just need to know.": 1,
+        "Ended Session": 1,
+        "Provided a resource": 1,
+        "Said goodbye to the student. ": 1,
+        "Explained the online interface": 1,
+        "Ended session": 1,
+        "Reminded the student to fill out the feedback form.": 1,
+        "Provided a visual aid. The student should then be able to see where the thousands place is.": 1,
+        "Asked the student to fill out the feedback form.": 1,
+        "Told the student the value of pi rounded to 2 decimal places. The student needs to know this if he is to round pi, which I think may be the followup question": 1,
+        "End Session": 1,
+        "Corrected the tutor's mistake.": 1,
+        "Allowed the use of a calculator": 1
+      }
+    },
+    "z_why": {
+      "meaning": "intention",
+      "canonical_vs_free_text": {
+        "canonical": 669,
+        "free_text": 31
+      },
+      "canonical_distribution": [
+        {
+          "label": "understand_topic",
+          "count": 239,
+          "pct": 35.7,
+          "rare": false
+        },
+        {
+          "label": "hint_mistake",
+          "count": 90,
+          "pct": 13.5,
+          "rare": false
+        },
+        {
+          "label": "clarify_misunderstanding",
+          "count": 70,
+          "pct": 10.5,
+          "rare": false
+        },
+        {
+          "label": "elaborate_answer",
+          "count": 67,
+          "pct": 10.0,
+          "rare": false
+        },
+        {
+          "label": "correct_mistake",
+          "count": 65,
+          "pct": 9.7,
+          "rare": false
+        },
+        {
+          "label": "support_thinking",
+          "count": 46,
+          "pct": 6.9,
+          "rare": false
+        },
+        {
+          "label": "diagnose_mistake",
+          "count": 33,
+          "pct": 4.9,
+          "rare": false
+        },
+        {
+          "label": "signal_goal",
+          "count": 31,
+          "pct": 4.6,
+          "rare": false
+        },
+        {
+          "label": "motivate_student",
+          "count": 23,
+          "pct": 3.4,
+          "rare": false
+        },
+        {
+          "label": "explain_mistake",
+          "count": 5,
+          "pct": 0.7,
+          "rare": true
+        }
+      ],
+      "canonical_distribution_by_split": {
+        "train": [
+          {
+            "label": "understand_topic",
+            "count": 145,
+            "pct": 36.1,
+            "rare": false
+          },
+          {
+            "label": "hint_mistake",
+            "count": 57,
+            "pct": 14.2,
+            "rare": false
+          },
+          {
+            "label": "clarify_misunderstanding",
+            "count": 47,
+            "pct": 11.7,
+            "rare": false
+          },
+          {
+            "label": "elaborate_answer",
+            "count": 37,
+            "pct": 9.2,
+            "rare": false
+          },
+          {
+            "label": "correct_mistake",
+            "count": 34,
+            "pct": 8.5,
+            "rare": false
+          },
+          {
+            "label": "support_thinking",
+            "count": 31,
+            "pct": 7.7,
+            "rare": false
+          },
+          {
+            "label": "diagnose_mistake",
+            "count": 19,
+            "pct": 4.7,
+            "rare": false
+          },
+          {
+            "label": "motivate_student",
+            "count": 14,
+            "pct": 3.5,
+            "rare": false
+          },
+          {
+            "label": "signal_goal",
+            "count": 14,
+            "pct": 3.5,
+            "rare": false
+          },
+          {
+            "label": "explain_mistake",
+            "count": 4,
+            "pct": 1.0,
+            "rare": true
+          }
+        ],
+        "validation": [
+          {
+            "label": "understand_topic",
+            "count": 29,
+            "pct": 43.3,
+            "rare": false
+          },
+          {
+            "label": "elaborate_answer",
+            "count": 7,
+            "pct": 10.4,
+            "rare": false
+          },
+          {
+            "label": "signal_goal",
+            "count": 6,
+            "pct": 9.0,
+            "rare": false
+          },
+          {
+            "label": "clarify_misunderstanding",
+            "count": 6,
+            "pct": 9.0,
+            "rare": false
+          },
+          {
+            "label": "correct_mistake",
+            "count": 5,
+            "pct": 7.5,
+            "rare": false
+          },
+          {
+            "label": "diagnose_mistake",
+            "count": 5,
+            "pct": 7.5,
+            "rare": false
+          },
+          {
+            "label": "hint_mistake",
+            "count": 4,
+            "pct": 6.0,
+            "rare": false
+          },
+          {
+            "label": "support_thinking",
+            "count": 3,
+            "pct": 4.5,
+            "rare": false
+          },
+          {
+            "label": "motivate_student",
+            "count": 2,
+            "pct": 3.0,
+            "rare": true
+          }
+        ],
+        "test": [
+          {
+            "label": "understand_topic",
+            "count": 65,
+            "pct": 32.5,
+            "rare": false
+          },
+          {
+            "label": "hint_mistake",
+            "count": 29,
+            "pct": 14.5,
+            "rare": false
+          },
+          {
+            "label": "correct_mistake",
+            "count": 26,
+            "pct": 13.0,
+            "rare": false
+          },
+          {
+            "label": "elaborate_answer",
+            "count": 23,
+            "pct": 11.5,
+            "rare": false
+          },
+          {
+            "label": "clarify_misunderstanding",
+            "count": 17,
+            "pct": 8.5,
+            "rare": false
+          },
+          {
+            "label": "support_thinking",
+            "count": 12,
+            "pct": 6.0,
+            "rare": false
+          },
+          {
+            "label": "signal_goal",
+            "count": 11,
+            "pct": 5.5,
+            "rare": false
+          },
+          {
+            "label": "diagnose_mistake",
+            "count": 9,
+            "pct": 4.5,
+            "rare": false
+          },
+          {
+            "label": "motivate_student",
+            "count": 7,
+            "pct": 3.5,
+            "rare": false
+          },
+          {
+            "label": "explain_mistake",
+            "count": 1,
+            "pct": 0.5,
+            "rare": true
+          }
+        ]
+      },
+      "free_text_values": {
+        "End session": 5,
+        "The student has to go.": 2,
+        "End session\n": 2,
+        "Verify that the student has indeed understood the concept as he claims.": 1,
+        "End of lesson": 1,
+        "Ended Session": 1,
+        "Move on to next question.": 1,
+        "Check whether the student really did understand as she said.": 1,
+        "End session.": 1,
+        "The multiplication table provides the necessary prerequisite knowledge for division": 1,
+        "The student is no longer at his computer and thus can no longer communicate with the tutor.": 1,
+        "Get the student familiar with how this tutoring interface works.": 1,
+        "End of session, student seems eager to leave": 1,
+        "Student had to go": 1,
+        "Seems like the tutoring company wants students to fill out feedback forms.": 1,
+        "Provided a correction to the tutor's statement to not confuse the student.": 1,
+        "Perhaps this is the protocol by the tutoring company, that the student should provide feedback on their tutoring session.": 1,
+        "End tutoring session.": 1,
+        "The student asked to go": 1,
+        "Explain logistics.": 1,
+        "Verify whether the student has understood the concept.": 1,
+        "Verify that the student actually does understand like he says.": 1,
+        "Student has to leave": 1,
+        "The student did not have any more questions": 1,
+        "Provide a way for the student to progress through the topic and learn the main idea of expressions.": 1
+      }
+    }
+  },
+  "items_all_labels_canonical": {
+    "count": 624,
+    "by_split": {
+      "train": 372,
+      "validation": 65,
+      "test": 187
+    }
+  },
+  "expert_reply_starts_affirming": {
+    "count": 40,
+    "by_error_type": {
+      "diagnose": 7,
+      "imprecise": 27,
+      "right-idea": 3,
+      "misinterpret": 2,
+      "guess": 1
+    },
+    "by_strategy": {
+      "ask_question": 14,
+      "explain_concept": 3,
+      "affirm_correct_answer": 17,
+      "encourage_student": 2,
+      "provide_hint": 1,
+      "simplify_question": 1,
+      "provide_similar_problem": 1,
+      "provide_correction": 1
+    },
+    "examples": [
+      {
+        "c_id": "2950057_118",
+        "student": "0.8",
+        "expert": "Correct! How would we write 0.8 in standard form?"
+      },
+      {
+        "c_id": "4055585_10",
+        "student": "one is in the thousad place the other one is in the ten thousand place",
+        "expert": "Good job determining the place value. Now, let's line up the numbers vertically."
+      },
+      {
+        "c_id": "2928616_32",
+        "student": "30ft",
+        "expert": "Great job - you seem to be a little ahead of where we are! What is the definition of area?"
+      },
+      {
+        "c_id": "2850525_35",
+        "student": "the dimensional area",
+        "expert": "Correct! Do you remember how to do that?"
+      },
+      {
+        "c_id": "4294482_89",
+        "student": "can i go",
+        "expert": "Yes, but remember, to get full credit, you must stay for the entire session."
+      }
+    ]
+  },
+  "crosstab_error_x_strategy": {
+    "careless": {
+      "affirm_correct_answer": 0,
+      "ask_question": 14,
+      "encourage_student": 4,
+      "explain_concept": 3,
+      "provide_correction": 16,
+      "provide_example": 2,
+      "provide_hint": 5,
+      "provide_similar_problem": 2,
+      "provide_strategy": 6,
+      "simplify_question": 3
+    },
+    "diagnose": {
+      "affirm_correct_answer": 1,
+      "ask_question": 66,
+      "encourage_student": 4,
+      "explain_concept": 18,
+      "provide_correction": 2,
+      "provide_example": 4,
+      "provide_hint": 6,
+      "provide_similar_problem": 22,
+      "provide_strategy": 5,
+      "simplify_question": 0
+    },
+    "guess": {
+      "affirm_correct_answer": 0,
+      "ask_question": 49,
+      "encourage_student": 4,
+      "explain_concept": 76,
+      "provide_correction": 3,
+      "provide_example": 6,
+      "provide_hint": 28,
+      "provide_similar_problem": 8,
+      "provide_strategy": 37,
+      "simplify_question": 16
+    },
+    "imprecise": {
+      "affirm_correct_answer": 19,
+      "ask_question": 21,
+      "encourage_student": 4,
+      "explain_concept": 0,
+      "provide_correction": 1,
+      "provide_example": 0,
+      "provide_hint": 0,
+      "provide_similar_problem": 2,
+      "provide_strategy": 0,
+      "simplify_question": 0
+    },
+    "misinterpret": {
+      "affirm_correct_answer": 1,
+      "ask_question": 20,
+      "encourage_student": 0,
+      "explain_concept": 6,
+      "provide_correction": 3,
+      "provide_example": 2,
+      "provide_hint": 1,
+      "provide_similar_problem": 0,
+      "provide_strategy": 0,
+      "simplify_question": 12
+    },
+    "right-idea": {
+      "affirm_correct_answer": 0,
+      "ask_question": 27,
+      "encourage_student": 2,
+      "explain_concept": 33,
+      "provide_correction": 15,
+      "provide_example": 6,
+      "provide_hint": 23,
+      "provide_similar_problem": 2,
+      "provide_strategy": 8,
+      "simplify_question": 6
+    }
+  },
+  "crosstab_strategy_x_intention": {
+    "affirm_correct_answer": {
+      "clarify_misunderstanding": 0,
+      "correct_mistake": 0,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 1,
+      "explain_mistake": 0,
+      "hint_mistake": 0,
+      "motivate_student": 7,
+      "signal_goal": 6,
+      "support_thinking": 6,
+      "understand_topic": 1
+    },
+    "ask_question": {
+      "clarify_misunderstanding": 15,
+      "correct_mistake": 6,
+      "diagnose_mistake": 33,
+      "elaborate_answer": 58,
+      "explain_mistake": 3,
+      "hint_mistake": 27,
+      "motivate_student": 1,
+      "signal_goal": 13,
+      "support_thinking": 8,
+      "understand_topic": 33
+    },
+    "encourage_student": {
+      "clarify_misunderstanding": 0,
+      "correct_mistake": 1,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 1,
+      "explain_mistake": 0,
+      "hint_mistake": 3,
+      "motivate_student": 5,
+      "signal_goal": 5,
+      "support_thinking": 3,
+      "understand_topic": 0
+    },
+    "explain_concept": {
+      "clarify_misunderstanding": 26,
+      "correct_mistake": 17,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 1,
+      "explain_mistake": 2,
+      "hint_mistake": 6,
+      "motivate_student": 0,
+      "signal_goal": 0,
+      "support_thinking": 1,
+      "understand_topic": 83
+    },
+    "provide_correction": {
+      "clarify_misunderstanding": 6,
+      "correct_mistake": 14,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 0,
+      "explain_mistake": 0,
+      "hint_mistake": 17,
+      "motivate_student": 0,
+      "signal_goal": 0,
+      "support_thinking": 2,
+      "understand_topic": 1
+    },
+    "provide_example": {
+      "clarify_misunderstanding": 3,
+      "correct_mistake": 0,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 0,
+      "explain_mistake": 0,
+      "hint_mistake": 4,
+      "motivate_student": 0,
+      "signal_goal": 0,
+      "support_thinking": 0,
+      "understand_topic": 13
+    },
+    "provide_hint": {
+      "clarify_misunderstanding": 5,
+      "correct_mistake": 18,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 0,
+      "explain_mistake": 0,
+      "hint_mistake": 25,
+      "motivate_student": 0,
+      "signal_goal": 0,
+      "support_thinking": 3,
+      "understand_topic": 12
+    },
+    "provide_similar_problem": {
+      "clarify_misunderstanding": 0,
+      "correct_mistake": 0,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 0,
+      "explain_mistake": 0,
+      "hint_mistake": 3,
+      "motivate_student": 2,
+      "signal_goal": 0,
+      "support_thinking": 2,
+      "understand_topic": 29
+    },
+    "provide_strategy": {
+      "clarify_misunderstanding": 2,
+      "correct_mistake": 7,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 1,
+      "explain_mistake": 0,
+      "hint_mistake": 2,
+      "motivate_student": 0,
+      "signal_goal": 0,
+      "support_thinking": 8,
+      "understand_topic": 36
+    },
+    "simplify_question": {
+      "clarify_misunderstanding": 10,
+      "correct_mistake": 1,
+      "diagnose_mistake": 0,
+      "elaborate_answer": 1,
+      "explain_mistake": 0,
+      "hint_mistake": 3,
+      "motivate_student": 0,
+      "signal_goal": 1,
+      "support_thinking": 4,
+      "understand_topic": 17
+    }
+  },
+  "strategy_spread_per_error_type": {
+    "careless": {
+      "n": 55,
+      "top_strategy": "provide_correction",
+      "top_share_pct": 29.1,
+      "strategies_with_10pct_or_more": 3
+    },
+    "diagnose": {
+      "n": 128,
+      "top_strategy": "ask_question",
+      "top_share_pct": 51.6,
+      "strategies_with_10pct_or_more": 3
+    },
+    "guess": {
+      "n": 227,
+      "top_strategy": "explain_concept",
+      "top_share_pct": 33.5,
+      "strategies_with_10pct_or_more": 4
+    },
+    "imprecise": {
+      "n": 47,
+      "top_strategy": "ask_question",
+      "top_share_pct": 44.7,
+      "strategies_with_10pct_or_more": 2
+    },
+    "misinterpret": {
+      "n": 45,
+      "top_strategy": "ask_question",
+      "top_share_pct": 44.4,
+      "strategies_with_10pct_or_more": 3
+    },
+    "right-idea": {
+      "n": 122,
+      "top_strategy": "explain_concept",
+      "top_share_pct": 27.0,
+      "strategies_with_10pct_or_more": 4
+    }
+  },
+  "repeated_c_id": {
+    "groups": 241,
+    "rows_in_groups": 482,
+    "group_sizes": {
+      "2": 241
+    },
+    "groups_with_identical_history": 241,
+    "groups_spanning_splits": 134,
+    "groups_with_different_expert_reply": 240,
+    "label_agreement_between_annotations": {
+      "e": {
+        "pairs": 213,
+        "percent_agreement": 34.3,
+        "cohen_kappa": 0.139,
+        "specific_agreement_pct": {
+          "guess": 46.8,
+          "diagnose": 15.5,
+          "careless": 48.6,
+          "right-idea": 26.3,
+          "misinterpret": 24.0,
+          "imprecise": 45.2
+        },
+        "most_common_disagreements": [
+          {
+            "labels": [
+              "diagnose",
+              "guess"
+            ],
+            "count": 46
+          },
+          {
+            "labels": [
+              "diagnose",
+              "right-idea"
+            ],
+            "count": 27
+          },
+          {
+            "labels": [
+              "guess",
+              "right-idea"
+            ],
+            "count": 18
+          },
+          {
+            "labels": [
+              "careless",
+              "diagnose"
+            ],
+            "count": 8
+          },
+          {
+            "labels": [
+              "guess",
+              "misinterpret"
+            ],
+            "count": 8
+          },
+          {
+            "labels": [
+              "careless",
+              "guess"
+            ],
+            "count": 5
+          },
+          {
+            "labels": [
+              "guess",
+              "imprecise"
+            ],
+            "count": 5
+          },
+          {
+            "labels": [
+              "imprecise",
+              "misinterpret"
+            ],
+            "count": 4
+          },
+          {
+            "labels": [
+              "careless",
+              "right-idea"
+            ],
+            "count": 4
+          },
+          {
+            "labels": [
+              "imprecise",
+              "right-idea"
+            ],
+            "count": 4
+          }
+        ]
+      },
+      "z_what": {
+        "pairs": 216,
+        "percent_agreement": 25.0,
+        "cohen_kappa": 0.067,
+        "specific_agreement_pct": {
+          "explain_concept": 27.4,
+          "ask_question": 42.4,
+          "provide_correction": 6.9,
+          "provide_example": 15.4,
+          "provide_hint": 10.8,
+          "provide_similar_problem": 0.0,
+          "provide_strategy": 21.4,
+          "encourage_student": 0.0,
+          "simplify_question": 8.3,
+          "affirm_correct_answer": 13.3
+        },
+        "most_common_disagreements": [
+          {
+            "labels": [
+              "ask_question",
+              "explain_concept"
+            ],
+            "count": 24
+          },
+          {
+            "labels": [
+              "ask_question",
+              "provide_hint"
+            ],
+            "count": 13
+          },
+          {
+            "labels": [
+              "explain_concept",
+              "provide_hint"
+            ],
+            "count": 12
+          },
+          {
+            "labels": [
+              "ask_question",
+              "provide_correction"
+            ],
+            "count": 10
+          },
+          {
+            "labels": [
+              "explain_concept",
+              "provide_similar_problem"
+            ],
+            "count": 10
+          },
+          {
+            "labels": [
+              "ask_question",
+              "simplify_question"
+            ],
+            "count": 10
+          },
+          {
+            "labels": [
+              "ask_question",
+              "provide_strategy"
+            ],
+            "count": 9
+          },
+          {
+            "labels": [
+              "ask_question",
+              "provide_similar_problem"
+            ],
+            "count": 8
+          },
+          {
+            "labels": [
+              "explain_concept",
+              "provide_correction"
+            ],
+            "count": 5
+          },
+          {
+            "labels": [
+              "explain_concept",
+              "provide_strategy"
+            ],
+            "count": 5
+          }
+        ]
+      },
+      "z_why": {
+        "pairs": 222,
+        "percent_agreement": 23.9,
+        "cohen_kappa": 0.059,
+        "specific_agreement_pct": {
+          "clarify_misunderstanding": 17.9,
+          "elaborate_answer": 23.1,
+          "hint_mistake": 13.8,
+          "understand_topic": 41.2,
+          "support_thinking": 0.0,
+          "correct_mistake": 20.8,
+          "diagnose_mistake": 0.0,
+          "signal_goal": 0.0,
+          "explain_mistake": 0.0,
+          "motivate_student": 0.0
+        },
+        "most_common_disagreements": [
+          {
+            "labels": [
+              "clarify_misunderstanding",
+              "understand_topic"
+            ],
+            "count": 22
+          },
+          {
+            "labels": [
+              "elaborate_answer",
+              "understand_topic"
+            ],
+            "count": 18
+          },
+          {
+            "labels": [
+              "hint_mistake",
+              "understand_topic"
+            ],
+            "count": 15
+          },
+          {
+            "labels": [
+              "support_thinking",
+              "understand_topic"
+            ],
+            "count": 13
+          },
+          {
+            "labels": [
+              "correct_mistake",
+              "hint_mistake"
+            ],
+            "count": 13
+          },
+          {
+            "labels": [
+              "correct_mistake",
+              "understand_topic"
+            ],
+            "count": 11
+          },
+          {
+            "labels": [
+              "elaborate_answer",
+              "hint_mistake"
+            ],
+            "count": 8
+          },
+          {
+            "labels": [
+              "clarify_misunderstanding",
+              "hint_mistake"
+            ],
+            "count": 7
+          },
+          {
+            "labels": [
+              "signal_goal",
+              "understand_topic"
+            ],
+            "count": 6
+          },
+          {
+            "labels": [
+              "clarify_misunderstanding",
+              "correct_mistake"
+            ],
+            "count": 6
+          }
+        ]
+      }
+    }
+  },
+  "identical_histories_with_different_c_id": 0,
+  "unique_histories": 459,
+  "near_duplicate_histories_jaccard_ge_0.9": {
+    "pairs": 0,
+    "examples": []
+  },
+  "most_common_last_student_turns": [
+    [
+      "yes",
+      124
+    ],
+    [
+      "no",
+      32
+    ],
+    [
+      "4",
+      14
+    ],
+    [
+      "done",
+      9
+    ],
+    [
+      "3",
+      9
+    ],
+    [
+      "8",
+      9
+    ],
+    [
+      "2",
+      8
+    ],
+    [
+      "5",
+      7
+    ],
+    [
+      "12",
+      7
+    ],
+    [
+      "6",
+      7
+    ],
+    [
+      "b",
+      6
+    ],
+    [
+      "9",
+      6
+    ],
+    [
+      "13",
+      6
+    ],
+    [
+      "7",
+      5
+    ],
+    [
+      "14",
+      5
+    ]
+  ],
+  "grade_from_lesson_topic": {
+    "4": 214,
+    "3": 187,
+    "5": 154,
+    "2": 63,
+    "6": 41,
+    "7": 18,
+    "8": 12,
+    "1": 7,
+    "A": 3,
+    "U": 1
+  },
+  "unique_lesson_topics": 208
+}

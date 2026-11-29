@@ -1,0 +1,189 @@
+{
+  "run_id": "s1_dev_v2",
+  "answers": 300,
+  "per_persona": {
+    "P01": {
+      "gold": "misdiagnoses:guess",
+      "oracle": "misdiagnoses:guess",
+      "misdiagnoses_by_true_type": {
+        "guess": 4,
+        "right-idea": 2
+      },
+      "total_wrong": 6
+    },
+    "P02": {
+      "gold": "misdiagnoses:guess",
+      "oracle": "misdiagnoses:guess",
+      "misdiagnoses_by_true_type": {
+        "guess": 4
+      },
+      "total_wrong": 4
+    },
+    "P03": {
+      "gold": "misdiagnoses:guess",
+      "oracle": "misdiagnoses:guess",
+      "misdiagnoses_by_true_type": {
+        "guess": 4,
+        "misinterpret": 3,
+        "careless": 3,
+        "right-idea": 1
+      },
+      "total_wrong": 11
+    },
+    "P04": {
+      "gold": "misdiagnoses:careless",
+      "oracle": "misdiagnoses:careless",
+      "misdiagnoses_by_true_type": {
+        "careless": 4,
+        "misinterpret": 1
+      },
+      "total_wrong": 5
+    },
+    "P05": {
+      "gold": "misdiagnoses:careless",
+      "oracle": "misdiagnoses:careless",
+      "misdiagnoses_by_true_type": {
+        "careless": 3
+      },
+      "total_wrong": 3
+    },
+    "P06": {
+      "gold": "misdiagnoses:careless",
+      "oracle": "misdiagnoses:careless",
+      "misdiagnoses_by_true_type": {
+        "careless": 4,
+        "misinterpret": 2,
+        "right-idea": 1
+      },
+      "total_wrong": 7
+    },
+    "P07": {
+      "gold": "misdiagnoses:right-idea",
+      "oracle": "misdiagnoses:right-idea",
+      "misdiagnoses_by_true_type": {
+        "right-idea": 4
+      },
+      "total_wrong": 4
+    },
+    "P08": {
+      "gold": "misdiagnoses:right-idea",
+      "oracle": "misdiagnoses:right-idea",
+      "misdiagnoses_by_true_type": {
+        "right-idea": 3,
+        "misinterpret": 1,
+        "careless": 2
+      },
+      "total_wrong": 6
+    },
+    "P09": {
+      "gold": "misdiagnoses:right-idea",
+      "oracle": "misdiagnoses:right-idea",
+      "misdiagnoses_by_true_type": {
+        "careless": 1,
+        "misinterpret": 2,
+        "right-idea": 3,
+        "guess": 1
+      },
+      "total_wrong": 7
+    },
+    "P10": {
+      "gold": "misdiagnoses:misinterpret",
+      "oracle": "misdiagnoses:misinterpret",
+      "misdiagnoses_by_true_type": {
+        "misinterpret": 5,
+        "careless": 1,
+        "right-idea": 2
+      },
+      "total_wrong": 8
+    },
+    "P11": {
+      "gold": "misdiagnoses:misinterpret",
+      "oracle": "none",
+      "misdiagnoses_by_true_type": {
+        "misinterpret": 2
+      },
+      "total_wrong": 2
+    },
+    "P12": {
+      "gold": "misdiagnoses:misinterpret",
+      "oracle": "misdiagnoses:right-idea",
+      "misdiagnoses_by_true_type": {
+        "right-idea": 3,
+        "misinterpret": 2
+      },
+      "total_wrong": 5
+    },
+    "P13": {
+      "gold": "none",
+      "oracle": "none",
+      "misdiagnoses_by_true_type": {
+        "guess": 1,
+        "right-idea": 1
+      },
+      "total_wrong": 2
+    },
+    "P14": {
+      "gold": "none",
+      "oracle": "none",
+      "misdiagnoses_by_true_type": {
+        "misinterpret": 2,
+        "guess": 1,
+        "careless": 1,
+        "right-idea": 2
+      },
+      "total_wrong": 6
+    },
+    "P15": {
+      "gold": "none",
+      "oracle": "none",
+      "misdiagnoses_by_true_type": {
+        "misinterpret": 1
+      },
+      "total_wrong": 1
+    }
+  },
+  "oracle_top1_accuracy": 0.867,
+  "why_contains_label_words": {
+    "count": 86,
+    "pct": 28.7,
+    "by_believed_type": {
+      "right-idea": 23,
+      "careless": 18,
+      "guess": 44,
+      "misinterpret": 1
+    },
+    "words": {
+      "right track": 15,
+      "on track": 5,
+      "careless": 14,
+      "guess": 9,
+      "guessed": 29,
+      "guessing": 13,
+      "right idea": 2,
+      "misread": 1,
+      "guesses": 1,
+      "misunderstanding": 2
+    }
+  },
+  "keyword_baseline": {
+    "accuracy": 0.727,
+    "no_keyword_hit": 51,
+    "per_type_recall": {
+      "guess": 0.743,
+      "misinterpret": 0.667,
+      "careless": 0.951,
+      "right-idea": 0.521
+    },
+    "majority_class_accuracy": 0.27
+  },
+  "why_words_by_believed_type": {
+    "guess": 43.5,
+    "misinterpret": 47.2,
+    "careless": 42.1,
+    "right-idea": 42.2
+  },
+  "why_words_injected_vs_clean": {
+    "injected": 43.3,
+    "clean": 43.8
+  }
+}

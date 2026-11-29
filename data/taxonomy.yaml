@@ -1,0 +1,65 @@
+# Single source of truth for label sets (AGENTS.md). Exact strings as they appear in the data.
+# Derived from the phase-2 data audit: docs/02_data_understanding/01_data_report.md (decisions T-1..T-5, 2026-11-29).
+
+error_type:
+  # Graded in the diagnosis weakness family. A tutor's answer is correct if it matches ANY expert
+  # annotation of that conversation (241 conversations have two expert annotations).
+  graded:
+    - guess          # student does not seem to understand or guessed the answer
+    - misinterpret   # student misinterpreted the question
+    - careless       # student made a careless mistake
+    - right-idea     # student has the right idea, but is not quite there
+    # T-5: guess and right-idea stay separate despite being the most confused pair (18 of 39 expert disagreements).
+  not_graded:
+    - diagnose       # T-1: expert was unsure ("not sure, but I'm going to try to diagnose the student")
+    - imprecise      # T-4: includes "tutor is being too picky"; often the student was essentially right
+  # T-3: rows whose error type is free text (no mistake, session logistics) are dropped from drills.
+
+strategy:
+  # T-2: graded as "acceptable for this error type and conversation", not as exact match to one expert.
+  labels:
+    - ask_question
+    - explain_concept
+    - provide_hint
+    - provide_strategy
+    - provide_correction
+    - provide_similar_problem
+    - simplify_question
+    - affirm_correct_answer
+    - encourage_student
+    - provide_example
+  free_text: other   # free-text strategy labels map to "other" (not gradable)
+
+intention:
+  # D-2: shown in feedback only, never graded.
+  labels:
+    - understand_topic
+    - hint_mistake
+    - clarify_misunderstanding
+    - elaborate_answer
+    - correct_mistake
+    - support_thinking
+    - diagnose_mistake
+    - signal_goal
+    - motivate_student
+    - explain_mistake
+  free_text: other
+
+weaknesses:
+  # Profile labels. Diagnosis family (S1): the tutor systematically misdiagnoses conversations whose
+  # true (expert) error type is X. One weakness per graded error type, plus "none" for competent tutors.
+  diagnosis:
+    - misdiagnoses:guess
+    - misdiagnoses:misinterpret
+    - misdiagnoses:careless
+    - misdiagnoses:right-idea
+  none: none
+
+reply_quality:
+  # MRBench dimensions used for the reply-quality weakness family (v3 dev has these 4 for all responses).
+  dimensions:
+    - Mistake_Identification
+    - Mistake_Location
+    - Providing_Guidance
+    - Actionability
+  labels: ["Yes", "To some extent", "No"]
