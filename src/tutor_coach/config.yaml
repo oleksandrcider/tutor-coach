@@ -3,10 +3,19 @@
 models:
   simulator: claude-haiku-5-5   # simulated tutors: a different tier from the graders (04_project_plan.md)
   reasoning_parser: claude-sonnet-5-5   # chosen 2026-11-29: ties Opus on 60 dev answers (CIs overlap) at half the cost; Haiku excluded (simulator)
+  feedback_generator: claude-haiku-5-5   # v1 starts with the cheapest model (AGENTS.md: simpler first); compared in 4.1
+  feedback_judge: claude-opus-5-5        # eval only; fixed across generator comparisons, never the simulator model
+  diagnosability_screen: claude-sonnet-5-5   # data prep (phase 3 back-loop): Haiku and Sonnet both run; agreement is reported
+  step_verifier: claude-sonnet-5-5   # data audit (Q19): blind first-wrong-step check of StepVerify; Opus adjudicates disagreements
+  step_verifier_adjudicator: claude-opus-5-5
 
 # Selected prompt version per LLM component (iterations keep older versions in prompts/)
 prompts:
   reasoning_parser: reasoning_parser/v3   # 2026-11-29 iteration: v2 minimal -> v3 +definitions (kept) -> v4 +commit rule (dropped)
+  feedback_generator: feedback_generator/v1
+  feedback_judge: feedback_judge/v1
+  diagnosability_screen: diagnosability_screen/v1
+  step_verifier: step_verifier/v1
 
 # USD per 1M tokens, for cost logging (Anthropic published rates, checked 2026-11-29)
 prices:

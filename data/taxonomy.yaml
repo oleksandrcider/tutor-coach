@@ -10,6 +10,12 @@ error_type:
     - careless       # student made a careless mistake
     - right-idea     # student has the right idea, but is not quite there
     # T-5: guess and right-idea stay separate despite being the most confused pair (18 of 39 expert disagreements).
+  descriptions:
+    # Plain-language wording for tutor-facing text (feedback). Paraphrases BRIDGE's annotation prompt.
+    guess: the student does not seem to understand the idea, or guessed the answer
+    misinterpret: the student misinterpreted what the question was asking
+    careless: the student knew how to do it but made a careless mistake
+    right-idea: the student has the right idea but is not quite there
   not_graded:
     - diagnose       # T-1: expert was unsure ("not sure, but I'm going to try to diagnose the student")
     - imprecise      # T-4: includes "tutor is being too picky"; often the student was essentially right

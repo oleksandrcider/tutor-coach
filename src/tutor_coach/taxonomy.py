@@ -22,3 +22,7 @@ Weakness = Literal[(*DIAGNOSIS_WEAKNESSES, NO_WEAKNESS)]    # type: ignore[valid
 
 def weakness_for(error_type: str) -> str:
     return f"misdiagnoses:{error_type}"
+
+
+ERROR_DESCRIPTIONS: dict[str, str] = TAXONOMY["error_type"]["descriptions"]
+assert set(ERROR_DESCRIPTIONS) == set(GRADED_ERRORS), "taxonomy.yaml: one description per graded error type"

@@ -6,7 +6,7 @@ import argparse
 import importlib
 import json
 
-COMPONENTS = ["drill_selector", "reasoning_parser", "profile_aggregator"]
+COMPONENTS = ["drill_selector", "reasoning_parser", "profile_aggregator", "feedback_generator", "feedback_judge"]
 
 
 def main() -> None:

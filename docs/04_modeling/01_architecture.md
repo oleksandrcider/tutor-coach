@@ -40,7 +40,9 @@ The hexagon is the only LLM call; everything else is deterministic code (AGENTS.
 | error_grader | Is the diagnosis accepted by any expert? | parsed type + accepted types | correct / wrong / unclear + rationale | none (membership) | — | `evals/profile_aggregator.py` | false-penalty 0.013 |
 | profile_aggregator | Rank diagnosis weaknesses with the tutor's own answers as evidence | graded drills | top weakness (misdiagnoses:X / none), ranked list | none (counting, k = 3) | — | `evals/profile_aggregator.py` | top-1 0.867 vs planned (ceiling 0.867), 1.00 vs realized |
 
-Not yet built: feedback_generator (S1), strategy grading (S2), reply scorer (S3), UI.
+| feedback_generator | Explain the verdict to the tutor and show the expert's reply | conversation, tutor's answers, parsed type, verdict, expert annotations | headline (copied) + explanation + expert reply (copied) | `claude-haiku-5-5`, prompt `feedback_generator/v1`; baseline `template/v1` | — | `evals/feedback_generator.py` (judge `claude-opus-5-5`, uncalibrated) | faithful 0.534 (template 1.00), helpful-yes 0.517 (template 0.00) — iterating |
+
+Not yet built: strategy grading (S2), reply scorer (S3), UI. The diagram and walkthrough don't include feedback_generator yet; they'll be updated once its prompt version is selected.
 
 ## Walkthrough: one drill, from a real trace
 

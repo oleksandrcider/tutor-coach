@@ -6,6 +6,8 @@ One row per component metric. Produced with the `component-eval` skill; results 
 uv run python -m evals.run drill_selector
 uv run python -m evals.run reasoning_parser [--model M] [--limit N]
 uv run python -m evals.run profile_aggregator      # uses the latest full parser result
+uv run python -m evals.run feedback_generator      # template vs LLM, scored by the feedback judge
+uv run python -m evals.run feedback_judge          # judge vs your ratings (needs evals/human/feedback_ratings.jsonl)
 ```
 
 | Component | Metric | Score | Baseline | Target | n | Split | Verdict |
@@ -19,8 +21,11 @@ uv run python -m evals.run profile_aggregator      # uses the latest full parser
 | profile_aggregator | Top-1 weakness vs realized | **1.00** | — | — | 15 personas | dev (simulated) | Meets |
 | profile_aggregator | Top-3 hit rate (weak personas) | 1.00 | — | — | 12 | dev (simulated) | — |
 | profile_aggregator | False weakness on competent personas | **0.00** | — | ≤ 0.20 | 3 | dev (simulated) | Meets (n tiny) |
+| feedback_generator (v1, Haiku) | Verdict consistency | 0.983 (57/58) | template 1.00 | 100% | 58 | dev (simulated) | Below target — uncalibrated judge |
+| feedback_generator (v1, Haiku) | Faithfulness (no unsupported claim) | **0.534** (CI 0.41–0.67) | template 1.00 | ≥ 0.90 | 58 | dev (simulated) | Below target — uncalibrated judge |
+| feedback_generator (v1, Haiku) | Helpful = yes | 0.517 (CI 0.40–0.66) | template 0.00 (58/58 "partly") | above template | 58 | dev (simulated) | Above template — uncalibrated judge |
 
-No LLM judge is used in S1 so far, so no score here depends on judge calibration.
+The feedback_generator rows come from an LLM judge (Opus 5.5, `feedback_judge/v1`) that is **not yet calibrated** against human ratings — they are working numbers for iteration, not results. All other S1 rows are judge-free.
 
 ## drill_selector
 
@@ -75,3 +80,23 @@ Pipeline: real parser output → grader → aggregator, per persona; also run on
 - **vs planned: 13/15 = 0.867,** exactly the perfect-parser ceiling. The 2 misses are design-level: P11's planned misinterpret weakness (rate 0.65) fired on only 2 of 5 drills → correctly reported as "none"; P12's secondary weakness fired more often than its main one → right-idea reported. With 5 drills per type, a 0.5–0.65 tendency is not reliably visible.
 - **Why the target is not yet confirmed:** 15 personas give a CI of 0.667–1.0, whose lower end is below 0.80. More simulated personas would narrow it (≈ $0.07 per 300 answers to generate, ≈ $0.80 to parse).
 - Competent personas: 0/3 got a weakness (P14 had 2+2 misdiagnoses — below k = 3, so "none", as intended).
+
+## feedback_generator
+
+Output = headline (copied from the grader's verdict) + explanation + the expert's reply (copied). Only the explanation is generated, so the verdict and the expert answer can't be wrong by construction. Items: 58 simulated answers stratified by verdict (28 correct, 28 wrong, all 2 unclear), with the selected parser's real output. Scored by the judge on verdict consistency, faithfulness (any unsupported or contradicting claim → unfaithful), helpfulness (yes / partly / no). Judge cost $0.88; generation $0.008.
+
+| Version | Change | Verdict consistency | Faithful | Helpful yes | Kept? | Evidence |
+|---|---|---|---|---|---|---|
+| template/v1 | deterministic: verdict + plain-language labels | 1.00 | 1.00 | 0.00 (all "partly") | baseline | faithful by construction; never engages with the tutor's reasoning |
+| v1 (Haiku 5.5) | task + inputs only | 0.983 | **0.534** (0.41–0.67) | 0.517 (0.40–0.66) | **current** | see failure patterns below |
+| v2 (Haiku 5.5) | + what feedback should contain (tutor's own evidence; experts' evidence when wrong; suggest only real gaps) | 1.00 | 0.621 (0.50–0.74) | 0.293 (0.19–0.41) | no | targeted patterns 1 and 3: faithful 14 fixed / 9 broken (within noise); helpful-yes 18 lost / 5 gained, because concrete next-time tips mostly disappeared. Remaining failures shift to endorsing the tutor's speculation as "well supported" and math slips (e.g. 23/8 again) |
+
+**Failure patterns in v1** (27 unfaithful of 58, read by hand from the judge's rationales):
+1. *Redundant advice that misrepresents the tutor* — "to strengthen it, note X" where the tutor already said X (e.g. `P11:c_c5f5b1a74feb`, `P09:c_6b721f2aa4ad`). The prompt doesn't say what feedback should contain, so the model always adds a "to improve" tip and invents a gap.
+2. *Math slips and invented facts* — "23/8 checks out" (true sum 24/8, `P06:c_0c1b039cbb1d`); "the tens digit" for a hundreds-digit slip (`P10:c_73bc0c6e5f9e`); a minutes/seconds mix-up that can't produce 44 (`P09:c_d6b5a092748d`).
+3. *Critiquing what the tutor never wrote* — e.g. their follow-up question, which the generator isn't given (`P13:c_7373106e0859`).
+4. Possibly judge strictness — `P07:c_a3d1cd22b975` was failed for one unhedged statement. Calibration will show whether the judge is too strict.
+
+**After v2:** v2 trades helpfulness for a faithfulness gain that is within noise, so it is dropped (ties → simpler). In both versions most unfaithful items are on *correct* verdicts (v2: 9 of 28), where the model goes beyond the label match and judges the tutor's whole reasoning — which needs math the model gets wrong. Candidates for the next single change: the model (Sonnet 5.5 on v1; addresses math slips) or narrowing the scope (explain why the experts' label fits; don't assess the rest of the tutor's reasoning). Cost so far for this component: $1.38.
+
+**Next step (before v2):** (a) rate `evals/human/feedback_ratings.jsonl` so the judge can be calibrated (until then 0.534 may be off in either direction); (b) one element at a time, chosen from the patterns: pattern 1 points to a prompt element (what feedback should and shouldn't contain), pattern 2 to the model (Sonnet). Headline/expert-reply split already applies the "decompose into small steps" idea; routing by verdict isn't supported by the data (faithful 17/28 correct vs 13/28 wrong — CIs overlap).

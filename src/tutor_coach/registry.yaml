@@ -48,3 +48,18 @@
   downstream: [expert (profile view)]
   eval: evals/profile_aggregator.py
   slice: S1
+
+- name: feedback_generator
+  purpose: tell the tutor how their diagnosis compares with the experts' and show the expert's reply
+  input: conversation, tutor's mistake + why answers, parsed error type, verdict, expert annotations
+  output: headline (from verdict) + explanation + expert reply
+  model_call: true
+  why_llm: only the explanation; must beat the deterministic template (template/v1) on helpfulness without losing faithfulness. Headline and expert reply are copied, never generated
+  model_role: feedback_generator   # config.yaml
+  prompt: prompts/feedback_generator/v1.md
+  baseline: template (feedback_generator.template)
+  tool_calls: []
+  upstream: [error_grader]
+  downstream: [tutor (feedback view)]
+  eval: evals/feedback_generator.py (LLM judge evals/feedback_judge.py, uncalibrated until evals/human/feedback_ratings.jsonl is rated)
+  slice: S1

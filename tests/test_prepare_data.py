@@ -91,6 +91,10 @@ def test_mrbench_uses_only_labelled_versions(mrbench):
 def test_human_sample_is_dev_only_and_unfilled(bridge):
     dev_ids = {r["conv_id"] for r in bridge["dev"] if r["diagnosis_gradable"]}
     rows = [json.loads(x) for x in (ROOT / "evals" / "human" / "s1_tutor_answers.jsonl").read_text().splitlines()]
-    assert 25 <= len(rows) <= 35
+    assert 25 <= len(rows) <= 45
     assert all(r["conv_id"] in dev_ids for r in rows)
+    screen = ROOT / "data" / "processed" / "diagnosability_dev.jsonl"
+    if screen.exists():   # rebuilt from the diagnosability screen (data report Q15)
+        ok = {r["conv_id"] for r in map(json.loads, screen.read_text().splitlines()) if r["agreed"] == "diagnosable"}
+        assert {r["conv_id"] for r in rows} == ok
     assert all([a["id"] for a in r["answers"]] == ["mistake", "why", "next_step", "reply"] for r in rows)

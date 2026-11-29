@@ -1,0 +1,214 @@
+{
+  "rows": 1002,
+  "fields": [
+    "problem",
+    "topic",
+    "reference_solution",
+    "student_incorrect_solution",
+    "incorrect_index",
+    "incorrect_step",
+    "error_category",
+    "error_description",
+    "dialog_history",
+    "student_correct_response"
+  ],
+  "nulls": {
+    "problem": 0,
+    "topic": 0,
+    "reference_solution": 0,
+    "student_incorrect_solution": 0,
+    "incorrect_index": 0,
+    "incorrect_step": 0,
+    "error_category": 0,
+    "error_description": 295,
+    "dialog_history": 0,
+    "student_correct_response": 0
+  },
+  "unique_problems": 612,
+  "solutions_per_problem": {
+    "4": 15,
+    "2": 154,
+    "1": 377,
+    "3": 44,
+    "7": 2,
+    "5": 13,
+    "6": 5,
+    "8": 2
+  },
+  "exact_duplicate_solutions": 390,
+  "topic": [
+    {
+      "label": "Math Word Problem",
+      "count": 1002,
+      "pct": 100.0,
+      "rare": false
+    }
+  ],
+  "steps_per_solution": {
+    "n": 1002,
+    "min": 3,
+    "p25": 5,
+    "median": 5,
+    "p75": 6,
+    "max": 15,
+    "mean": 5.9
+  },
+  "incorrect_index": [
+    {
+      "label": "2",
+      "count": 252,
+      "pct": 25.1,
+      "rare": false
+    },
+    {
+      "label": "1",
+      "count": 244,
+      "pct": 24.4,
+      "rare": false
+    },
+    {
+      "label": "0",
+      "count": 220,
+      "pct": 22.0,
+      "rare": false
+    },
+    {
+      "label": "3",
+      "count": 187,
+      "pct": 18.7,
+      "rare": false
+    },
+    {
+      "label": "4",
+      "count": 58,
+      "pct": 5.8,
+      "rare": false
+    },
+    {
+      "label": "5",
+      "count": 22,
+      "pct": 2.2,
+      "rare": true
+    },
+    {
+      "label": "6",
+      "count": 14,
+      "pct": 1.4,
+      "rare": true
+    },
+    {
+      "label": "7",
+      "count": 3,
+      "pct": 0.3,
+      "rare": true
+    },
+    {
+      "label": "8",
+      "count": 2,
+      "pct": 0.2,
+      "rare": true
+    }
+  ],
+  "incorrect_index_relative": {
+    "n": 1002,
+    "min": 0.0,
+    "p25": 0.14285714285714285,
+    "median": 0.3333333333333333,
+    "p75": 0.6,
+    "max": 1.0,
+    "mean": 0.4
+  },
+  "incorrect_step_matches_index": 1002,
+  "error_category": [
+    {
+      "label": "Misunderstanding of a question",
+      "count": 287,
+      "pct": 28.6,
+      "rare": false
+    },
+    {
+      "label": "Extra quantity or Missing quantity",
+      "count": 240,
+      "pct": 24.0,
+      "rare": false
+    },
+    {
+      "label": "Missing / Wrong factual knowledge",
+      "count": 140,
+      "pct": 14.0,
+      "rare": false
+    },
+    {
+      "label": "Calculation error easily solved by a calculator",
+      "count": 128,
+      "pct": 12.8,
+      "rare": false
+    },
+    {
+      "label": "None of the above",
+      "count": 87,
+      "pct": 8.7,
+      "rare": false
+    },
+    {
+      "label": "Reached correct solution but proceeded further",
+      "count": 70,
+      "pct": 7.0,
+      "rare": false
+    },
+    {
+      "label": "Unit conversion error",
+      "count": 50,
+      "pct": 5.0,
+      "rare": false
+    }
+  ],
+  "error_description_words": {
+    "n": 1002,
+    "min": 0,
+    "p25": 0,
+    "median": 6,
+    "p75": 10,
+    "max": 72,
+    "mean": 6.9
+  },
+  "error_description_unique": 697,
+  "dialog_turns": {
+    "n": 1002,
+    "min": 3,
+    "p25": 3,
+    "median": 3,
+    "p75": 3,
+    "max": 6,
+    "mean": 3.0
+  },
+  "dialog_last_speaker": [
+    {
+      "label": "Teacher",
+      "count": 1002,
+      "pct": 100.0,
+      "rare": false
+    }
+  ],
+  "problem_words": {
+    "n": 1002,
+    "min": 19,
+    "p25": 38,
+    "median": 47,
+    "p75": 59,
+    "max": 127,
+    "mean": 50.9
+  },
+  "mathdial_overlap": {
+    "stepverify_rows_with_problem_in_mathdial": 1002,
+    "unique_problems_in_mathdial": 612,
+    "mathdial_split_of_matched": {
+      "train": 556,
+      "test": 231
+    }
+  },
+  "mrbench_overlap": {
+    "by_mathdial_problem_field": 0,
+    "problem_text_inside_mrbench_history": 106
+  }
+}

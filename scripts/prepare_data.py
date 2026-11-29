@@ -287,21 +287,34 @@ def write_jsonl(path: Path, rows: list[dict]) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+DIAGNOSABILITY_DEV = ROOT / "data" / "processed" / "diagnosability_dev.jsonl"
+
+
 def write_human_sample(bridge: list[dict]) -> Path:
-    """~30 dev items, balanced over graded error types, for the user to answer as a tutor (judge calibration)."""
+    """Dev items for the user to answer as a tutor (parser check, judge calibration).
+
+    If the diagnosability screen has run (scripts/screen_diagnosable.py, data report Q15), the sample is every dev
+    drill both screen models rated diagnosable — drills a tutor can't diagnose from the shown context would give
+    meaningless answers. Otherwise: 8 per graded error type.
+    """
     rng = random.Random(SEED)
     dev = [i for i in bridge if i["split"] == "dev" and i["diagnosis_gradable"]]
-    per_type = {e: sorted((i for i in dev if i["primary_error_type"] == e), key=lambda i: i["conv_id"])
-                for e in GRADED_ERRORS}
-    picked = []
-    for e in GRADED_ERRORS:
-        pool = per_type[e]
-        picked += rng.sample(pool, min(8, len(pool)))
-    picked = sorted(picked, key=lambda i: i["conv_id"])[:32]
+    if DIAGNOSABILITY_DEV.exists():
+        ok = {r["conv_id"] for r in map(json.loads, DIAGNOSABILITY_DEV.read_text(encoding="utf-8").splitlines())
+              if r["agreed"] == "diagnosable"}
+        picked = sorted((i for i in dev if i["conv_id"] in ok), key=lambda i: i["conv_id"])
+    else:
+        per_type = {e: sorted((i for i in dev if i["primary_error_type"] == e), key=lambda i: i["conv_id"])
+                    for e in GRADED_ERRORS}
+        picked = []
+        for e in GRADED_ERRORS:
+            pool = per_type[e]
+            picked += rng.sample(pool, min(8, len(pool)))
+        picked = sorted(picked, key=lambda i: i["conv_id"])[:32]
     rows = [{"conv_id": i["conv_id"], "lesson_topic": i["lesson_topic"], "history": i["history"],
              "form_version": DRILL_FORM["version"],
              "answers": [{"id": q["id"], "question": q["text"], "answer": ""} for q in DRILL_FORM["questions"]],
-             "intended_error_type": ""} for i in picked]
+             "intended_error_type": "", "context_sufficient": None} for i in picked]
     path = ROOT / "evals" / "human" / "s1_tutor_answers.jsonl"
 
     def has_answers(row: dict) -> bool:
