@@ -1,0 +1,50 @@
+# Pipeline components (source of truth for sync-docs). Slice S1 = diagnosis.
+- name: drill_selector
+  purpose: pick a stratified set of ~20 drills for one assessment (5 per graded error type)
+  input: pool of drill items (conv_id, primary error type), n, seed
+  output: list of conv_ids + per-type counts
+  model_call: false
+  why_no_llm: sampling is a counting task
+  tool_calls: []
+  upstream: [prepared data]
+  downstream: [tutor (drill form)]
+  eval: evals/drill_selector.py
+  slice: S1
+
+- name: reasoning_parser
+  purpose: map the tutor's "why" answer to the error type the tutor believes
+  input: conversation, lesson topic, tutor answers to "what went wrong" and "why"
+  output: error type (guess | misinterpret | careless | right-idea | unclear) + rationale
+  model_call: true
+  why_llm: causes are described in open, varied language; a keyword rule reaches only 0.58 on simulated answers
+  model_role: reasoning_parser   # config.yaml
+  prompt: prompts/reasoning_parser/v3.md
+  tool_calls: []
+  upstream: [tutor (drill form)]
+  downstream: [error_grader]
+  eval: evals/reasoning_parser.py
+  slice: S1
+
+- name: error_grader
+  purpose: decide whether the tutor's diagnosis is acceptable for the conversation
+  input: parsed error type + expert-accepted error types (alternatives.jsonl)
+  output: verdict (correct | wrong | unclear) + rationale
+  model_call: false
+  why_no_llm: membership check against the expert labels (any expert's graded label is accepted)
+  tool_calls: []
+  upstream: [reasoning_parser]
+  downstream: [profile_aggregator, feedback_generator]
+  eval: evals/profile_aggregator.py (end to end; unit tests cover the rule)
+  slice: S1
+
+- name: profile_aggregator
+  purpose: rank the tutor's diagnosis weaknesses with their own answers as evidence
+  input: graded drills (true error type, verdict, tutor's why)
+  output: top weakness (misdiagnoses:X | none), ranked weaknesses, overall error rate
+  model_call: false
+  why_no_llm: counting and ranking; rule k = 3 (D-4)
+  tool_calls: []
+  upstream: [error_grader]
+  downstream: [expert (profile view)]
+  eval: evals/profile_aggregator.py
+  slice: S1

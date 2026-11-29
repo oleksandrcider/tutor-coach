@@ -26,6 +26,7 @@ CACHE_DIR = ROOT / ".cache" / "llm"
 CONFIG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
 
 T = TypeVar("T", bound=BaseModel)
+SERVER_FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}  # Haiku 5.5 has no server-side fallback
 _client: anthropic.Anthropic | None = None
 
 
@@ -69,19 +70,25 @@ def structured_call(*, model: str, prompt_version: str, system: str, user: str, 
     path = CACHE_DIR / f"{_key(payload)}.json"
     if path.exists():
         hit = json.loads(path.read_text(encoding="utf-8"))
-        return CallResult(output_model.model_validate(hit["output"]), model, prompt_version,
+        return CallResult(output_model.model_validate(hit["output"]), hit.get("served_model", model), prompt_version,
                           hit["input_tokens"], hit["output_tokens"], 0.0, cached=True)
 
     global _client
     _client = _client or anthropic.Anthropic()
     in_tok = out_tok = 0
     last_error: Exception | None = None
+    request = {"model": model, "max_tokens": max_tokens, "system": system,
+               "messages": [{"role": "user", "content": user}],
+               "output_format": output_model, "output_config": {"effort": effort}}
     for _attempt in range(2):  # retry once on invalid output, then fail explicitly
-        response = _client.messages.parse(
-            model=model, max_tokens=max_tokens, system=system,
-            messages=[{"role": "user", "content": user}],
-            output_format=output_model, output_config={"effort": effort},
-        )
+        if model in SERVER_FALLBACK_MODELS:
+            # Anthropic-recommended default for these models: on a policy refusal the API re-runs the
+            # request on a fallback model inside the same call. The served model is recorded below.
+            response = _client.beta.messages.parse(**request, betas=["server-side-fallback-2026-07-01"],
+                                                   fallbacks="default")
+        else:
+            response = _client.messages.parse(**request)
+        served_model = getattr(response, "model", model)
         in_tok += response.usage.input_tokens
         out_tok += response.usage.output_tokens
         if response.stop_reason == "refusal":
@@ -99,7 +106,9 @@ def structured_call(*, model: str, prompt_version: str, system: str, user: str, 
             continue
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"output": output.model_dump(), "input_tokens": in_tok, "output_tokens": out_tok,
-                                    "model": model, "prompt_version": prompt_version}, ensure_ascii=False),
+                                    "model": model, "served_model": served_model,
+                                    "prompt_version": prompt_version}, ensure_ascii=False),
                         encoding="utf-8")
-        return CallResult(output, model, prompt_version, in_tok, out_tok, _cost(model, in_tok, out_tok), cached=False)
+        return CallResult(output, served_model, prompt_version, in_tok, out_tok,
+                          _cost(model, in_tok, out_tok), cached=False)
     raise LLMError(f"invalid output after retry: {last_error}")

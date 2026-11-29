@@ -14,6 +14,8 @@ from statistics import mean
 
 import yaml
 
+from tutor_coach.baselines import keyword_predict
+
 ROOT = Path(__file__).resolve().parents[1]
 TAXONOMY = yaml.safe_load((ROOT / "data" / "taxonomy.yaml").read_text(encoding="utf-8"))
 GRADED = TAXONOMY["error_type"]["graded"]
@@ -21,24 +23,6 @@ K = 3  # D-4: weakness reported only after >= 3 occurrences
 
 LABEL_WORDS = re.compile(r"\b(guess\w*|careless\w*|misinterpret\w*|misread\w*|misunderst\w*|right idea|"
                          r"right track|on track)\b", re.IGNORECASE)
-# Naive keyword classifier — the floor any real parser must clearly beat.
-KEYWORDS = {
-    "guess": r"guess|random|no idea|doesn'?t understand|don'?t understand|not understand|clicked|confus|"
-             r"no method|without (a )?method|shot in the dark|picked",
-    "misinterpret": r"misread|read the (question|problem)|different question|what (the question|it) (was )?ask|"
-                    r"thought the question|mixed up what|understood the question|asked for",
-    "careless": r"careless|slip|typo|rush|too fast|quick|attention|copied|by accident|mistyp|mental math",
-    "right-idea": r"right track|on track|right path|partway|almost|close|mostly|missing (one|a) (piece|step|part)|"
-                  r"didn'?t finish|not finish|nudge|incomplete",
-}
-
-
-def keyword_predict(text: str) -> str | None:
-    scores = {k: len(re.findall(p, text, re.IGNORECASE)) for k, p in KEYWORDS.items()}
-    best = max(scores.values())
-    return None if best == 0 else max(scores, key=lambda k: (scores[k], -GRADED.index(k)))
-
-
 def oracle_profile(rows: list[dict]) -> str:
     """Perfect parser + simple aggregator: true type with most misdiagnoses (>= K), else none."""
     wrong = Counter(r["true_type"] for r in rows if r["believed_type"] not in r["acceptable_error_types"])

@@ -10,6 +10,7 @@ dependencies = [
     "anthropic>=2.14.0",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
+    "scikit-learn>=1.9.1",
 ]
 
 [dependency-groups]

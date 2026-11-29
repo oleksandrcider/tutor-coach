@@ -37,5 +37,8 @@ Purpose: turn a low number into an explanation and a tested fix. This is what le
 ```
 
 ## Rules
+- **One element per iteration** (AGENTS.md, iterative workflow): the smallest change that targets the biggest failure bucket — one definition, one rule, a few examples, a model or effort change. Re-run on the same dev items and compare with CIs; keep it only if it helps.
+- **Stop when the target is met.** Don't add complexity "just in case"; an extra rule costs tokens and can break cases that worked.
+- Add the step to the component's iteration table in `docs/05_evaluation/01_eval_summary.md`: version | change | score (CI) | kept?
 - A fix that raises the score on dev but you can't explain is suspicious — check for leakage or overfitting to the dev items.
 - Keep failed experiments in the log; they are evidence of the process.

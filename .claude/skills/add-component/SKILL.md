@@ -14,6 +14,7 @@ A component is not done until it has a contract, a prompt file (if it calls an L
    - One public function `run(inp: Input) -> Output`. No hidden global state.
    - Output includes `rationale` when the component makes a judgement, so feedback and the expert can see why.
 2. **Prompt** (LLM components only) — `prompts/<name>/v1.md`. Never inline prompts in code. The prompt version goes into every output and trace.
+   - **v1 is minimal** (AGENTS.md, iterative workflow): one or two sentences stating the task, plus the output labels. No definitions, rules, examples or edge-case handling. Evaluate v1 first; additions come one per version through `error-analysis`, only when a measured failure pattern calls for them.
    - Ask for structured output matching `Output`; validate it; on validation failure retry once, then return an explicit error, never a guess.
    - Read the model id from config, never hard-code it. Don't send `temperature`/`top_p`/`top_k` (current Claude models reject them); cache calls by (model id, prompt version, input hash) for reproducibility.
 3. **Trace** — wrap `run` in a tracing span with: component name, prompt version, model id, input id, latency, token counts.

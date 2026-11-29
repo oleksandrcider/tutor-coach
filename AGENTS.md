@@ -9,6 +9,12 @@ Business context and success criteria: `docs/01_business_understanding/`. Read t
 - Before leaving a phase, or when an eval result sends you back, run the `crisp-dm-phase-gate` skill and log it in `docs/crisp-dm-log.md`.
 - Don't write modeling code for a slice while that slice's phase 2–3 deliverables are missing — say what's missing instead.
 
+## Iterative workflow: start simple, add complexity only when measured
+- **First version = the simplest thing that could work**, then evaluate it. For an LLM component, `v1` is the task plus the output labels — no definitions, rules, examples or special cases.
+- **Add one element per version** (e.g. v2 = label definitions, v3 = a rule, v4 = few-shot examples), re-run the eval on the same dev items after each, and keep the element only if it helps. Never add two things in one step — you can't tell which one mattered.
+- **Every step is driven by evidence**: a failure pattern from `error-analysis`, not a guess about what might go wrong. If the simple version already meets the target, stop.
+- **Keep the history**: each version stays in `prompts/<component>/vN.md` with its results file, and the iteration table (version → what changed → score → kept?) goes into the component's section of `docs/05_evaluation/01_eval_summary.md`. Same rule for code: a deterministic baseline before anything clever, and simpler models/settings before stronger ones.
+
 ## Skills (in `.claude/skills/`) — use them, don't improvise the procedure
 | When | Skill |
 |---|---|
