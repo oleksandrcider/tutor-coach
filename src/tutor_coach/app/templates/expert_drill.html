@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}{{ tutor.name }} · drill {{ position + 1 }} · tutor-coach{% endblock %}
+{% block main %}
+<p class="small"><a href="/expert/a/{{ a.id }}">{{ m.icon("back", 12) }} {{ tutor.name }} · assessment {{ a.id }}</a></p>
+<div class="page-head" style="margin-top: 12px">
+  <div><h1 class="title">Drill {{ position + 1 }} of {{ a.drill_ids | length }}</h1>
+  <p class="muted"><span class="code">{{ drill.drill_id }}</span> · error position: {{ drill.error_position }} · {{ drill.n_teachers }} teachers</p></div>
+</div>
+{% if not row %}
+  <div class="empty"><h2 class="h2">Not answered yet</h2><p class="muted">{{ tutor.name }} hasn't reached this drill.</p></div>
+{% else %}
+{% set res = row.result %}
+<div class="desk">
+  <section>
+    <h2 class="problem sm">{{ drill.problem }}</h2>
+    <div class="solution">
+      <div class="solution-head"><h3 class="h3">The student's solution, marked</h3><span class="small muted">Margin: the teachers' step and the tutor's pick</span></div>
+      {{ m.review_steps(drill, row.step, "Tutor's pick") }}
+    </div>
+    {{ m.student_explanation(drill) }}
+  </section>
+  <aside aria-label="Tutor's answer and verdicts">
+    <section class="fb">
+      <div class="fb-head"><h3 class="h3">Step</h3>{{ m.step_badge(res.feedback.step_verdict) }}</div>
+      <p>{{ res.step.rationale }}</p>
+    </section>
+    <section class="fb">
+      <div class="fb-head"><h3 class="h3">Explanation</h3>{{ m.explanation_badge(res.feedback) }}</div>
+      <p><span class="muted">Tutor wrote:</span> <span class="quote">“{{ row.explanation }}”</span></p>
+      {% if drill.teacher_descriptions %}<p class="notes-label">What the teachers wrote:</p>
+      <ul class="notes">{% for n in drill.teacher_descriptions %}<li>“{{ n }}”</li>{% endfor %}</ul>{% endif %}
+      {% if res.explanation %}
+      <div class="rationale" style="margin-top: 16px">
+        <p class="small"><b>Explanation grader's rationale</b> · expert only · {{ res.explanation.model }}, {{ res.explanation.prompt_version }}{{ ', cached' if res.explanation.cached }}</p>
+        {% if res.explanation.error %}<p>Grader error: {{ res.explanation.error }}</p>{% else %}<p>{{ res.explanation.rationale }}</p>{% endif %}
+      </div>
+      {% elif res.feedback.explanation_not_graded %}
+      <p class="slot" style="margin-top: 12px">Not graded: {{ {'step_wrong': 'the tutor explained a different step than the teachers marked', 'no_descriptions': 'no teacher described this mistake', 'grader_error': 'the grader returned an error'}[res.feedback.explanation_not_graded] }}.</p>
+      {% endif %}
+    </section>
+    <section class="fb">
+      <div class="fb-head"><h3 class="h3">Reply to the student</h3><span class="verdict none">{{ m.icon("none", 14) }}Not scored yet</span></div>
+      <p class="quote">“{{ row.reply }}”</p>
+      {% if drill.teacher_reply %}<p class="notes-label">A teacher's reply in the source data:</p><ul class="notes"><li>“{{ drill.teacher_reply }}”</li></ul>{% endif %}
+    </section>
+    <section class="fb">
+      <div class="fb-head"><h3 class="h3">Reference solution</h3></div>
+      {% set sol = (res.feedback.sections | last).lines %}
+      <div class="answerbox"><ol>{% for l in sol[:-1] %}<li>{{ l }}</li>{% endfor %}</ol><p class="ans">{{ sol[-1] }}</p></div>
+    </section>
+  </aside>
+</div>
+{% endif %}
+<nav class="pager" aria-label="Drills">
+  {% if position > 0 %}<a href="/expert/a/{{ a.id }}/d/{{ position - 1 }}">{{ m.icon("back", 12) }} Drill {{ position }}</a>{% else %}<span></span>{% endif %}
+  {% if position + 1 < a.drill_ids | length %}<a href="/expert/a/{{ a.id }}/d/{{ position + 1 }}">Drill {{ position + 2 }} {{ m.icon("arrow", 12) }}</a>{% endif %}
+</nav>
+{% endblock %}

@@ -1,21 +1,21 @@
 # Model ids per role. Never hard-code model ids elsewhere (AGENTS.md).
 # Component models are chosen in phase 4.1 by measured comparison on dev.
 models:
-  simulator: claude-haiku-5-5   # simulated tutors: a different tier from the graders (04_project_plan.md)
-  reasoning_parser: claude-sonnet-5-5   # chosen 2026-11-29: ties Opus on 60 dev answers (CIs overlap) at half the cost; Haiku excluded (simulator)
-  feedback_generator: claude-haiku-5-5   # v1 starts with the cheapest model (AGENTS.md: simpler first); compared in 4.1
-  feedback_judge: claude-opus-5-5        # eval only; fixed across generator comparisons, never the simulator model
-  diagnosability_screen: claude-sonnet-5-5   # data prep (phase 3 back-loop): Haiku and Sonnet both run; agreement is reported
-  step_verifier: claude-sonnet-5-5   # data audit (Q19): blind first-wrong-step check of StepVerify; Opus adjudicates disagreements
-  step_verifier_adjudicator: claude-opus-5-5
+  explanation_grader: claude-haiku-5-5        # phase 4.1: Sonnet / Opus within Haiku's CIs on dev (2026-12-05)
+  step_verifier: claude-sonnet-5-5             # data audit: blind first-wrong-step check of StepVerify
+  step_verifier_adjudicator: claude-opus-5-5   # second opinion where the verifier matches no teacher
 
 # Selected prompt version per LLM component (iterations keep older versions in prompts/)
 prompts:
-  reasoning_parser: reasoning_parser/v3   # 2026-11-29 iteration: v2 minimal -> v3 +definitions (kept) -> v4 +commit rule (dropped)
-  feedback_generator: feedback_generator/v1
-  feedback_judge: feedback_judge/v1
-  diagnosability_screen: diagnosability_screen/v1
+  explanation_grader: explanation_grader/v4   # v1 3 labels (pilot); v2 binary; v3 + definitions (not kept); v4 narrowed vagueness clause; v5 + anchors (not kept)
   step_verifier: step_verifier/v1
+
+# Profile aggregator (DM-6): a weakness is reported when it occurs in >= min_occurrences drills and its rate
+# exceeds the tutor's overall error rate by more than margin ("clearly above", agreed rule, k = 3).
+# margin starts at 0 (simplest); it is measured and tuned on MRBench's repliers in S2 (DM-6), never on test.
+profile:
+  min_occurrences: 3
+  margin: 0.0
 
 # USD per 1M tokens, for cost logging (Anthropic published rates, checked 2026-11-29)
 prices:

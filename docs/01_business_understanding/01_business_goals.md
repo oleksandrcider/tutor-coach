@@ -1,5 +1,5 @@
 Scaling high quality tutoring business is a challenge because of the lack of qualified specialists on the market, good at both domain expertise and pedagogic skills. 
-Many businesses hires novice tutors who fail to recognize root causes of student mistakes and provide proper remidiation strategy to help students overcome their challanges.
+Many businesses hire novice tutors who fail to pinpoint and explain where a student's solution goes wrong and to respond with guidance that helps the student fix it.
 
 As a result, businesses either allocate significant costs on training or ignore hiring novices at all.
 

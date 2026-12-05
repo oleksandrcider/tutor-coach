@@ -1,0 +1,13 @@
+{# Station strip: the whole assessment, current drill emphasised. Needs a, done, position (or none). #}
+<div class="strip"><div class="wrap strip-in">
+  <ol class="stations" aria-label="Assessment progress">
+    {% for d in a.drill_ids %}
+    {% set i = loop.index0 %}
+    {% if i == position %}<li class="now" aria-current="step"><span title="Drill {{ i + 1 }}"></span></li>
+    {% elif d in done %}<li class="done"><a href="/a/{{ a.id }}/d/{{ i }}/feedback" title="Drill {{ i + 1 }}: feedback"><span class="visually-hidden">Drill {{ i + 1 }}, answered</span></a></li>
+    {% else %}<li><span title="Drill {{ i + 1 }}"></span></li>{% endif %}
+    {% endfor %}
+  </ol>
+  <p class="strip-text">{% if position is not none %}<b>Drill {{ position + 1 }} of {{ a.drill_ids | length }}</b> · {% endif %}{{ done | length }} answered</p>
+  <p class="strip-note">Saved after every drill. Leave any time; start again with the same name to resume.</p>
+</div></div>

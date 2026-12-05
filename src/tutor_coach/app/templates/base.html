@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}tutor-coach{% endblock %}</title>
+<link rel="preload" href="{{ url_for('static', path='fonts/schibsted-grotesk-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', path='fonts/literata-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', path='app.css') }}">
+<link rel="icon" href="{{ url_for('static', path='favicon.svg') }}" type="image/svg+xml">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="/">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 5H5v12h3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M11 9h6M11 13h4" stroke="#fff" stroke-width="2"/></svg>
+      tutor-coach
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" {% if section == 'tutor' %}aria-current="page"{% endif %}>Assessment</a>
+      <a href="/expert" {% if section == 'expert' %}aria-current="page"{% endif %}>Expert</a>
+    </nav>
+    {% block who %}{% endblock %}
+  </div>
+</header>
+{% block strip %}{% endblock %}
+<main class="wrap">
+{% block main %}{% endblock %}
+</main>
+<script src="{{ url_for('static', path='app.js') }}" defer></script>
+</body>
+</html>

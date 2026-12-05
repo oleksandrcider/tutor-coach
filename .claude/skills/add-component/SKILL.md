@@ -1,6 +1,6 @@
 ---
 name: add-component
-description: Use when creating a new pipeline component or stage in tutor-coach (drill selector, reasoning parser, decision grader, reply scorer, feedback generator, profile aggregator, or anything new), or when splitting/merging components.
+description: Use when creating a new pipeline component or stage in tutor-coach (drill selector, step grader, explanation grader, reply scorer, feedback generator, profile aggregator, or anything new), or when splitting/merging components.
 ---
 
 # Add a pipeline component (CRISP-DM phase 4)
@@ -23,15 +23,15 @@ A component is not done until it has a contract, a prompt file (if it calls an L
 6. **Registry** — add an entry to `src/tutor_coach/registry.yaml`:
 
 ```yaml
-- name: reasoning_parser
-  purpose: map the tutor's free-text reasoning to taxonomy labels
-  input: TutorAnswer (reply, reasoning)
-  output: Decision (error_type, strategy, intention, rationale)
+- name: explanation_grader
+  purpose: judge whether the tutor's explanation describes the same mistake as the teachers
+  input: drill (problem, step) + tutor explanation + teachers' descriptions
+  output: verdict (same | different) + rationale
   model_call: true        # LLM call?
   tool_calls: []          # external tools / DB
-  upstream: [response_intake]
-  downstream: [decision_grader]
-  eval: evals/reasoning_parser.py
+  upstream: [step_grader]
+  downstream: [feedback_generator, profile_aggregator]
+  eval: evals/explanation_grader.py
 ```
 
 7. Run `sync-docs` so the diagram and component table pick it up.

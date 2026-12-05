@@ -11,7 +11,7 @@ The log is the evidence for the report's CRISP-DM section, so never skip it.
 ## Vertical slices, not waterfall
 
 Phases 1 and 2 (data understanding of both datasets) are done once for the whole project. After that, work goes in **vertical slices** defined in `docs/01_business_understanding/04_project_plan.md`: each slice runs phases 3→5 end to end for a thin piece of the system, going back to phase 2 when it needs more data understanding.
-Slices: S1 = diagnosis only (drill → reasoning parser → grader → feedback → profile); S2 adds strategy + valid alternatives; S3 adds reply quality from MRBench.
+Slices: S1 = find and explain the mistake (drill selector → step grader → explanation grader → feedback → profile); S2 adds reply quality from MRBench.
 Gate each slice against only the checklist items it touches. The full checklist must pass before the final report (phase 6).
 
 | # | Folder | Exit criteria file |

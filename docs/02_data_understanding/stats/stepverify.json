@@ -199,16 +199,82 @@
     "max": 127,
     "mean": 50.9
   },
-  "mathdial_overlap": {
-    "stepverify_rows_with_problem_in_mathdial": 1002,
-    "unique_problems_in_mathdial": 612,
-    "mathdial_split_of_matched": {
-      "train": 556,
-      "test": 231
-    }
-  },
   "mrbench_overlap": {
-    "by_mathdial_problem_field": 0,
-    "problem_text_inside_mrbench_history": 106
+    "problems_inside_mrbench_v3_history": 139
+  },
+  "teacher_agreement": {
+    "solutions_with_2plus_teachers": 235,
+    "pairs": 679,
+    "step_same": 0.601,
+    "step_kappa": 0.491,
+    "step_within_one": 0.867,
+    "category_same": 0.302,
+    "category_kappa": 0.132,
+    "category_specific_agreement": {
+      "Calculation error easily solved by a calculator": 0.2,
+      "Extra quantity or Missing quantity": 0.38,
+      "Missing / Wrong factual knowledge": 0.13,
+      "Misunderstanding of a question": 0.36,
+      "None of the above": 0.15,
+      "Reached correct solution but proceeded further": 0.58,
+      "Unit conversion error": 0.18
+    },
+    "category_top_confusions": [
+      [
+        [
+          "Extra quantity or Missing quantity",
+          "Misunderstanding of a question"
+        ],
+        89
+      ],
+      [
+        [
+          "Calculation error easily solved by a calculator",
+          "Misunderstanding of a question"
+        ],
+        51
+      ],
+      [
+        [
+          "Calculation error easily solved by a calculator",
+          "Extra quantity or Missing quantity"
+        ],
+        50
+      ],
+      [
+        [
+          "Missing / Wrong factual knowledge",
+          "Misunderstanding of a question"
+        ],
+        49
+      ],
+      [
+        [
+          "Misunderstanding of a question",
+          "None of the above"
+        ],
+        40
+      ]
+    ]
+  },
+  "drill_pool_majority_step": {
+    "solutions": 162,
+    "with_majority_description": 147,
+    "error_position": {
+      "first": 36,
+      "middle": 87,
+      "late": 39
+    },
+    "teachers_per_solution": {
+      "2": 88,
+      "3": 42,
+      "4": 13,
+      "5": 11,
+      "6": 4,
+      "7": 2,
+      "8": 2
+    },
+    "annotations": 463,
+    "minority_annotations": 51
   }
 }

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}{{ tutor.name }} · tutor-coach{% endblock %}
+{% block main %}
+<p class="small"><a href="/expert">{{ m.icon("back", 12) }} All tutors</a></p>
+<div class="page-head" style="margin-top: 12px">
+  <div><h1 class="title">{{ tutor.name }}</h1>
+  <p class="muted">Assessment&nbsp;{{ a.id }} · {{ a.drill_ids | length }}&nbsp;drills from the {{ a.pool }}&nbsp;pool&nbsp;· {{ 'finished' if a.status == 'finished' else 'in progress, ' ~ (done | length) ~ ' answered' }}</p></div>
+  {% if history | length > 1 %}
+  <nav class="history" aria-label="Assessments"><b class="small muted">Assessments</b>{% for h in history %}{% set label = loop.index ~ ' · ' ~ (h.drill_ids | length) ~ ' drills' ~ ('' if h.status == 'finished' else ', in progress') %}{% if h.id == a.id %}<span aria-current="page">{{ label }}</span>{% else %}<a href="/expert/a/{{ h.id }}">{{ label }}</a>{% endif %}{% endfor %}</nav>
+  {% endif %}
+</div>
+{% if profile %}
+  {{ m.profile_headline(profile, done, "A starting point for the session, not a verdict. Check the drills behind a weakness before acting on it; the explanation grader's rationale is on each drill page and is not shown to the tutor.") }}
+  <section class="section">
+    <h2 class="h2">Weaknesses</h2>
+    {{ m.weakness_table(profile, show_ids=True) }}
+  </section>
+  {% for w in profile.weaknesses if w.weakness in DIAGNOSIS and w.drill_ids %}
+  <section class="section">
+    <h2 class="h3">Where “{{ weakness(w.weakness).name | lower }}” showed <span class="muted" style="font-weight:400">· {{ w.occurrences }} of {{ w.opportunities }} drills</span></h2>
+    <div class="table-scroll"><table class="ev">
+      <thead><tr><th>Drill</th><th>Problem</th><th>Step: tutor / teachers</th><th>Tutor's explanation</th><th>Explanation</th></tr></thead>
+      <tbody>
+      {% for d in w.drill_ids %}
+        {% set pos = a.drill_ids.index(d) %}
+        {% set row = done[d] %}
+        {% set fb = row.result.feedback %}
+        <tr>
+          <td class="pos"><a href="/expert/a/{{ a.id }}/d/{{ pos }}" aria-label="Open drill {{ pos + 1 }}">{{ pos + 1 }}</a></td>
+          <td class="excerpt">{{ pool[d].problem | truncate(110) }}</td>
+          <td><b class="{{ 'm-right' if fb.step_verdict == 'correct' else 'm-wrong' }}">{{ row.step }}</b> / {{ pool[d].accepted_step }}</td>
+          <td><span class="quote">“{{ row.explanation | truncate(160) }}”</span></td>
+          <td>{{ m.explanation_badge(fb) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  {% endfor %}
+{% else %}
+  <div class="empty"><h2 class="h2">Profile not built yet</h2>
+  <p class="muted">{{ done | length }} of {{ a.drill_ids | length }} drills answered. The profile is built when the tutor finishes; the answers so far are below.</p></div>
+{% endif %}
+<section class="section">
+  <h2 class="h2">All drills</h2>
+  <p class="hint">Outlined: drills where the top weakness showed. Open a drill for the tutor's full answer and the grader's rationale.</p>
+  {{ m.cells(a, done, expert_href(a.id), show_ids=True, hits=(profile.weaknesses | selectattr("weakness", "equalto", profile.top_weakness) | map(attribute="drill_ids") | first) if profile and profile.top_weakness != NO_WEAKNESS else ()) }}
+</section>
+{% endblock %}

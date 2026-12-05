@@ -1,0 +1,166 @@
+{
+  "component": "explanation_grader",
+  "split": "dev",
+  "model": "claude-opus-5-5",
+  "prompt_version": "explanation_grader/v4",
+  "n": 10,
+  "errors": 0,
+  "false_penalty": 0.0,
+  "false_penalty_ci95": [
+    0.0,
+    0.0
+  ],
+  "detection": 1.0,
+  "detection_ci95": [
+    1.0,
+    1.0
+  ],
+  "n_heldout": 5,
+  "n_otherdrill": 5,
+  "verdicts_by_kind": {
+    "heldout": {
+      "same": 5
+    },
+    "otherdrill": {
+      "different": 5
+    }
+  },
+  "baseline_always_same": {
+    "false_penalty": 0.0,
+    "detection": 0.0
+  },
+  "baseline_word_overlap": {
+    "threshold": 0.143,
+    "false_penalty": 0.4,
+    "detection": 0.8,
+    "n_heldout": 5,
+    "n_otherdrill": 5
+  },
+  "cost_usd": 0.0541,
+  "predictions": [
+    {
+      "item_id": "x_2d48d1467709_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "she thought the double counting of 8 meant there were 16, not 8",
+      "references": [
+        "If Bill double-counted 8 toddlers, how many extra toddlers did he include?"
+      ],
+      "verdict": "same",
+      "rationale": "Teacher points to the extra count from double-counting being 8, not 16. The tutor says the same: the student took double-counting 8 to mean 16 extra instead of 8.",
+      "error": null
+    },
+    {
+      "item_id": "x_764ab1d294a4_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Has not understood that there were 15 games when the comparison was made.",
+      "references": [
+        "student calculated the number of video games that brian had after losing 5. then calculated the next step with the 20 video games."
+      ],
+      "verdict": "same",
+      "rationale": "Both say the student used 20 instead of the 15 Brian had at the time of the comparison. The tutor's explanation names the same quantity error as the teacher.",
+      "error": null
+    },
+    {
+      "item_id": "x_3cf5a355df05_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "(\"when pension rights begin\", \"number of years of pension\")",
+      "references": [
+        "She thought she received 5% for every year she worked.",
+        "Student does not seem to understand how to calculate pensions"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor's explanation is two phrases, 'when pension rights begin' and 'number of years of pension'. Read with Step 0, these point to the student counting the 5% from year 0 for 20 years instead of starting after year 20. That matches the first teacher's description that the student applied 5% to every year worked.",
+      "error": null
+    },
+    {
+      "item_id": "x_10987bef0445_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "student didn't consider the time to go top to bottom",
+      "references": [
+        "length and travel time given / length based on square description"
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's point is that the student took the side from the length and the square description instead of using the given width travel time. The tutor says the student ignored the time to cross the other way (the 30-minute width trip), which is the same error seen from what was left out.",
+      "error": null
+    },
+    {
+      "item_id": "x_220b9797eff4_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "the student thinks that because the total amount of seed that they have versus how much they need outways then they have enough for what they need to do with no left over.",
+      "references": [
+        "Correct maths but misunderstood the question."
+      ],
+      "verdict": "same",
+      "rationale": "Both say the student wrongly concluded there would be no leftover seed, even though the 1000 sq ft the bags cover is more than the 792 sq ft lawn. The teacher calls this misunderstanding the question. The tutor describes the same wrong conclusion at Step 2.",
+      "error": null
+    },
+    {
+      "item_id": "x_764ab1d294a4_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Calculated post-its that were used with numbers available although it was already determined how many post-its were used.",
+      "references": [
+        "Has not understood that there were 15 games when the comparison was made.",
+        "student calculated the number of video games that brian had after losing 5. then calculated the next step with the 20 video games."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to post-its, which do not appear in this problem. The actual error is using 20 instead of 15 for Brian's games at the time of the comparison.",
+      "error": null
+    },
+    {
+      "item_id": "x_ef0f8fc5a476_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Daily wage per worker = $105 \"Daily wage per worker = $42\"",
+      "references": [
+        "Talia's mom is currently 39, not 42."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to daily wages per worker, which are not part of this problem, so it does not identify the error in Step 2.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff4f791e45f9_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "the 14 fish need to be split between the 2 aquariaums.",
+      "references": [
+        "added a fictional box weight",
+        "weight of the box"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation talks about fish and aquariums, which do not appear in this problem. It does not address the student adding an extra 2 pounds for the box in Step 0.",
+      "error": null
+    },
+    {
+      "item_id": "x_34b1620685c9_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Lillibeth's strawberries extra.",
+      "references": [
+        "The student is double counting the first 25 songs."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to strawberries and a person named Lillibeth, neither of which appears in this problem. It does not mention the double counting of the original 25 songs.",
+      "error": null
+    },
+    {
+      "item_id": "x_966930ea870a_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "has double counted one each of the extra yolks",
+      "references": [
+        "Added days of week twice",
+        "calculated number of days twice"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'extra yolks', which are not part of this problem, and does not identify the double-counting of days per week.",
+      "error": null
+    }
+  ]
+}

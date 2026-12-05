@@ -1,100 +1,84 @@
-"""Invariants of data/processed (run scripts/prepare_data.py first). Guards against leakage and label drift."""
+"""Checks on scripts/prepare_data.py outputs (run the script first; tests read data/processed/)."""
 
 from __future__ import annotations
 
-import hashlib
 import json
-from collections import defaultdict
+from collections import Counter
 from pathlib import Path
 
 import pytest
-import yaml
+
+from evals.common import verify_test_hash
 
 ROOT = Path(__file__).resolve().parents[1]
-PROCESSED = ROOT / "data" / "processed"
-SPLITS = ["fewshot", "dev", "test"]
-TAXONOMY = yaml.safe_load((ROOT / "data" / "taxonomy.yaml").read_text(encoding="utf-8"))
-GRADED = set(TAXONOMY["error_type"]["graded"])
-ALL_ERRORS = GRADED | set(TAXONOMY["error_type"]["not_graded"])
+P = ROOT / "data" / "processed"
+SPLITS = ("fewshot", "dev", "test")
 
 
-def read(name: str) -> list[dict]:
-    return [json.loads(line) for line in (PROCESSED / name).read_text(encoding="utf-8").splitlines()]
+def load(name: str) -> list[dict]:
+    return [json.loads(x) for x in (P / name).read_text(encoding="utf-8").splitlines()]
 
 
 @pytest.fixture(scope="module")
-def bridge() -> dict[str, list[dict]]:
-    return {s: read(f"bridge_{s}.jsonl") for s in SPLITS}
+def data():
+    if not (P / "drills_dev.jsonl").exists():
+        pytest.skip("run scripts/prepare_data.py first")
+    return {s: {"drills": load(f"drills_{s}.jsonl"), "replies": load(f"replies_{s}.jsonl")} for s in SPLITS}
 
 
-@pytest.fixture(scope="module")
-def mrbench() -> dict[str, list[dict]]:
-    return {s: read(f"mrbench_{s}.jsonl") for s in SPLITS}
+def test_groups_never_cross_splits(data):
+    owner = {}
+    for s in SPLITS:
+        for x in data[s]["drills"] + data[s]["replies"]:
+            assert owner.setdefault(x["group_id"], s) == s
 
 
-def test_test_files_match_frozen_hash():
-    for line in (PROCESSED / "test.sha256").read_text().splitlines():
-        digest, name = line.split()
-        assert hashlib.sha256((PROCESSED / name).read_bytes()).hexdigest() == digest, f"{name} changed"
+def test_drill_pool_matches_decision_d6(data):
+    drills = [d for s in SPLITS for d in data[s]["drills"]]
+    # 162 majority-step solutions minus 2 where every majority teacher says there is no error (Q9)
+    assert len(drills) == 160 and len({d["drill_id"] for d in drills}) == 160
+    for d in drills:
+        c = Counter(d["teacher_steps"])
+        assert d["n_teachers"] >= 2 and c[d["accepted_step"]] > d["n_teachers"] / 2
+        assert 0 <= d["accepted_step"] < len(d["steps"])
 
 
-@pytest.mark.parametrize("key", ["group_id", "conv_id", "session_id"])
-def test_bridge_keys_never_span_splits(bridge, key):
-    seen = defaultdict(set)
-    for split, rows in bridge.items():
-        for r in rows:
-            seen[r[key]].add(split)
-    assert not [k for k, v in seen.items() if len(v) > 1]
+def test_no_drill_where_teachers_say_there_is_no_error(data):
+    import scripts.prepare_data as prep
+    assert not any(prep.says_no_error(d) for s in SPLITS for d in data[s]["drills"])
+    assert prep.says_no_error({"teacher_descriptions": ["there is no error, this is a correct solution"]})
+    assert not prep.says_no_error({"teacher_descriptions": ["no error here", "added 10 twice"]})
 
 
-def test_groups_and_conversations_never_span_splits_across_datasets(bridge, mrbench):
-    seen = defaultdict(set)
-    for split in SPLITS:
-        for r in bridge[split] + mrbench[split]:
-            seen[("group", r["group_id"])].add(split)
-            seen[("conv", r["conv_id"])].add(split)
-        for r in mrbench[split]:
-            for cid in r["matched_bridge_conv_ids"]:
-                seen[("conv", cid)].add(split)
-    assert not [k for k, v in seen.items() if len(v) > 1]
+def test_teacher_reply_is_not_in_what_the_tutor_sees(data):
+    for d in (d for s in SPLITS for d in data[s]["drills"]):
+        if d["teacher_reply"]:
+            assert d["teacher_reply"] not in d["student_explanation"] and d["teacher_reply"] not in d["steps"]
 
 
-def test_bridge_labels_follow_taxonomy(bridge):
-    for rows in bridge.values():
-        for r in rows:
-            assert r["annotations"], "conversation without annotations should have been dropped (T-3)"
-            for a in r["annotations"]:
-                assert a["error_type"] in ALL_ERRORS
-                assert a["error_type_graded"] == (a["error_type"] in GRADED)
-            graded = {a["error_type"] for a in r["annotations"] if a["error_type_graded"]}
-            assert set(r["acceptable_error_types"]) == graded
-            assert r["diagnosis_gradable"] == bool(graded)
-            assert (r["primary_error_type"] in graded) if graded else r["primary_error_type"] is None
+def test_reply_items_keep_human_labels(data):
+    items = [i for s in SPLITS for i in data[s]["replies"]]
+    assert len(items) == 224
+    assert all(r["labels"] for i in items for r in i["responses"])
 
 
-def test_alternatives_cover_every_item_and_match_annotations(bridge):
-    items = {r["conv_id"]: r for rows in bridge.values() for r in rows}
-    alts = read("alternatives.jsonl")
-    assert {a["conv_id"] for a in alts} == set(items)
-    for a in alts:
-        assert [x["label"] for x in a["acceptable_error_types"]] == items[a["conv_id"]]["acceptable_error_types"]
-        assert a["split"] == items[a["conv_id"]]["split"]
+def test_explanation_refs_come_from_the_same_split_and_annotations(data):
+    for s in SPLITS:
+        drills = {d["drill_id"]: d for d in data[s]["drills"]}
+        refs = load(f"explanation_refs_{s}.jsonl")
+        assert refs and all(r["split"] == s and r["drill_id"] in drills for r in refs)
+        descs = {d["drill_id"]: d["teacher_descriptions"] for d in drills.values()}
+        others = {x for v in descs.values() for x in v}
+        for r in refs:
+            own = descs[r["drill_id"]]
+            if r["kind"] == "heldout":
+                assert not r["gold_different"] and r["explanation"] in own and r["explanation"] not in r["references"]
+                assert set(r["references"]) | {r["explanation"]} == set(own)
+            else:
+                assert r["kind"] == "otherdrill" and r["gold_different"] and r["references"] == own
+                assert r["explanation"] in others and r["explanation"] not in own
 
 
-def test_mrbench_uses_only_labelled_versions(mrbench):
-    for rows in mrbench.values():
-        for r in rows:
-            assert set(r["versions"]) <= {"V1", "V2", "v3_dev"}
-            assert all(resp["labels"] for resp in r["responses"].values())
+def test_test_split_is_frozen(data):
+    verify_test_hash()   # raises SystemExit if a test file changed
 
-
-def test_human_sample_is_dev_only_and_unfilled(bridge):
-    dev_ids = {r["conv_id"] for r in bridge["dev"] if r["diagnosis_gradable"]}
-    rows = [json.loads(x) for x in (ROOT / "evals" / "human" / "s1_tutor_answers.jsonl").read_text().splitlines()]
-    assert 25 <= len(rows) <= 45
-    assert all(r["conv_id"] in dev_ids for r in rows)
-    screen = ROOT / "data" / "processed" / "diagnosability_dev.jsonl"
-    if screen.exists():   # rebuilt from the diagnosability screen (data report Q15)
-        ok = {r["conv_id"] for r in map(json.loads, screen.read_text().splitlines()) if r["agreed"] == "diagnosable"}
-        assert {r["conv_id"] for r in rows} == ok
-    assert all([a["id"] for a in r["answers"]] == ["mistake", "why", "next_step", "reply"] for r in rows)

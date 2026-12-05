@@ -1,4 +1,4 @@
-"""Deterministic checks on StepVerify's marked steps (data report Q19): no LLM.
+"""Deterministic checks on StepVerify's marked steps: no LLM.
 
 - wrong arithmetic: the step contains a computation "a op b ... = c" whose left side doesn't evaluate to c.
 - went past the answer: the reference final answer appears in a student step before the last one, and the
@@ -123,6 +123,7 @@ def main() -> None:
                                                       not in x["teacher_categories"] for x in past),
     }
     out = ROOT / "data" / "processed" / "stepverify_code_checks.jsonl"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in res), encoding="utf-8")
     print(json.dumps(summary, indent=1))
     print("saved", out.relative_to(ROOT))

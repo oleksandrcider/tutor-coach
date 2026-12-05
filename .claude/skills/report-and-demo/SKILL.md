@@ -13,7 +13,7 @@ Assemble from existing docs; don't rewrite content that already exists, link or 
 
 1. **Problem & business logic in scope** — from `docs/01_business_understanding/`, plus an explicit out-of-scope list
 2. **CRISP-DM application** — phase by phase, from `docs/crisp-dm-log.md`, including back-loops with the metric that triggered them
-3. **Data** — sources, audit highlights, splits, simulated tutors and their limitations
+3. **Data** — sources, audit highlights, splits, where evaluation labels come from (D-8) and their limitations
 4. **Architecture** — diagram + component table + walkthrough from `docs/04_modeling/01_architecture.md`
 5. **Evaluation** — eval summary table, judge calibration, success criteria verdict (met / not met, with numbers and CI), error analysis and why scores aren't higher
 6. **Agentic development setup** — `AGENTS.md`, the skills in `.claude/skills/` (one line each: what it enforces), hooks, and an honest reflection: what worked, where the agent needed correcting
@@ -37,6 +37,6 @@ Timed run-of-show for ≤10 minutes:
 Demo cases to prepare (pick real items, store their ids in the script):
 1. A tutor answer that matches the expert → positive feedback
 2. A valid alternative that differs from the expert → not penalized
-3. A wrong diagnosis (e.g. calls a careless error a misconception) → feedback with expert answer
+3. A wrong diagnosis (e.g. marks the step where the wrong number appears instead of where the reasoning breaks) → feedback with the teacher's description
 4. A tutor profile after several drills → top weakness with the tutor's own replies as evidence
-5. A competent simulated tutor → no invented weakness
+5. The expert replier from MRBench as a tutor → no invented weakness

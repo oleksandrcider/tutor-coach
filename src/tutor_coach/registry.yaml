@@ -1,65 +1,49 @@
-# Pipeline components (source of truth for sync-docs). Slice S1 = diagnosis.
+# Pipeline components (source of truth for sync-docs). Added with the add-component skill.
 - name: drill_selector
-  purpose: pick a stratified set of ~20 drills for one assessment (5 per graded error type)
-  input: pool of drill items (conv_id, primary error type), n, seed
-  output: list of conv_ids + per-type counts
-  model_call: false
-  why_no_llm: sampling is a counting task
+  purpose: pick one assessment's ~20 drills, stratified by error position, explanation-gradable drills first
+  input: drill pool + tutor seed + drills already seen
+  output: drill ids, per-position counts
+  model_call: false       # deterministic sampling; no judgement needed
   tool_calls: []
-  upstream: [prepared data]
-  downstream: [tutor (drill form)]
+  upstream: []
+  downstream: [step_grader, explanation_grader]
   eval: evals/drill_selector.py
-  slice: S1
-
-- name: reasoning_parser
-  purpose: map the tutor's "why" answer to the error type the tutor believes
-  input: conversation, lesson topic, tutor answers to "what went wrong" and "why"
-  output: error type (guess | misinterpret | careless | right-idea | unclear) + rationale
-  model_call: true
-  why_llm: causes are described in open, varied language; a keyword rule reaches only 0.58 on simulated answers
-  model_role: reasoning_parser   # config.yaml
-  prompt: prompts/reasoning_parser/v3.md
+- name: step_grader
+  purpose: grade the tutor's first-wrong-step pick against the teachers' majority step (D-6)
+  input: drill + tutor's step index
+  output: StepVerdict (correct / wrong), distance, minority-teacher flag, rationale
+  model_call: false       # exact match; an LLM adds nothing
   tool_calls: []
-  upstream: [tutor (drill form)]
-  downstream: [error_grader]
-  eval: evals/reasoning_parser.py
-  slice: S1
-
-- name: error_grader
-  purpose: decide whether the tutor's diagnosis is acceptable for the conversation
-  input: parsed error type + expert-accepted error types (alternatives.jsonl)
-  output: verdict (correct | wrong | unclear) + rationale
-  model_call: false
-  why_no_llm: membership check against the expert labels (any expert's graded label is accepted)
+  upstream: [drill_selector]
+  downstream: [feedback_generator]
+  eval: evals/step_grader.py
+- name: explanation_grader
+  purpose: judge whether the tutor's explanation describes the same mistake as the teachers' descriptions
+  input: drill (problem, steps, marked step) + tutor's explanation + teachers' descriptions
+  output: ExplanationVerdict (same / different) + rationale, or an explicit error
+  model_call: true        # meaning, not wording: teachers and tutors describe one mistake in very different words
+  model: claude-haiku-5-5
+  prompt_version: explanation_grader/v4
   tool_calls: []
-  upstream: [reasoning_parser]
-  downstream: [profile_aggregator, feedback_generator]
-  eval: evals/profile_aggregator.py (end to end; unit tests cover the rule)
-  slice: S1
-
-- name: profile_aggregator
-  purpose: rank the tutor's diagnosis weaknesses with their own answers as evidence
-  input: graded drills (true error type, verdict, tutor's why)
-  output: top weakness (misdiagnoses:X | none), ranked weaknesses, overall error rate
-  model_call: false
-  why_no_llm: counting and ranking; rule k = 3 (D-4)
-  tool_calls: []
-  upstream: [error_grader]
-  downstream: [expert (profile view)]
-  eval: evals/profile_aggregator.py
-  slice: S1
-
+  upstream: [drill_selector]
+  downstream: [feedback_generator]
+  eval: evals/explanation_grader.py
 - name: feedback_generator
-  purpose: tell the tutor how their diagnosis compares with the experts' and show the expert's reply
-  input: conversation, tutor's mistake + why answers, parsed error type, verdict, expert annotations
-  output: headline (from verdict) + explanation + expert reply
-  model_call: true
-  why_llm: only the explanation; must beat the deterministic template (template/v1) on helpfulness without losing faithfulness. Headline and expert reply are copied, never generated
-  model_role: feedback_generator   # config.yaml
-  prompt: prompts/feedback_generator/v1.md
-  baseline: template (feedback_generator.template)
+  purpose: tell the tutor after each drill whether the step and explanation match the teachers, with the teachers' notes and the reference solution
+  input: drill + step verdict + tutor's explanation + explanation verdict (or none)
+  output: Feedback (sections, markdown text, step / explanation verdicts, not-graded reason)
+  model_call: false       # v1 is a fixed template: faithful and consistent with the graders by construction (DM-5 baseline)
+  version: template/v1
   tool_calls: []
-  upstream: [error_grader]
-  downstream: [tutor (feedback view)]
-  eval: evals/feedback_generator.py (LLM judge evals/feedback_judge.py, uncalibrated until evals/human/feedback_ratings.jsonl is rated)
-  slice: S1
+  upstream: [step_grader, explanation_grader]
+  downstream: []
+  eval: evals/feedback_generator.py
+- name: profile_aggregator
+  purpose: turn one tutor's per-drill evidence into ranked weaknesses with the drills behind each, or "none"
+  input: per-drill evidence (diagnosis from feedback_generator output; reply weaknesses in S2) + k and margin from config
+  output: Profile (top weakness, per-weakness occurrences / opportunities / rate / drill ids, overall rate, rationale)
+  model_call: false       # counting and ranking; deterministic by AGENTS.md
+  tool_calls: []
+  upstream: [feedback_generator]
+  downstream: []
+  eval: evals/profile_aggregator.py   # stub until S2 (DM-6 on MRBench repliers); S1: tests/components/test_profile_aggregator.py

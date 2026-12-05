@@ -1,4 +1,4 @@
-"""Blind LLM check of StepVerify's teacher annotations (data report Q19).
+"""Blind LLM check of StepVerify's teacher annotations.
 
 For each unique student solution, a model finds the first incorrect step (and picks an error category) WITHOUT
 seeing any teacher's annotation. A teacher's step annotation counts as "likely correct" when it equals the
@@ -102,6 +102,7 @@ def main() -> None:
                                             for r in g],
             "prompt_version": PROMPT_VERSION,
         })
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("".join(json.dumps(o, ensure_ascii=False, sort_keys=True) + "\n" for o in out),
                         encoding="utf-8")
 

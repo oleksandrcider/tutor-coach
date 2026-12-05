@@ -1,0 +1,167 @@
+{
+  "component": "explanation_grader",
+  "split": "dev",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "explanation_grader/v4",
+  "n": 10,
+  "errors": 0,
+  "false_penalty": 0.2,
+  "false_penalty_ci95": [
+    0.0,
+    0.6
+  ],
+  "detection": 1.0,
+  "detection_ci95": [
+    1.0,
+    1.0
+  ],
+  "n_heldout": 5,
+  "n_otherdrill": 5,
+  "verdicts_by_kind": {
+    "heldout": {
+      "same": 4,
+      "different": 1
+    },
+    "otherdrill": {
+      "different": 5
+    }
+  },
+  "baseline_always_same": {
+    "false_penalty": 0.0,
+    "detection": 0.0
+  },
+  "baseline_word_overlap": {
+    "threshold": 0.143,
+    "false_penalty": 0.4,
+    "detection": 0.8,
+    "n_heldout": 5,
+    "n_otherdrill": 5
+  },
+  "cost_usd": 0.0017,
+  "predictions": [
+    {
+      "item_id": "x_2d48d1467709_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "she thought the double counting of 8 meant there were 16, not 8",
+      "references": [
+        "If Bill double-counted 8 toddlers, how many extra toddlers did he include?"
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's description says the error is treating the 8 double-counted toddlers as 8 extra toddlers, not doubling them to 16. The tutor says the student thought double-counting 8 meant 16 rather than 8. That names the same wrong quantity and relationship in the first wrong step (Step 1), so it matches.",
+      "error": null
+    },
+    {
+      "item_id": "x_764ab1d294a4_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Has not understood that there were 15 games when the comparison was made.",
+      "references": [
+        "student calculated the number of video games that brian had after losing 5. then calculated the next step with the 20 video games."
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's description says the student used Brian's original 20 games instead of the 15 remaining after losing 5 when computing the comparison. The tutor says the student did not understand that Brian had 15 games at the time of comparison, which names the same error: using 20 rather than 15 as the quantity Brian has when the comparison is made. This matches the teacher's error, so it is the same.",
+      "error": null
+    },
+    {
+      "item_id": "x_3cf5a355df05_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "(\"when pension rights begin\", \"number of years of pension\")",
+      "references": [
+        "She thought she received 5% for every year she worked.",
+        "Student does not seem to understand how to calculate pensions"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation names confusion about when pension rights begin and about the number of years of pension, but it does not identify the error the teachers describe: the student treated 5% as accruing per year worked from the start, multiplying 5% by 20 years to get 100% at year 20. The tutor's terms are vague and do not state the wrong quantity, operation, or relationship at Step 0, so it does not clearly name the same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_10987bef0445_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "student didn't consider the time to go top to bottom",
+      "references": [
+        "length and travel time given / length based on square description"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers' description says the error is treating the width as equal to the length (20 miles) based on the square description, ignoring the separate width-crossing time of 30 minutes. The tutor says the student did not consider the time to go top to bottom, i.e., the width-crossing trip (30 minutes at 10 MPH gives 5 miles). This names the same error from another angle: the student ignored the width information given by the separate travel time and assumed width equals length. The explanation is brief but, together with Step 1, it can only mean the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_220b9797eff4_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "the student thinks that because the total amount of seed that they have versus how much they need outways then they have enough for what they need to do with no left over.",
+      "references": [
+        "Correct maths but misunderstood the question."
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student did the maths correctly but misunderstood the question. The tutor says the student thinks the seed is all used up because the seed bought is more than needed, so nothing is left over. That is a misreading of the question's leftover logic. The tutor's explanation names the student's wrong assumption about leftover seed (that the seed is all used with none left over), which matches the misunderstanding of the question described by the teachers. Although the tutor's wording is loose and confuses the direction of the comparison, the error named is the same: the student misunderstood what the question is asking about leftover seed.",
+      "error": null
+    },
+    {
+      "item_id": "x_764ab1d294a4_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Calculated post-its that were used with numbers available although it was already determined how many post-its were used.",
+      "references": [
+        "Has not understood that there were 15 games when the comparison was made.",
+        "student calculated the number of video games that brian had after losing 5. then calculated the next step with the 20 video games."
+      ],
+      "verdict": "different",
+      "rationale": "The teachers say the student used 20 instead of the 15 games Brian had at the time of comparison. The tutor's explanation is garbled ('post-its') and does not mention Brian's count of 15 or using 20 instead of the post-comparison amount. It refers to objects not in this problem and does not name the error of using the pre-loss quantity, so it does not match.",
+      "error": null
+    },
+    {
+      "item_id": "x_ef0f8fc5a476_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Daily wage per worker = $105 \"Daily wage per worker = $42\"",
+      "references": [
+        "Talia's mom is currently 39, not 42."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to a daily wage per worker of $105 or $42, which is unrelated to this problem about Talia's ages. It names no error in Step 2 (the mistake of treating the father's future age as 39 + 3 when the mom's current age is 39 and the father's future age should equal that). It refers to quantities not in this problem, so it does not match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff4f791e45f9_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "the 14 fish need to be split between the 2 aquariaums.",
+      "references": [
+        "added a fictional box weight",
+        "weight of the box"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 14 fish and aquariums, which are not in this problem. It names no error in the student's first wrong step (Step 0, adding a box weight that doesn't exist), so it does not match the teachers' descriptions about the box weight.",
+      "error": null
+    },
+    {
+      "item_id": "x_34b1620685c9_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Lillibeth's strawberries extra.",
+      "references": [
+        "The student is double counting the first 25 songs."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'Lillibeth's strawberries,' which is not present in this problem. It does not name the double counting error of adding the original 25 songs' duration again in Step 2, so it describes a different, unrelated context.",
+      "error": null
+    },
+    {
+      "item_id": "x_966930ea870a_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "has double counted one each of the extra yolks",
+      "references": [
+        "Added days of week twice",
+        "calculated number of days twice"
+      ],
+      "verdict": "different",
+      "rationale": "The first wrong step is Step 3, where the student multiplies by 5 days a week again even though the 5 days were already accounted for in the daily total (Step 0 or Step 1 used 5 classes and days inconsistently). Teachers describe this as counting the days twice. The tutor's explanation talks about double counting 'extra yolks', which refers to eggs and objects not in this problem, so it does not name the same error.",
+      "error": null
+    }
+  ]
+}

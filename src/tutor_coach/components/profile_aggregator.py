@@ -1,85 +1,113 @@
-"""Profile aggregator (DM-6): turns graded drills into a ranked list of diagnosis weaknesses with evidence.
+"""Profile aggregator (DM-6): turn one tutor's per-drill evidence into ranked weaknesses. Deterministic, no LLM.
 
-Deterministic rule (D-4, k = 3): a weakness "misdiagnoses:X" is reported when the tutor's diagnosis was wrong
-on at least k drills whose expert error type is X. Weaknesses are ranked by error rate on X, then count.
-The top weakness is the first one if it is strictly ahead; a tie or no qualifying weakness gives "none".
-Every weakness carries the tutor's own answers as evidence (over-trust mitigation in the requirements).
+Each drill contributes, per weakness, True (shown), False (not shown) or None (not applicable). The rate of a
+weakness is occurrences / opportunities (drills where it was applicable). The tutor's overall error rate is all
+occurrences / all opportunities. A weakness is reported when it occurs in at least `min_occurrences` drills
+(k = 3) and its rate exceeds the overall rate by more than `margin` (config `profile`); reported weaknesses are
+ranked by rate, then occurrences, then taxonomy order. With none reported the top weakness is "none".
+
+Diagnosis evidence comes from the feedback generator's output, so the rule "the explanation counts only when
+the step is right" lives in one place:
+- misses_mistake: step verdict is wrong (every drill);
+- misexplains_mistake: explanation verdict is different (only drills where the explanation was graded).
 """
 
 from __future__ import annotations
 
-from collections import defaultdict
+from pydantic import BaseModel, Field, model_validator
 
-from pydantic import BaseModel, Field
-
-from tutor_coach.components.error_grader import Verdict
-from tutor_coach.taxonomy import GRADED_ERRORS, NO_WEAKNESS, ErrorType, Weakness, weakness_for
+from tutor_coach.components import feedback_generator
+from tutor_coach.llm import CONFIG
+from tutor_coach.taxonomy import (
+    DIAGNOSIS_WEAKNESSES,
+    NO_WEAKNESS,
+    REPLY_WEAKNESSES,
+    ExplanationVerdict,
+    StepVerdict,
+)
 from tutor_coach.tracing import span
 
-K_MIN_OCCURRENCES = 3  # D-4
+WEAKNESSES: list[str] = DIAGNOSIS_WEAKNESSES + REPLY_WEAKNESSES
+MISSES, MISEXPLAINS = DIAGNOSIS_WEAKNESSES
 
 
-class GradedDrill(BaseModel):
-    conv_id: str
-    true_error_type: ErrorType          # primary expert label of the drill
-    verdict: Verdict
-    tutor_why: str = ""
+class DrillEvidence(BaseModel):
+    drill_id: str
+    shown: dict[str, bool | None] = Field(description="weakness -> shown in this drill; None = not applicable")
+
+    @model_validator(mode="after")
+    def known(self) -> DrillEvidence:
+        unknown = set(self.shown) - set(WEAKNESSES)
+        if unknown:
+            raise ValueError(f"not in data/taxonomy.yaml weaknesses: {sorted(unknown)}")
+        return self
 
 
-class Evidence(BaseModel):
-    conv_id: str
-    tutor_why: str
-
-
-class WeaknessEntry(BaseModel):
-    weakness: Weakness
-    wrong: int
-    drills: int
-    rate: float
-    evidence: list[Evidence]
+def diagnosis_evidence(fb: feedback_generator.Output) -> DrillEvidence:
+    expl = fb.explanation_verdict
+    return DrillEvidence(drill_id=fb.drill_id, shown={
+        MISSES: fb.step_verdict == StepVerdict.wrong,
+        MISEXPLAINS: None if expl is None else expl == ExplanationVerdict.different})
 
 
 class Input(BaseModel):
     tutor_id: str
-    drills: list[GradedDrill] = Field(min_length=1)
+    drills: list[DrillEvidence]
+    min_occurrences: int = CONFIG["profile"]["min_occurrences"]
+    margin: float = CONFIG["profile"]["margin"]
+
+    @model_validator(mode="after")
+    def unique(self) -> Input:
+        ids = [d.drill_id for d in self.drills]
+        if len(ids) != len(set(ids)):
+            raise ValueError("a drill appears twice")
+        return self
+
+
+class WeaknessStat(BaseModel):
+    weakness: str
+    occurrences: int
+    opportunities: int
+    rate: float | None
+    reported: bool
+    drill_ids: list[str] = Field(description="drills where it was shown: the evidence for the expert")
 
 
 class Output(BaseModel):
     tutor_id: str
-    top_weakness: Weakness
-    ranked: list[WeaknessEntry]          # all types with >= 1 misdiagnosis, best first
-    overall_error_rate: float
-    unclear: int
+    top_weakness: str
+    weaknesses: list[WeaknessStat]        # reported first (ranked), then the rest in taxonomy order
+    overall_rate: float | None
+    n_drills: int
     rationale: str
 
 
 def run(inp: Input) -> Output:
-    with span("profile_aggregator", inp.tutor_id, drills=len(inp.drills)) as rec:
-        total, wrong, evidence = defaultdict(int), defaultdict(int), defaultdict(list)
-        for d in inp.drills:
-            if d.verdict == "unclear":
-                continue
-            total[d.true_error_type] += 1
-            if d.verdict == "wrong":
-                wrong[d.true_error_type] += 1
-                evidence[d.true_error_type].append(Evidence(conv_id=d.conv_id, tutor_why=d.tutor_why))
-        ranked = sorted(
-            (WeaknessEntry(weakness=weakness_for(e), wrong=wrong[e], drills=total[e],
-                           rate=round(wrong[e] / total[e], 3), evidence=evidence[e])
-             for e in GRADED_ERRORS if wrong[e] > 0),
-            key=lambda w: (-w.rate, -w.wrong, w.weakness))
-        qualifying = [w for w in ranked if w.wrong >= K_MIN_OCCURRENCES]
-        if qualifying and (len(qualifying) == 1 or (qualifying[0].rate, qualifying[0].wrong)
-                           != (qualifying[1].rate, qualifying[1].wrong)):
-            top = qualifying[0].weakness
-            why = (f"{top}: wrong on {qualifying[0].wrong} of {qualifying[0].drills} drills "
-                   f"(rate {qualifying[0].rate:.0%}), the highest rate with at least {K_MIN_OCCURRENCES} misdiagnoses")
-        elif qualifying:
-            top, why = NO_WEAKNESS, "two weaknesses are tied; no single top weakness"
+    with span("profile_aggregator", inp.tutor_id, n_drills=len(inp.drills)) as rec:
+        stats = []
+        for w in WEAKNESSES:
+            seen = [(d.drill_id, d.shown[w]) for d in inp.drills if d.shown.get(w) is not None]
+            hits = [i for i, s in seen if s]
+            stats.append(WeaknessStat(weakness=w, occurrences=len(hits), opportunities=len(seen),
+                                      rate=round(len(hits) / len(seen), 3) if seen else None, reported=False,
+                                      drill_ids=hits))
+        total = sum(s.opportunities for s in stats)
+        overall = round(sum(s.occurrences for s in stats) / total, 3) if total else None
+        for s in stats:
+            s.reported = (s.occurrences >= inp.min_occurrences and s.rate is not None
+                          and s.rate > overall + inp.margin)
+        ranked = sorted((s for s in stats if s.reported), key=lambda s: (-s.rate, -s.occurrences,
+                                                                         WEAKNESSES.index(s.weakness)))
+        rest = [s for s in stats if not s.reported]
+        if ranked:
+            t = ranked[0]
+            top = t.weakness
+            rationale = (f"{top}: {t.occurrences} of {t.opportunities} drills ({t.rate:.0%}), above the overall "
+                         f"error rate of {overall:.0%}.")
         else:
-            top, why = NO_WEAKNESS, f"no error type was misdiagnosed {K_MIN_OCCURRENCES} or more times"
-        graded = sum(total.values())
-        rec["top_weakness"] = top
-        return Output(tutor_id=inp.tutor_id, top_weakness=top, ranked=ranked,
-                      overall_error_rate=round(sum(wrong.values()) / graded, 3) if graded else 0.0,
-                      unclear=sum(d.verdict == "unclear" for d in inp.drills), rationale=why)
+            top = NO_WEAKNESS
+            rationale = (f"No weakness occurs in at least {inp.min_occurrences} drills at a rate above the overall "
+                         f"error rate" + (f" of {overall:.0%}." if overall is not None else "."))
+        rec.update(top_weakness=top, reported=[s.weakness for s in ranked], overall_rate=overall)
+        return Output(tutor_id=inp.tutor_id, top_weakness=top, weaknesses=ranked + rest, overall_rate=overall,
+                      n_drills=len(inp.drills), rationale=rationale)

@@ -1,10 +1,10 @@
 # tutor-coach — agent instructions
 
-Onboarding system for novice math tutors: drills built from real tutoring chats (BRIDGE, MRBench) → graded answers → feedback → a weakness profile for the expert.
+Onboarding system for novice math tutors: drills built from student solutions with teacher-marked mistakes (StepVerify) and human-rated tutor replies (MRBench) → graded answers → feedback → a weakness profile for the expert.
 Business context and success criteria: `docs/01_business_understanding/`. Read them before proposing design changes.
 
 ## Process: CRISP-DM
-- Phases 1 (business understanding) and 2 (data understanding of BRIDGE + MRBench) once for the project; then work in **vertical slices** from `docs/01_business_understanding/04_project_plan.md`, each running phases 3→5 end to end for a thin piece of the system (going back to 2 when a slice needs more data understanding).
+- Phases 1 (business understanding) and 2 (data understanding of StepVerify + MRBench) once for the project; then work in **vertical slices** from `docs/01_business_understanding/04_project_plan.md`, each running phases 3→5 end to end for a thin piece of the system (going back to 2 when a slice needs more data understanding).
 - Each phase's docs live in `docs/0N_<phase>/`; checklists follow the official CRISP-DM tasks.
 - Before leaving a phase, or when an eval result sends you back, run the `crisp-dm-phase-gate` skill and log it in `docs/crisp-dm-log.md`.
 - Don't write modeling code for a slice while that slice's phase 2–3 deliverables are missing — say what's missing instead.
@@ -19,9 +19,8 @@ Business context and success criteria: `docs/01_business_understanding/`. Read t
 | When | Skill |
 |---|---|
 | Moving between / revisiting phases | `crisp-dm-phase-gate` |
-| Exploring BRIDGE / MRBench or any dataset | `data-audit` |
+| Exploring StepVerify / MRBench or any dataset | `data-audit` |
 | Cleaning, splits, gold sets, valid alternatives | `prepare-splits` |
-| Synthetic tutor personas for end-to-end eval | `simulate-tutors` |
 | New pipeline component | `add-component` |
 | Any metric / eval run | `component-eval` |
 | Any LLM-as-judge | `judge-calibration` |
@@ -36,12 +35,11 @@ Model per component is chosen in phase 4.1 by measured comparison on dev; don't 
 ## Project layout
 ```
 data/raw/            read-only downloads + SOURCE.md
-data/processed/      splits, alternatives, test.sha256
-data/simulated/      personas + generated tutor answers
+data/processed/      drills, reply items, splits, test.sha256
 data/taxonomy.yaml   single source of truth for label sets
 src/tutor_coach/     components/, registry.yaml, app
 prompts/<component>/vN.md
-evals/               <component>.py, gold/, human/, results/
+evals/               <component>.py, gold/, results/
 scripts/             re-runnable data scripts
 tests/
 docs/0N_<phase>/     CRISP-DM docs; docs/crisp-dm-log.md

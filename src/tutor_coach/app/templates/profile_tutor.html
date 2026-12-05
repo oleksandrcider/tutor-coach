@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}Your profile · tutor-coach{% endblock %}
+{% block who %}<p class="bar-who">Tutor <b>{{ tutor.name }}</b></p>{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div><h1 class="title">Your profile</h1>
+  <p class="muted">Assessment {{ a.id }} · {{ profile.n_drills }} drills · finished</p></div>
+  <form method="post" action="/start"><input type="hidden" name="name" value="{{ tutor.name }}"><input type="hidden" name="length" value="{{ a.drill_ids | length }}">
+    <button class="btn ghost" type="submit">Take another assessment</button></form>
+</div>
+{{ m.profile_headline(profile, done, "A starting point for your first session with an expert, not a verdict. Every number below comes from your own answers.") }}
+<section class="section">
+  <h2 class="h2">Weaknesses</h2>
+  {{ m.weakness_table(profile) }}
+</section>
+<section class="section">
+  <h2 class="h2">Your drills</h2>
+  <p class="hint">Open any drill to read its feedback again.</p>
+  {{ m.cells(a, done, tutor_href(a.id)) }}
+</section>
+{% endblock %}

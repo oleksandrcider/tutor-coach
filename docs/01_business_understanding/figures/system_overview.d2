@@ -1,0 +1,35 @@
+# tutor-coach at a glance. Source of truth: 03_data_mining_goals.md. Render:
+#   d2 --layout elk --theme 0 --pad 40 system_overview.d2 system_overview.svg
+direction: right
+
+classes: {
+  person: {shape: person; style: {fill: "#F4F1EA"; stroke: "#8A8170"; font-size: 18}}
+  code: {style: {fill: "#EEF2F7"; stroke: "#5B6B82"; border-radius: 10; font-size: 18}}
+  llm: {style: {fill: "#E8F0FE"; stroke: "#3B6EA8"; stroke-width: 3; border-radius: 10; font-size: 18}}
+  data: {shape: cylinder; style: {fill: "#F7F7F7"; stroke: "#9A9A9A"; font-size: 15}}
+}
+
+drills: "Teacher-marked\nstudent solutions" {class: data}
+tutor: "Novice tutor" {class: person}
+grade: "Grade the answers" {
+  class: code
+  grid-rows: 3
+  grid-gap: 18
+  step: "Wrong step?\n(exact check)" {class: code}
+  explain: "Explanation right?\n(AI judge)" {class: llm}
+  reply: "Good reply?\n(AI judge)" {class: llm}
+}
+feedback: "Feedback\nper drill" {class: llm}
+profile: "Weakness\nprofile" {class: code}
+expert: "Expert tutor" {class: person}
+
+drills -> tutor: "~20 drills"
+tutor -> grade: "answers"
+grade -> feedback
+feedback -> tutor: {style.stroke-dash: 4}
+grade -> profile
+profile -> expert: "where to focus"
+
+legend: |md
+  **Blue border** = AI (LLM) step · grey = plain code
+| {near: bottom-center; style.font-size: 14}

@@ -12,10 +12,19 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "scikit-learn>=1.9.1",
     "streamlit>=1.67.0",
+    "langfuse>=5.2.0",
+    "fastapi>=0.165.2",
+    "uvicorn>=0.55.0",
+    "jinja2>=3.1.6",
+    "python-multipart>=0.0.34",
 ]
+
+[project.scripts]
+tutor-coach-app = "tutor_coach.app.web:main"   # web app (README: Run the app)
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pytest>=8.3",
     "ruff>=0.8",
 ]
@@ -29,3 +38,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tutor_coach"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]   # lets tests import evals/ and scripts-free helpers from the repo root
+testpaths = ["tests"]

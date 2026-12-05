@@ -10,7 +10,7 @@ Every component in `src/tutor_coach/registry.yaml` must have a current results f
 ## Procedure
 
 1. Read the component's contract and registry entry.
-2. **Pick metrics** from `references/metrics.md` for that component. Write one line justifying each. Include a **baseline** (majority class, random, keyword rule, or "copy the expert's strategy") — a score means nothing without one.
+2. **Pick metrics** from `references/metrics.md` for that component. Write one line justifying each. Include a **baseline** (majority class, random, keyword rule, or a fixed template) — a score means nothing without one.
 3. **Gold set** `evals/gold/<name>.jsonl`: ≥30 items from `dev` while iterating; the final run uses `test` (verify `data/processed/test.sha256` first). Include edge cases: rare classes, valid alternatives, competent tutors, ambiguous items.
 4. **Run** `python -m evals.run <name> --split dev|test`. Re-use the LLM cache keyed by (model id, prompt version, input hash); fixed seeds for any sampling in code. Never send `temperature` — current Claude models reject it. Prefer the Batch API for full runs (50% cheaper).
 5. **Save** `evals/results/<name>/<YYYY-MM-DD>_<split>_<prompt_version>.json` with: metrics, baseline metrics, n, model ids, prompt version, per-item predictions.

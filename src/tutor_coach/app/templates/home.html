@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}{% block title %}Assessment · tutor-coach{% endblock %}
+{% block main %}
+<div class="home">
+  <section>
+    <h1 class="title">Find the first wrong step, then say what went wrong.</h1>
+    <p class="lede">Each drill is a word problem and a student's worked solution with one mistake in it. Real teachers marked where it goes wrong and described it; your answers are checked against them, and an expert uses your profile to plan your first session.</p>
+    <div class="how">
+      <ol>
+        <li><b>1</b><p><strong>Pick the first wrong step</strong> in the student's numbered solution. It counts when it is the step most teachers marked.</p></li>
+        <li><b>2</b><p><strong>Say what is wrong in it</strong> in your own words. It is compared with the teachers' descriptions on meaning, not wording.</p></li>
+        <li><b>3</b><p><strong>Write your reply</strong> to the student, as you would send it. Replies are saved now and scored in a later version.</p></li>
+      </ol>
+    </div>
+  </section>
+  <aside>
+    <form class="start" method="post" action="/start">
+      <h2 class="h2">Start or resume</h2>
+      <p class="hint" style="margin-top: 4px">Use the same name each time; an unfinished assessment picks up where you left off.</p>
+      {% if error %}<div class="alert" role="alert">{{ m.icon("alert") }}{{ error }}</div>{% endif %}
+      <div class="q" style="margin-top: 16px">
+        <label class="q-label" for="name">Your name or tutor ID</label>
+        <input type="text" id="name" name="name" value="{{ name or '' }}" autocomplete="name" required maxlength="80" placeholder="e.g. Olena Kovalenko">
+      </div>
+      <fieldset class="q choice">
+        <legend class="q-label">Length</legend>
+        <label><input type="radio" name="length" value="{{ FULL_LENGTH }}" checked><span><b>Full assessment · {{ FULL_LENGTH }} drills</b><span class="small">Enough for each weakness to show up 3 or more times.</span></span></label>
+        <label><input type="radio" name="length" value="5"><span><b>Short run · 5 drills</b><span class="small">For demos. Too short for a reliable profile.</span></span></label>
+      </fieldset>
+      <div class="actions"><button class="btn" type="submit">Start {{ m.icon("arrow") }}</button></div>
+    </form>
+  </aside>
+</div>
+{% endblock %}

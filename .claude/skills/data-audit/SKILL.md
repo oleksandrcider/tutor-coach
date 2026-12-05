@@ -1,6 +1,6 @@
 ---
 name: data-audit
-description: Use when loading, exploring, or profiling the BRIDGE or MRBench datasets (or any new dataset) for tutor-coach, when the user asks about label distributions, data quality, dataset overlap, or when producing the CRISP-DM data understanding report.
+description: Use when loading, exploring, or profiling the StepVerify or MRBench datasets (or any new dataset) for tutor-coach, when the user asks about label distributions, data quality, dataset overlap, or when producing the CRISP-DM data understanding report.
 ---
 
 # Data audit (CRISP-DM phase 2)
@@ -14,10 +14,10 @@ Goal: know the data well enough to decide splits, taxonomy, and which components
 3. **Write `scripts/audit_<dataset>.py`** that is re-runnable and prints/saves:
    - row count, unique conversations, nulls per field, exact and near-duplicate conversations
    - conversation length (turns, tokens) distribution
-   - label distribution for every annotation field (BRIDGE: error type, strategy, intention; MRBench: each quality dimension) — counts and %, flag classes < 3% as rare
-   - cross-tab error type × strategy (BRIDGE) — shows whether "valid alternative" strategies exist per error type
+   - label distribution for every annotation field (StepVerify: first wrong step, error category, description coverage; MRBench: each quality dimension) — counts and %, flag classes < 3% as rare
+   - annotator agreement wherever an item has several annotations (StepVerify: same step, same category; Cohen's κ) — decides which labels can serve as a grading key
    - for MRBench: how many responses per dialog and from which tutors; label agreement if multiple annotators
-4. **Measure overlap.** MRBench includes BRIDGE dialogs. Match conversations across datasets (normalize whitespace/case, then compare the conversation history) and report how many overlap. This drives the split strategy in `prepare-splits`.
+4. **Measure overlap.** Some StepVerify problems also appear inside MRBench conversations, and one StepVerify solution can carry several annotations. Match by normalized problem text and report how many overlap. This drives the split strategy in `prepare-splits`.
 5. **Write the report** to `docs/02_data_understanding/01_data_report.md`:
    - Sources table, schema table, distributions (tables, plus charts saved to `docs/02_data_understanding/figures/`)
    - Data quality issues, each with: what, how many rows, decision (drop / keep / merge class / relabel)

@@ -27,19 +27,19 @@ Within a vertical slice, check only the items that slice touches; the full check
 ## §2 Data understanding
 
 **2.1 Collect initial data**
-- [ ] BRIDGE and MRBench downloaded to `data/raw/`; source, version, license, citation in `SOURCE.md`
+- [ ] StepVerify and MRBench downloaded to `data/raw/`; source, version, license, citation in `SOURCE.md`
 
 **2.2 Describe data**
 - [ ] Format, record counts, fields with types and meaning (from the real files, not memory)
 
 **2.3 Explore data**
-- [ ] Label distributions: error type, strategy, intention (BRIDGE); MRBench quality dimensions
-- [ ] Error type × strategy cross-tab (input for valid alternatives)
-- [ ] Overlap between MRBench and BRIDGE measured
+- [ ] Label distributions: first wrong step, error category, description coverage (StepVerify); MRBench quality dimensions
+- [ ] Teacher agreement on step and category where solutions have several annotations (input for the accepted-answer key)
+- [ ] Overlap between StepVerify problems and MRBench conversations measured
 
 **2.4 Verify data quality**
 - [ ] Quality issues listed with counts and a decision each: missing labels, "Other"/"N/A", very short conversations, annotator disagreement
-- [ ] Decision: which needs synthetic data (simulated tutors) and why
+- [ ] Decision: where every evaluation label comes from (dataset annotations only, D-8)
 - Evidence: `docs/02_data_understanding/01_data_report.md` (`data-audit`)
 
 ## §3 Data preparation
@@ -52,11 +52,11 @@ Within a vertical slice, check only the items that slice touches; the full check
 
 **3.3 Construct data**
 - [ ] `data/taxonomy.yaml` derived from the data (incl. agreed class merges)
-- [ ] Valid-alternatives set built (`data/processed/alternatives.jsonl`)
-- [ ] Simulated tutor personas + answers with gold weaknesses, realisation rate checked (`simulate-tutors`)
+- [ ] Accepted-answer key per drill built (majority step, teachers' descriptions, reference solution)
+- [ ] Gold sets derived from annotations for each judge (e.g. held-out teacher descriptions, other drills' descriptions), dev only
 
 **3.4 Integrate data**
-- [ ] BRIDGE and MRBench joined by a stable `conv_id`; overlapping dialogs deduplicated
+- [ ] StepVerify and MRBench grouped by problem (`group_id`); overlapping problems kept in one split
 
 **3.5 Format data**
 - [ ] Processed data matches the component contracts (JSONL, field names from the taxonomy)
@@ -69,9 +69,9 @@ Within a vertical slice, check only the items that slice touches; the full check
 - [ ] Per component: prompted LLM vs deterministic code, model choice, with reasons (cost, latency, quality)
 
 **4.2 Generate test design** — done *before* building
-- [ ] Splits by `conv_id` (fewshot / dev / test), test frozen with hash
+- [ ] Splits by `group_id` (fewshot / dev / test), test frozen with hash
 - [ ] Gold set, metric, baseline and target fixed per component (from `03_data_mining_goals.md`)
-- [ ] Human-labelled samples ready for judge calibration
+- [ ] Reference items for every LLM judge built from dataset annotations
 
 **4.3 Build model**
 - [ ] Each component built via `add-component`: contract, versioned prompt, tracing, test, eval stub, registry entry
@@ -86,11 +86,11 @@ Within a vertical slice, check only the items that slice touches; the full check
 
 **5.1 Evaluate results**
 - [ ] Final metrics on `test` for every component (hash verified)
-- [ ] Business success criteria verdict: top-1 weakness ≥ 80% after ~20 drills (with CI); false-penalty rate on valid alternatives
+- [ ] Business success criteria verdict: top-1 weakness agreement ≥ 80% after ~20 drills on MRBench's repliers (with CI); false-penalty rate on valid alternatives
 - [ ] Every below-target metric explained (`error-analysis`)
 
 **5.2 Review process**
-- [ ] Anything overlooked? Leakage checks (dev/test, simulator vs judge model), test-set reuse, uncalibrated judges
+- [ ] Anything overlooked? Leakage checks (dev/test, few-shot vs eval items), test-set reuse, uncalibrated judges
 - [ ] Back-loops recorded in `docs/crisp-dm-log.md`
 
 **5.3 Determine next steps**

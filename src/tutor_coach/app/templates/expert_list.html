@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}Tutors · tutor-coach{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div><h1 class="title">Tutors</h1>
+  <p class="muted">Latest assessment per tutor. Open a profile to see the drills behind each weakness.</p></div>
+</div>
+{% if rows %}
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Tutor</th><th>Status</th><th>Top weakness</th><th class="num">Assessments</th><th><span class="visually-hidden">Open</span></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    {% set a = r.assessment %}
+    <tr>
+      <td><b>{{ r.tutor.name }}</b><br><span class="code">{{ r.tutor.id }}</span></td>
+      <td>
+        {% if not a %}<span class="status"><i></i>Not started</span>
+        {% elif a.status == 'finished' %}<span class="status finished"><i></i>Finished · {{ a.drill_ids | length }} drills</span>
+        {% else %}<span class="status in_progress"><i></i>In progress · {{ r.answered }} of {{ a.drill_ids | length }}</span>{% endif %}
+      </td>
+      <td>
+        {% if r.top_weakness and r.top_weakness != NO_WEAKNESS %}<b>{{ weakness(r.top_weakness).name }}</b>
+        {% elif r.top_weakness == NO_WEAKNESS %}<span class="muted">None stands out</span>
+        {% else %}<span class="muted">Profile when finished</span>{% endif %}
+      </td>
+      <td class="num">{{ r.n_assessments }}</td>
+      <td class="num">{% if a %}<a href="/expert/a/{{ a.id }}">Open {{ 'profile' if a.status == 'finished' else 'answers' }}</a>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">
+  <h2 class="h2">No tutors yet</h2>
+  <p class="muted">A tutor appears here as soon as they start an assessment on the <a href="/">Assessment</a> page. Their profile is built when they finish the last drill.</p>
+</div>
+{% endif %}
+{% endblock %}

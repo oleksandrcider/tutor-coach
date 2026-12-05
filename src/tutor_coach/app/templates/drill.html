@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% set f = form or {} %}
+{% block title %}Drill {{ position + 1 }} · tutor-coach{% endblock %}
+{% block who %}<p class="bar-who">Tutor <b>{{ tutor.name }}</b> · {{ a.drill_ids | length }}-drill assessment</p>{% endblock %}
+{% block strip %}{% include "_strip.html" %}{% endblock %}
+{% block main %}
+<form method="post" action="/a/{{ a.id }}/d/{{ position }}" class="desk" id="answer-form">
+  <section>
+    <h1 class="problem" id="problem">{{ drill.problem }}</h1>
+    <div class="solution">
+      <div class="solution-head"><h2 class="h3">The student's solution</h2><span class="small muted">Click the first wrong step, or press its number</span></div>
+      {{ m.answer_steps(drill, f.step) }}
+    </div>
+    {{ m.student_explanation(drill) }}
+  </section>
+  <aside class="answer" aria-label="Your answer">
+    {% if error %}<div class="alert" role="alert">{{ m.icon("alert") }}<span>{{ error }}</span></div>{% endif %}
+    <fieldset class="q chips-q" style="border:0;padding:0;margin:0 0 24px">
+      <legend class="q-label"><span class="qn">1</span> Which step is the first wrong one?</legend>
+      <div class="chips" role="radiogroup" aria-label="First wrong step">
+        {% for s in drill.steps %}
+        <label class="chip"><input type="radio" name="step" id="step-{{ loop.index0 }}" value="{{ loop.index0 }}" {{ 'checked' if f.step == loop.index0 }} required><span>{{ loop.index0 }}</span></label>
+        {% endfor %}
+      </div>
+      <p class="picked" id="picked" aria-live="polite">{% if f.step is defined and f.step is not none %}Step <b>{{ f.step }}</b> marked.{% else %}No step marked yet.{% endif %}</p>
+    </fieldset>
+    <div class="q">
+      <label class="q-label" for="explanation"><span class="qn">2</span> What is wrong in it?</label>
+      <p class="hint" id="explanation-hint">Name the mistake in that step, in your own words.</p>
+      <textarea id="explanation" name="explanation" aria-describedby="explanation-hint" required>{{ f.explanation or '' }}</textarea>
+    </div>
+    <div class="q">
+      <label class="q-label" for="reply"><span class="qn">3</span> Your reply to the student</label>
+      <p class="hint" id="reply-hint">What you would send them. Saved now; scored in a later version.</p>
+      <textarea id="reply" name="reply" aria-describedby="reply-hint" required>{{ f.reply or '' }}</textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit" data-busy="Checking against the teachers…">Submit answer {{ m.icon("arrow") }}</button>
+      <span class="small">Feedback comes next.</span>
+    </div>
+  </aside>
+</form>
+{% endblock %}

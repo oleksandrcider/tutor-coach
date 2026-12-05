@@ -1,7 +1,7 @@
 """Cached structured LLM calls (AGENTS.md: cache by model id + prompt version + input hash; validate output).
 
 Usage:
-    result = structured_call(model=..., prompt_version="simulated_tutor/v1", system=..., user=...,
+    result = structured_call(model=..., prompt_version="step_verifier/v1", system=..., user=...,
                              output_model=MyPydanticModel, effort="low")
     result.output, result.cost_usd, result.cached
 """
@@ -50,7 +50,7 @@ def model_for(role: str) -> str:
 
 
 def load_prompt(prompt_version: str) -> str:
-    """prompt_version like 'simulated_tutor/v1' -> prompts/simulated_tutor/v1.md"""
+    """prompt_version like 'step_verifier/v1' -> prompts/step_verifier/v1.md"""
     return (ROOT / "prompts" / f"{prompt_version}.md").read_text(encoding="utf-8")
 
 

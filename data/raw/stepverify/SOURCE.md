@@ -8,7 +8,6 @@
 | License | Not stated on the dataset card (builds on MathDial, CC BY 4.0). Used for a student project; the user accepted this on 2026-11-29 |
 | Downloaded | 2026-11-29 |
 | Paper | Daheim, Macina, Kapur, Gurevych, Sachan — "Stepwise Verification and Remediation of Student Reasoning Errors with Large Language Model Tutors", EMNLP 2024 (arXiv 2407.09136) |
-| Why | Phase-1/2 back-loop: replacement candidate for BRIDGE (BRIDGE drills mostly not diagnosable; data report Q14–Q16) |
 
 Download (re-runnable):
 

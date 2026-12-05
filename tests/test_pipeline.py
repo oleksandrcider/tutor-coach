@@ -1,0 +1,61 @@
+"""Pipeline: routing (explanation graded only on the teachers' step), one trace per run, profile at the end."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from tutor_coach import pipeline, tracing
+from tutor_coach.components import explanation_grader as eg
+from tutor_coach.taxonomy import NO_WEAKNESS, ExplanationVerdict
+
+DRILL = {"drill_id": "d_1", "problem": "p", "steps": ["a", "b", "c"], "accepted_step": 1,
+         "teacher_steps": [1, 1, 2], "n_teachers": 3, "teacher_descriptions": ["b is wrong"],
+         "reference_solution": "x\n 4", "reference_answer": "4"}
+
+
+@pytest.fixture
+def graded(monkeypatch, tmp_path):
+    calls = []
+
+    def fake(inp, model=None, prompt_version=None):
+        calls.append(inp.explanation)
+        with tracing.span("explanation_grader", inp.item_id, model="m"):
+            return eg.Output(item_id=inp.item_id, verdict=ExplanationVerdict.different, rationale="r", model="m",
+                             prompt_version="p")
+
+    monkeypatch.setattr(eg, "run", fake)
+    monkeypatch.setattr(tracing, "TRACE_DIR", tmp_path)
+    monkeypatch.setattr(tracing, "langfuse_client", lambda: None)
+    return calls, tmp_path
+
+
+def test_explanation_graded_only_on_the_teachers_step(graded):
+    calls, _ = graded
+    r = pipeline.run_drill(DRILL, pipeline.Answer(drill_id="d_1", step=1, explanation="vague"))
+    assert calls == ["vague"] and r.evidence.shown == {"misses_mistake": False, "misexplains_mistake": True}
+    r = pipeline.run_drill(DRILL, pipeline.Answer(drill_id="d_1", step=2, explanation="other"))
+    assert calls == ["vague"] and r.explanation is None
+    assert r.evidence.shown == {"misses_mistake": True, "misexplains_mistake": None}
+
+
+def test_one_trace_per_assessment(graded):
+    _, traces = graded
+    drills = [{**DRILL, "drill_id": f"d_{i}"} for i in range(3)]
+    answers = [pipeline.Answer(drill_id=f"d_{i}", step=1, explanation="e") for i in range(3)]
+    _, profile = pipeline.run_assessment("t1", drills, answers)
+    assert profile.top_weakness == "misexplains_mistake" and profile.top_weakness != NO_WEAKNESS
+    rows = [json.loads(x) for f in traces.iterdir() for x in f.read_text().splitlines()]
+    assert len({r["trace_id"] for r in rows}) == 1
+    root = next(r for r in rows if r["component"] == "assessment")
+    assert root["parent_id"] is None
+    drill_spans = [r for r in rows if r["component"] == "drill"]
+    assert len(drill_spans) == 3 and all(r["parent_id"] == root["span_id"] for r in drill_spans)
+    graders = [r for r in rows if r["component"] == "explanation_grader"]
+    assert {r["parent_id"] for r in graders} == {r["span_id"] for r in drill_spans}
+
+
+def test_mismatched_answer_is_rejected(graded):
+    with pytest.raises(ValueError):
+        pipeline.run_drill(DRILL, pipeline.Answer(drill_id="d_2", step=1, explanation="e"))

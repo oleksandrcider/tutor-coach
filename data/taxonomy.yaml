@@ -1,71 +1,50 @@
-# Single source of truth for label sets (AGENTS.md). Exact strings as they appear in the data.
-# Derived from the phase-2 data audit: docs/02_data_understanding/01_data_report.md (decisions T-1..T-5, 2026-11-29).
+# Single source of truth for label sets (AGENTS.md). Derived from docs/02_data_understanding/01_data_report.md
+# and decisions D-1, D-2, D-6 in docs/01_business_understanding/03_data_mining_goals.md.
 
-error_type:
-  # Graded in the diagnosis weakness family. A tutor's answer is correct if it matches ANY expert
-  # annotation of that conversation (241 conversations have two expert annotations).
-  graded:
-    - guess          # student does not seem to understand or guessed the answer
-    - misinterpret   # student misinterpreted the question
-    - careless       # student made a careless mistake
-    - right-idea     # student has the right idea, but is not quite there
-    # T-5: guess and right-idea stay separate despite being the most confused pair (18 of 39 expert disagreements).
-  descriptions:
-    # Plain-language wording for tutor-facing text (feedback). Paraphrases BRIDGE's annotation prompt.
-    guess: the student does not seem to understand the idea, or guessed the answer
-    misinterpret: the student misinterpreted what the question was asking
-    careless: the student knew how to do it but made a careless mistake
-    right-idea: the student has the right idea but is not quite there
-  not_graded:
-    - diagnose       # T-1: expert was unsure ("not sure, but I'm going to try to diagnose the student")
-    - imprecise      # T-4: includes "tutor is being too picky"; often the student was essentially right
-  # T-3: rows whose error type is free text (no mistake, session logistics) are dropped from drills.
+step_verdict: [correct, wrong]             # tutor's first wrong step vs the teachers' majority step (D-6)
 
-strategy:
-  # T-2: graded as "acceptable for this error type and conversation", not as exact match to one expert.
-  labels:
-    - ask_question
-    - explain_concept
-    - provide_hint
-    - provide_strategy
-    - provide_correction
-    - provide_similar_problem
-    - simplify_question
-    - affirm_correct_answer
-    - encourage_student
-    - provide_example
-  free_text: other   # free-text strategy labels map to "other" (not gradable)
+explanation_verdict:                        # tutor's explanation vs the teachers' descriptions (explanation grader)
+  - same        # describes the same mistake
+  - different   # a different or wrong mistake, or too vague to name one
+  # No middle label: the gold (D-8) can't tell "same" from "partly", and the profile needs a yes/no (2026-12-05)
 
-intention:
-  # D-2: shown in feedback only, never graded.
-  labels:
-    - understand_topic
-    - hint_mistake
-    - clarify_misunderstanding
-    - elaborate_answer
-    - correct_mistake
-    - support_thinking
-    - diagnose_mistake
-    - signal_goal
-    - motivate_student
-    - explain_mistake
-  free_text: other
+explanation_not_graded:                     # why feedback shows no explanation verdict (feedback generator)
+  - step_wrong       # the tutor explained another step than the teachers' first wrong step
+  - no_descriptions  # no majority teacher described the mistake
+  - grader_error     # the explanation grader returned an explicit error
 
-weaknesses:
-  # Profile labels. Diagnosis family (S1): the tutor systematically misdiagnoses conversations whose
-  # true (expert) error type is X. One weakness per graded error type, plus "none" for competent tutors.
-  diagnosis:
-    - misdiagnoses:guess
-    - misdiagnoses:misinterpret
-    - misdiagnoses:careless
-    - misdiagnoses:right-idea
-  none: none
+error_position: [first, middle, late]       # where the first wrong step sits; used to stratify drills
 
 reply_quality:
-  # MRBench dimensions used for the reply-quality weakness family (v3 dev has these 4 for all responses).
-  dimensions:
-    - Mistake_Identification
-    - Mistake_Location
-    - Providing_Guidance
-    - Actionability
+  # MRBench v3 key dimensions; exact strings as in the data.
+  dimensions: [Mistake_Identification, Mistake_Location, Providing_Guidance, Actionability]
   labels: ["Yes", "To some extent", "No"]
+
+weaknesses:
+  diagnosis:
+    - misses_mistake        # marks a step other than the teachers' first wrong step
+    - misexplains_mistake   # finds the step but explains the mistake wrongly or vaguely
+  reply:                    # slice S2
+    - no_mistake_identification
+    - no_mistake_location
+    - no_guidance
+    - not_actionable
+  none: none
+
+weakness_descriptions:      # one line per weakness, shown in the app's profile views (not used for grading)
+  misses_mistake: Marks a step other than the one most teachers marked as the first wrong step.
+  misexplains_mistake: Finds the right step but explains the mistake wrongly or too vaguely to name it.
+  no_mistake_identification: The reply doesn't make clear there is a mistake.
+  no_mistake_location: The reply doesn't point to where the mistake is.
+  no_guidance: The reply gives no useful guidance for fixing it.
+  not_actionable: The reply doesn't make clear what the student should do next.
+
+# StepVerify's error categories are kept as drill metadata only, never graded (D-2; teachers agree 30%, κ 0.13).
+stepverify_error_categories:
+  - Calculation error easily solved by a calculator
+  - Extra quantity or Missing quantity
+  - Missing / Wrong factual knowledge
+  - Misunderstanding of a question
+  - None of the above
+  - Reached correct solution but proceeded further
+  - Unit conversion error

@@ -1,58 +1,72 @@
-"""Unit tests for feedback_generator: template baseline, verdict headline, mocked LLM, failure fallback."""
+"""Feedback generator v1 (template): verdict wording, not-graded reasons, verbatim sources; eval checker bites."""
 
 from __future__ import annotations
 
 import pytest
 from pydantic import ValidationError
 
+from evals import feedback_generator as fe
+from tutor_coach.components import explanation_grader as eg
 from tutor_coach.components import feedback_generator as fg
-from tutor_coach.llm import CallResult, LLMError
-from tutor_coach.taxonomy import ERROR_DESCRIPTIONS
+from tutor_coach.components import step_grader as sg
+from tutor_coach.taxonomy import ExplanationVerdict, NotGraded
+
+DRILL = {"drill_id": "d_1", "steps": ["a = 1", "b = 2", "c = 5", "d = 6"], "accepted_step": 2,
+         "teacher_steps": [1, 2, 2], "n_teachers": 3, "teacher_descriptions": ["should be 3", "added wrong"],
+         "reference_solution": "a = 1\nb = 2\nc = 3\n 3", "reference_answer": "3"}
 
 
-def _inp(parsed="careless", verdict="wrong", experts=(("misinterpret", "Read the question again."),)):
-    return fg.Input(answer_id="P01:c1", lesson_topic="3.4B.Rounding",
-                    history=[{"speaker": "tutor", "text": "Round 2,458"}, {"speaker": "student", "text": "2,400"}],
-                    mistake="Rounded down", why="They rushed.", parsed_error_type=parsed, verdict=verdict,
-                    experts=[fg.ExpertDecision(error_type=t, expert_reply=r) for t, r in experts])
+def grade(verdict, error=None):
+    return eg.Output(item_id="x", verdict=verdict, rationale="r", error=error, model="m", prompt_version="p")
 
 
-@pytest.mark.parametrize("verdict", ["correct", "wrong", "unclear"])
-def test_template_headline_follows_verdict(verdict):
-    parsed = {"correct": "misinterpret", "wrong": "careless", "unclear": "unclear"}[verdict]
-    out = fg.template(_inp(parsed=parsed, verdict=verdict))
-    assert out.headline == fg.HEADLINES[verdict] and out.method == "template" and out.model is None
-    assert ERROR_DESCRIPTIONS["misinterpret"] in out.feedback
+def feedback(step, explanation=None, drill=DRILL, text="c should be 3"):
+    s = sg.run(sg.Input(drill=drill, tutor_step=step))
+    return fg.Input(drill=drill, step=s, tutor_explanation=text, explanation=explanation)
 
 
-def test_template_shows_reply_of_expert_the_tutor_agreed_with():
-    inp = _inp(parsed="careless", verdict="correct", experts=(("guess", "A"), ("careless", "B")))
-    out = fg.template(inp)
-    assert out.expert_reply == "B" and out.expert_error_types == ["guess", "careless"]
-    assert ERROR_DESCRIPTIONS["guess"] in out.feedback   # the other expert's view is mentioned
-
-
-def test_run_happy_path_keeps_deterministic_parts(monkeypatch):
-    def fake_call(**kw):
-        assert "Verdict: wrong" in kw["user"] and kw["prompt_version"] == fg.PROMPT_VERSION
-        return CallResult(fg.LLMOutput(feedback="LLM text"), "claude-haiku-5-5", kw["prompt_version"], 10, 5, 0.0,
-                          cached=False)
-    monkeypatch.setattr(fg, "structured_call", fake_call)
-    out = fg.run(_inp(), model="claude-haiku-5-5")
-    assert out.feedback == "LLM text" and out.method == "llm" and out.headline == fg.HEADLINES["wrong"]
-    assert out.expert_reply == "Read the question again." and out.prompt_version == fg.PROMPT_VERSION
-
-
-def test_run_failure_returns_template_with_explicit_error(monkeypatch):
-    def failing(**kw):
-        raise LLMError("invalid output after retry")
-    monkeypatch.setattr(fg, "structured_call", failing)
-    out = fg.run(_inp(), model="claude-haiku-5-5")
-    assert out.method == "template" and "invalid output" in out.error and out.feedback == fg.template(_inp()).feedback
-
-
-def test_input_requires_an_expert_and_known_labels():
+def test_step_from_another_drill_is_rejected():
+    s = sg.run(sg.Input(drill={**DRILL, "accepted_step": 1, "teacher_steps": [1, 1, 2]}, tutor_step=1))
     with pytest.raises(ValidationError):
-        _inp(experts=())
-    with pytest.raises(ValidationError):
-        fg.ExpertDecision(error_type="diagnose", expert_reply="x")
+        fg.Input(drill=DRILL, step=s, tutor_explanation="x")
+
+
+@pytest.mark.parametrize("verdict", list(ExplanationVerdict))
+def test_correct_step_states_the_explanation_verdict(verdict):
+    out = fg.run(feedback(2, grade(verdict)))
+    assert out.explanation_verdict == verdict and out.explanation_not_graded is None
+    assert fg.EXPLANATION_TEXT[verdict] in out.text and "Right step. You picked step 2; 2 of 3" in out.text
+    assert '- "should be 3"' in out.text and '- "added wrong"' in out.text
+
+
+def test_minority_step_is_flagged_and_explanation_not_graded():
+    out = fg.run(feedback(1, grade(ExplanationVerdict.same)))
+    assert out.explanation_verdict is None and out.explanation_not_graded == NotGraded.step_wrong
+    assert "1 of 3 teachers also picked step 1" in out.text and 'Step 2: "c = 5"' in out.text
+    assert not any(v in out.text for v in fg.EXPLANATION_TEXT.values())
+
+
+def test_no_descriptions_and_grader_error():
+    out = fg.run(feedback(2, None, drill={**DRILL, "teacher_descriptions": []}))
+    assert out.explanation_not_graded == NotGraded.no_descriptions and "What the teachers wrote" not in out.text
+    out = fg.run(feedback(2, grade(None, error="invalid output twice")))
+    assert out.explanation_not_graded == NotGraded.grader_error
+
+
+def test_solution_is_verbatim_without_duplicate_answer():
+    out = fg.run(feedback(3))
+    assert out.sections[-1].lines == ["a = 1", "b = 2", "c = 3", "Answer: 3"]
+    assert "later than the teachers' step" in out.text
+
+
+def test_eval_checker_catches_wrong_feedback():
+    inp = feedback(2, grade(ExplanationVerdict.different))
+    out = fg.run(inp)
+    claims, consistent = fe.check(inp, out)
+    assert all(claims) and consistent
+    bad = out.model_copy(update={"text": out.text.replace("2 of 3", "3 of 3").replace("added wrong", "added right")})
+    claims, _ = fe.check(inp, bad)
+    assert sum(not c for c in claims) == 2
+    flipped = out.model_copy(update={"text": out.text.replace(fg.EXPLANATION_TEXT[ExplanationVerdict.different],
+                                                              fg.EXPLANATION_TEXT[ExplanationVerdict.same])})
+    assert not fe.check(inp, flipped)[1]

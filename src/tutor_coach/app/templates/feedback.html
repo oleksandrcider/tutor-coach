@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% set fb = row.result.feedback %}
+{% block title %}Feedback {{ position + 1 }} · tutor-coach{% endblock %}
+{% block who %}<p class="bar-who">Tutor <b>{{ tutor.name }}</b> · {{ a.drill_ids | length }}-drill assessment</p>{% endblock %}
+{% block strip %}{% include "_strip.html" %}{% endblock %}
+{% block main %}
+<div class="desk">
+  <section>
+    <h1 class="problem sm">{{ drill.problem }}</h1>
+    <div class="solution">
+      <div class="solution-head"><h2 class="h3">The student's solution, marked</h2><span class="small muted">Margin: the teachers' step and your pick</span></div>
+      {{ m.review_steps(drill, row.step) }}
+    </div>
+    {{ m.student_explanation(drill) }}
+  </section>
+  <aside aria-label="Feedback">
+    <div class="fb-top">
+      <h2 class="h2">Feedback · drill {{ position + 1 }}</h2>
+      {% if a.status != 'finished' and next_position is not none %}<a class="btn ghost" href="/a/{{ a.id }}/d/{{ next_position }}">Next drill {{ m.icon("arrow") }}</a>{% endif %}
+    </div>
+    {{ m.feedback_sections(fb, row) }}
+    <div class="actions next">
+      {% if a.status == 'finished' %}
+        <a class="btn" href="/a/{{ a.id }}/profile">Back to your profile {{ m.icon("arrow") }}</a>
+      {% elif next_position is not none %}
+        <a class="btn" href="/a/{{ a.id }}/d/{{ next_position }}">Next drill {{ m.icon("arrow") }}</a>
+        <span class="small">{{ a.drill_ids | length - done | length }} left</span>
+      {% else %}
+        <form method="post" action="/a/{{ a.id }}/finish"><button class="btn" type="submit">See your profile {{ m.icon("arrow") }}</button></form>
+        <span class="small">That was the last drill.</span>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

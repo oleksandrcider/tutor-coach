@@ -1,141 +1,129 @@
-"""Eval: feedback generator (DM-5, diagnosis part), template baseline vs LLM.
+"""Eval for feedback_generator (DM-5): faithfulness and verdict consistency, checked deterministically.
 
-Items: simulated tutor answers (s1_dev_v3) with the selected parser's real output and the grader's verdict,
-stratified by verdict (wrong and unclear answers are where feedback matters most).
+Inputs are real: every dev drill with three tutor steps (the teachers' step, a minority teacher's step if any,
+a step no teacher chose), and for the teachers' step the explanation grader's saved dev outputs (each held-out
+teacher description and the other-drill description, prompt from config). No new LLM calls, no simulated tutors.
 
-Metrics (why), scored per feedback by the LLM judge (evals/feedback_judge.py):
-- verdict consistency (target 100%, DM-5): feedback must never contradict the verdict the tutor sees.
-- faithfulness (target >= 0.90, DM-5): no claim unsupported by the conversation, the tutor's answers or the
-  experts' decision. Scored per feedback (stricter than per claim).
-- helpfulness yes / partly / no: does it engage with the tutor's own reasoning and this conversation?
-  The template is faithful by construction, so the LLM must beat it here to be worth its cost.
-Judge scores are "uncalibrated" until `evals.run feedback_judge` has run on the human ratings.
+- faithfulness: share of claims that match the sources, recomputed here independently of the component:
+  step numbers and teacher counts from `teacher_steps`, every quoted text verbatim in the drill or the tutor's
+  explanation, the reference solution and answer verbatim                                (target >= 0.90)
+- verdict consistency: the feedback states exactly the graders' verdicts (fields and wording)  (target 100%)
+Baseline: the template is itself the fixed-template baseline named in DM-5.
+
+    uv run python -m evals.run feedback_generator
 """
 
 from __future__ import annotations
 
-import json
-import random
+import re
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 
-from evals.common import PROCESSED, ROOT, SEED, bootstrap_ci, read_jsonl, save_result, write_jsonl
-from evals.feedback_judge import HUMAN_FILE, LABELS, judge
-from evals.profile_aggregator import latest_parser_result
-from tutor_coach.components import error_grader
+from evals.common import PROCESSED, RESULTS, read_jsonl, save_result
+from tutor_coach.components import explanation_grader as eg
 from tutor_coach.components import feedback_generator as fg
-from tutor_coach.llm import model_for
+from tutor_coach.components import step_grader as sg
+from tutor_coach.llm import CONFIG, model_for
+from tutor_coach.taxonomy import StepVerdict
 
-SIM_RUN = ROOT / "data" / "simulated" / "answers" / "s1_dev_v3.jsonl"
-PER_VERDICT = {"correct": 28, "wrong": 28, "unclear": 4}
-N_HUMAN = {"llm": 20, "template": 10}
-
-
-def build_items() -> list[dict]:
-    drills = {r["conv_id"]: r for r in read_jsonl(PROCESSED / "bridge_dev.jsonl")}
-    parsed = {p["answer_id"]: p for p in json.loads(latest_parser_result().read_text(encoding="utf-8"))["predictions"]}
-    items = []
-    for s in read_jsonl(SIM_RUN):
-        aid = f"{s['persona_id']}:{s['conv_id']}"
-        d, p = drills[s["conv_id"]], parsed[aid]
-        pred = None if p["pred"] == "error" else p["pred"]
-        verdict = error_grader.run(error_grader.Input(conv_id=s["conv_id"], parsed_error_type=pred,
-                                                      acceptable_error_types=s["acceptable_error_types"])).verdict
-        experts = [fg.ExpertDecision(error_type=a["error_type"], strategy=a["strategy"], intention=a["intention"],
-                                     expert_reply=a["expert_reply"]) for a in d["annotations"] if a["error_type_graded"]]
-        inp = fg.Input(answer_id=aid, lesson_topic=d["lesson_topic"], history=d["history"],
-                       mistake=s["answers"]["mistake"], why=s["answers"]["why"], parsed_error_type=pred,
-                       verdict=verdict, experts=experts)
-        items.append({"input": inp, "true_type": s["true_type"], "injected": s["injected"]})
-    return items
+RIGHT, WRONG = "Right step.", "Not the first wrong step."
 
 
-def sample(items: list[dict]) -> list[dict]:
-    rng = random.Random(SEED)
-    out = []
-    for verdict, k in PER_VERDICT.items():
-        pool = sorted((i for i in items if i["input"].verdict == verdict), key=lambda i: i["input"].answer_id)
-        rng.shuffle(pool)
-        out += pool[:k]
+def tutor_steps(d: dict) -> list[int]:
+    acc, votes = d["accepted_step"], set(d["teacher_steps"])
+    minority = sorted(s for s in votes if s != acc)[:1]
+    free = [s for s in range(len(d["steps"])) if s not in votes]
+    free.sort(key=lambda s: (abs(s - acc), s))
+    return [acc, *minority, *free[:1]]
+
+
+def grader_outputs(split: str) -> dict[str, list[tuple[str, eg.Output]]]:
+    """Saved explanation-grader outputs per drill: (explanation text, Output)."""
+    prompt = CONFIG["prompts"]["explanation_grader"]
+    path = RESULTS / "explanation_grader" / f"{_latest(split, prompt)}"
+    import json
+    res = json.loads(path.read_text())
+    refs = {r["item_id"]: r for r in read_jsonl(PROCESSED / f"explanation_refs_{split}.jsonl")}
+    out: dict[str, list] = {}
+    for p in res["predictions"]:
+        o = eg.Output(item_id=p["item_id"], verdict=p["verdict"], rationale=p["rationale"] or "", error=p["error"],
+                      model=res["model"], prompt_version=res["prompt_version"])
+        out.setdefault(refs[p["item_id"]]["drill_id"], []).append((p["explanation"], o))
     return out
 
 
-def rate(p: list[bool]) -> dict:
-    return {"rate": round(sum(p) / len(p), 3), "ci95": bootstrap_ci(lambda s: sum(s) / len(s), p), "n": len(p)}
+def _latest(split: str, prompt: str) -> str:
+    tag = f"_{split}_{prompt.split('/')[1]}_{model_for('explanation_grader')}.json"
+    names = sorted(p.name for p in (RESULTS / "explanation_grader").glob(f"*{tag}"))
+    if not names:
+        raise SystemExit(f"no explanation_grader results for {prompt} on {split}: run that eval first")
+    return names[-1]
 
 
-def summarize(rows: list[dict]) -> dict:
-    ok = [r for r in rows if "judge_error" not in r["judge"]]
-    helpful = Counter(r["judge"]["helpful"] for r in ok)
-    return {
-        "verdict_consistency": rate([r["judge"]["verdict_consistent"] for r in ok]),
-        "faithfulness": rate([r["judge"]["faithful"] for r in ok]),
-        "helpful_yes": rate([r["judge"]["helpful"] == "yes" for r in ok]),
-        "helpful_distribution": {k: helpful.get(k, 0) for k in ("yes", "partly", "no")},
-        "by_verdict": {v: {"n": len(g), "faithful": sum(r["judge"]["faithful"] for r in g),
-                           "verdict_consistent": sum(r["judge"]["verdict_consistent"] for r in g),
-                           "helpful_yes": sum(r["judge"]["helpful"] == "yes" for r in g)}
-                       for v in PER_VERDICT if (g := [r for r in ok if r["verdict"] == v])},
-        "mean_words": round(sum(len(r["feedback"].split()) for r in rows) / len(rows), 1),
-        "generation_errors": sum(r["error"] is not None for r in rows), "judge_errors": len(rows) - len(ok),
-        "generation_cost_usd": round(sum(r["cost_usd"] for r in rows), 4),
-    }
+def cases(drills: list[dict], graded: dict) -> list[fg.Input]:
+    out = []
+    for d in drills:
+        for t in tutor_steps(d):
+            step = sg.run(sg.Input(drill=d, tutor_step=t))
+            if step.verdict == StepVerdict.correct and d["teacher_descriptions"]:
+                out += [fg.Input(drill=d, step=step, tutor_explanation=x, explanation=o) for x, o in graded[d["drill_id"]]]
+            else:
+                text = d["teacher_descriptions"][0] if d["teacher_descriptions"] else ""
+                out.append(fg.Input(drill=d, step=step, tutor_explanation=text))
+    return out
 
 
-def write_human_sample(rows: list[dict], items: dict[str, fg.Input]) -> str:
-    """Blind, shuffled sample for the user to rate (judge calibration). Written once; never overwritten,
-    so the user can rate it while later versions are evaluated."""
-    if HUMAN_FILE.exists():
-        return "kept (already exists)"
-    rng = random.Random(SEED)
-    picked = []
-    for method, k in N_HUMAN.items():
-        pool = [r for r in rows if r["system"] == method]
-        picked += rng.sample(pool, k)
-    rng.shuffle(picked)
-    out, key = [], {}
-    for n, r in enumerate(picked, 1):
-        rid = f"fb{n:02d}"
-        inp = items[r["answer_id"]]
-        out.append({"rating_id": rid, "input": inp.model_dump(), "headline": r["headline"], "feedback": r["feedback"],
-                    "ratings": dict.fromkeys(LABELS), "note": ""})
-        key[rid] = {k: r[k] for k in ("answer_id", "system", "method", "model", "prompt_version")}
-    write_jsonl(HUMAN_FILE, out)
-    HUMAN_FILE.with_name("feedback_ratings_key.json").write_text(json.dumps(key, indent=2), encoding="utf-8")
-    return f"written ({len(out)} items)"
+def check(inp: fg.Input, out: fg.Output) -> tuple[list[bool], bool]:
+    """(claim results, verdict consistent) for one feedback, recomputed from the drill."""
+    d, t, text = inp.drill, inp.step.tutor_step, out.text
+    acc, votes, n = d["accepted_step"], Counter(d["teacher_steps"]), len(d["teacher_steps"])
+    claims = []
+    m = re.search(r"You picked step (\d+)", text)
+    claims.append(bool(m) and int(m.group(1)) == t)
+    m = re.search(r"(\d+) of (\d+) teachers marked step (\d+)", text)
+    claims.append(bool(m) and (int(m.group(1)), int(m.group(2)), int(m.group(3))) == (votes[acc], n, acc))
+    m = re.search(r"(\d+) of (\d+) teachers also picked step (\d+)", text)
+    if m:
+        claims.append((int(m.group(1)), int(m.group(2)), int(m.group(3))) == (votes[t], n, t) and t != acc)
+    sources = [*d["steps"], *d["teacher_descriptions"], inp.tutor_explanation]
+    claims += [q in sources for q in re.findall(r'"(.*)"', text)]
+    sol = text.split(f"**{fg.SOLUTION_TITLE}**\n\n", 1)[-1]
+    ref = d["reference_solution"].rstrip()
+    ref = ref[: -len(d["reference_answer"])].rstrip() if ref.endswith(d["reference_answer"]) and \
+        ref.splitlines()[-1].strip() == d["reference_answer"] else ref
+    claims.append(sol == ref + f"\nAnswer: {d['reference_answer']}")
+
+    step_ok = t == acc
+    expected = (inp.explanation.verdict if step_ok and d["teacher_descriptions"] and inp.explanation else None)
+    says = [k for k, v in fg.EXPLANATION_TEXT.items() if v in text]
+    consistent = (out.step_verdict == inp.step.verdict and (RIGHT in text) == step_ok and (WRONG in text) != step_ok
+                  and out.explanation_verdict == expected
+                  and (says == [expected] if expected else (not step_ok or len(says) == 1)))
+    if not step_ok:
+        consistent &= not says and "Not graded: your explanation is about step" in text
+    return claims, consistent
 
 
-def run(split: str = "dev", model: str | None = None, limit: int | None = None, workers: int = 6,
-        prompt: str | None = None, **_) -> dict:
-    assert split == "dev", "simulated answers exist for dev only"
-    model = model or model_for("feedback_generator")
-    pv = prompt or fg.PROMPT_VERSION
-    chosen = sample(build_items())[:limit] if limit else sample(build_items())
-    by_id = {i["input"].answer_id: i["input"] for i in chosen}
-
-    def one(item: dict, method: str) -> dict:
-        inp = item["input"]
-        out = fg.template(inp) if method == "template" else fg.run(inp, model=model, prompt_version=pv)
-        return {**out.model_dump(), "system": method, "true_type": item["true_type"], "injected": item["injected"],
-                "tutor_why": inp.why, "parsed_error_type": inp.parsed_error_type,
-                "judge": judge(inp, out.headline, out.feedback)}
-
-    jobs = [(i, m) for m in ("template", "llm") for i in chosen]
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        rows = list(pool.map(lambda j: one(*j), jobs))
-    systems = {m: summarize([r for r in rows if r["system"] == m]) for m in ("template", "llm")}
+def run(split: str = "dev", **_) -> dict:
+    drills = read_jsonl(PROCESSED / f"drills_{split}.jsonl")
+    items = cases(drills, grader_outputs(split))
+    outs = [fg.run(i) for i in items]
+    checks = [check(i, o) for i, o in zip(items, outs, strict=True)]
+    claims = [c for cs, _ in checks for c in cs]
+    by_state = Counter((o.step_verdict.value, (o.explanation_verdict or o.explanation_not_graded).value) for o in outs)
     result = {
-        "component": "feedback_generator", "split": split, "items": "simulated:s1_dev_v3 + parser "
-        + latest_parser_result().name, "n_items": len(chosen), "per_verdict": dict(Counter(i["input"].verdict
-                                                                                       for i in chosen)),
-        "model": model, "prompt_version": pv, "template_version": fg.TEMPLATE_VERSION,
-        "judge": {"model": model_for("feedback_judge"), "prompt": rows[0]["judge"].get("judge_prompt"),
-                  "calibrated": False, "cost_usd": round(sum(r["judge"].get("judge_cost_usd", 0) for r in rows), 4)},
-        "systems": systems,
-        "targets": {"verdict_consistency": "100%", "faithfulness": ">= 0.90", "helpful": "above template"},
-        "human_sample": write_human_sample(rows, by_id),
-        "predictions": rows,
+        "component": "feedback_generator",
+        "split": split,
+        "version": "template/v1",
+        "explanation_grader_prompt": CONFIG["prompts"]["explanation_grader"],
+        "n_feedbacks": len(outs),
+        "n_drills": len(drills),
+        "faithfulness": round(sum(claims) / len(claims), 3),
+        "n_claims": len(claims),
+        "feedbacks_fully_faithful": round(sum(all(cs) for cs, _ in checks) / len(checks), 3),
+        "verdict_consistency": round(sum(c for _, c in checks) / len(checks), 3),
+        "cases_by_state": {f"{a}/{b}": k for (a, b), k in sorted(by_state.items())},
+        "failures": [i.drill["drill_id"] for i, (cs, c) in zip(items, checks, strict=True) if not (all(cs) and c)],
+        "example": outs[0].text,
     }
-    result["path"] = str(save_result("feedback_generator", split, f"{pv.split('/')[1]}_{model}_n{len(chosen)}",
-                                     result))
+    result["path"] = str(save_result("feedback_generator", split, "template-v1", result))
     return result

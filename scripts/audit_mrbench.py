@@ -43,7 +43,7 @@ def responses(record: dict) -> dict:
 def source_of(record: dict) -> str:
     if record.get("Data"):
         return record["Data"]
-    return "MathDial (inferred from id)" if UUID_ID.match(record["conversation_id"]) else "Bridge (inferred from id)"
+    return "MathDial (inferred from id)" if UUID_ID.match(record["conversation_id"]) else "other source, not MathDial (inferred from id)"
 
 
 def audit_version(name: str, data: list[dict]) -> dict:
@@ -122,6 +122,18 @@ def main() -> None:
         if "Novice" in responses(r):
             novice_by_source[source_of(r)] += 1
     stats["v3_dev_novice_dialogs_by_source"] = dict(novice_by_source)
+
+    # the part this project uses: v3_dev MathDial dialogs (labelled, 4 key dimensions)
+    md = [r for r in data["v3_dev"] if source_of(r).startswith("MathDial")]
+    md_resp = [x for r in md for x in responses(r).values() if x.get("annotation")]
+    stats["v3_dev_mathdial"] = {
+        "dialogs": len(md), "responses": len(md_resp),
+        "label_distribution": {d: distribution([x["annotation"][d] for x in md_resp if d in x["annotation"]])
+                               for d in KEY_DIMS},
+        "v2_mathdial_dialogs_with_revealing_answer": sum(
+            1 for r in data["V2"] if source_of(r).startswith("MathDial")
+            and any("Revealing_of_the_Answer" in (x.get("annotation") or {}) for x in responses(r).values())),
+    }
 
     path = save_stats("mrbench", stats)
 

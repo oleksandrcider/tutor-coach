@@ -1,0 +1,191 @@
+{# Shared pieces: icons, verdict badges, the worked solution, the profile. #}
+
+{% macro icon(name, size=16) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+     stroke-linecap="square" aria-hidden="true">
+  {%- if name == "right" %}<path d="M2.5 8.5l3.5 3.5 7.5-8"/>
+  {%- elif name == "wrong" %}<path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
+  {%- elif name == "none" %}<path d="M3 8h10" stroke-dasharray="2.5 2"/>
+  {%- elif name == "alert" %}<path d="M8 2.5v7M8 12v1.5"/>
+  {%- elif name == "arrow" %}<path d="M2.5 8h10M9 4.5L12.5 8 9 11.5"/>
+  {%- elif name == "back" %}<path d="M13.5 8h-10M7 4.5L3.5 8 7 11.5"/>
+  {%- endif %}
+</svg>
+{%- endmacro %}
+
+{% macro bracket(kind) -%}
+<svg class="bracket {{ kind }}" viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true"><path d="M11 1.5H2v97h9"/></svg>
+{%- endmacro %}
+
+{% macro step_badge(verdict) -%}
+{%- if verdict == "correct" -%}<span class="verdict right">{{ icon("right", 14) }}Right step</span>
+{%- else -%}<span class="verdict wrong">{{ icon("wrong", 14) }}Not the first wrong step</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro explanation_badge(fb) -%}
+{%- if fb.explanation_verdict == "same" -%}<span class="verdict right">{{ icon("right", 14) }}Same mistake</span>
+{%- elif fb.explanation_verdict == "different" -%}<span class="verdict wrong">{{ icon("wrong", 14) }}Different mistake</span>
+{%- else -%}<span class="verdict none">{{ icon("none", 14) }}Not graded</span>{%- endif -%}
+{%- endmacro %}
+
+{# The solution as an answer form: each row is a label for its step chip. #}
+{% macro answer_steps(drill, picked) %}
+<ol class="steps" aria-label="The student's solution">
+  {% for s in drill.steps %}
+  <li><label class="step{{ ' is-pick' if picked == loop.index0 }}" for="step-{{ loop.index0 }}" data-step="{{ loop.index0 }}">
+    <span class="step-n">{{ loop.index0 }}</span>
+    <span class="step-t">{{ s }}</span>
+    <span class="step-m">{{ bracket("pick") }}<b class="pick-label">Your pick</b></span>
+  </label></li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{# The solution after answering: the teachers' step and the tutor's pick marked in the margin. #}
+{% macro review_steps(drill, mine, who='Your pick') %}
+{% set votes = drill | votes %}
+{% set key = drill.accepted_step %}
+<ol class="steps" aria-label="The student's solution, marked">
+  {% for s in drill.steps %}
+  {% set i = loop.index0 %}
+  {% set cls = [] %}
+  {% if i == key %}{% set _ = cls.append("is-key") %}{% endif %}
+  {% if i == mine and mine == key %}{% set _ = cls.append("mine-right") %}{% elif i == mine %}{% set _ = cls.append("mine-wrong") %}{% endif %}
+  <li class="step {{ cls | join(' ') }}">
+    <span class="step-n">{{ i }}</span>
+    <span class="step-t">{{ s }}</span>
+    <span class="step-m">
+      {% if i == key %}{{ bracket("key") }}{% elif i == mine %}{{ bracket("mine") }}{% endif %}
+      {% if i == mine %}<b class="{{ 'm-right' if mine == key else 'm-wrong' }}">{{ who }}</b>{% endif %}
+      {% if i == key %}<b>Teachers' step</b>{% endif %}
+      {% if votes.get(i) %}
+        <span>{{ votes[i] }} of {{ drill.n_teachers }} teacher{{ 's' if drill.n_teachers != 1 }}</span>
+        <span class="tally" aria-hidden="true">{% for _ in range(drill.n_teachers) %}<i class="{{ 'on' if loop.index0 < votes[i] }}"></i>{% endfor %}</span>
+      {% endif %}
+    </span>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro student_explanation(drill) %}
+<div class="student">
+  <h3 class="h3">How the student explains their solution</h3>
+  <blockquote>{{ drill.student_explanation }}</blockquote>
+</div>
+{% endmacro %}
+
+{# Feedback sections from feedback_generator (template/v1), rendered block by block. #}
+{% macro feedback_sections(fb, row) %}
+{% for sec in fb.sections %}
+<section class="fb" aria-label="{{ sec.title }}">
+  <div class="fb-head">
+    <h3 class="h3">{{ sec.title }}</h3>
+    {% if loop.index0 == 0 %}{{ step_badge(fb.step_verdict) }}{% elif loop.index0 == 1 %}{{ explanation_badge(fb) }}{% endif %}
+  </div>
+  {% if loop.last %}
+    {% set lines = sec.lines %}
+    <div class="answerbox">
+      <ol>{% for l in lines[:-1] %}<li>{{ l }}</li>{% endfor %}</ol>
+      <p class="ans">{{ lines[-1] }}</p>
+    </div>
+  {% else %}
+    {% for kind, content in sec.lines | blocks %}
+      {% if kind == "notes" %}<ul class="notes">{% for n in content %}<li>“{{ n }}”</li>{% endfor %}</ul>
+      {% elif kind == "stepquote" %}<p>{{ content[0] }} <span class="quote">“{{ content[1] }}”</span></p>
+      {% elif kind == "label" %}<p class="notes-label">{{ content }}</p>
+      {% elif kind == "quote" %}<p><span class="muted">You wrote:</span> <span class="quote">“{{ content }}”</span></p>
+      {% else %}<p>{{ content }}</p>{% endif %}
+    {% endfor %}
+  {% endif %}
+</section>
+{% if loop.index0 == 1 %}
+<section class="fb" aria-label="Your reply">
+  <div class="fb-head"><h3 class="h3">Your reply to the student</h3>
+    {% if row.reply_score %}<span class="verdict none">Scored</span>{% else %}<span class="verdict none">{{ icon("none", 14) }}Not scored yet</span>{% endif %}</div>
+  <p class="quote">“{{ row.reply }}”</p>
+  {% if not row.reply_score %}<p class="slot">Replies are saved now and scored on reply quality in a later version.</p>{% endif %}
+</section>
+{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{# Profile: the headline and the weakness table on one fixed 0–100% scale. #}
+{% macro profile_headline(profile, done, note) %}
+{% set rows = done.values() | list %}
+{% set right_steps = rows | selectattr("result.feedback.step_verdict", "equalto", "correct") | list | length %}
+{% set graded = rows | rejectattr("result.feedback.explanation_verdict", "none") | list %}
+{% set same = graded | selectattr("result.feedback.explanation_verdict", "equalto", "same") | list | length %}
+<div class="headline">
+  <div>
+    {% if profile.top_weakness == NO_WEAKNESS %}
+      <h2 class="big none">No weakness stands out</h2>
+    {% else %}
+      <h2 class="big"><span class="big-lead">Top weakness:</span> {{ weakness(profile.top_weakness).name }}</h2>
+    {% endif %}
+    <p class="muted">{{ profile | rationale_text }}</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Drills</dt><dd>{{ profile.n_drills }}</dd></div>
+    <div><dt>Right step</dt><dd>{{ right_steps }}/{{ rows | length }}</dd></div>
+    <div><dt>Explanations matching teachers</dt><dd>{{ same }}/{{ graded | length }}</dd></div>
+    <div><dt>Overall error rate</dt><dd>{{ '%.0f' | format((profile.overall_rate or 0) * 100) }}%</dd></div>
+  </dl>
+</div>
+<p class="frame">{% if profile.n_drills < FULL_LENGTH %}Short run: {{ profile.n_drills }} drills is too few for a reliable profile (the full assessment has {{ FULL_LENGTH }}). {% endif %}{{ note }}</p>
+{% endmacro %}
+
+{% macro weakness_table(profile, show_ids=False) %}
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Weakness</th><th class="num">Shown in</th><th style="width:34%">Rate <span class="visually-hidden">on a 0 to 100 percent scale; the black tick is the overall error rate</span></th><th>Status</th></tr></thead>
+  <tbody>
+  {% for w in profile.weaknesses if w.weakness in DIAGNOSIS %}
+  {% set info = weakness(w.weakness) %}
+    <tr>
+      <td class="wname"><b>{{ info.name }}</b><span>{{ info.description }}</span>{% if show_ids %}<span class="code">{{ w.weakness }}</span>{% endif %}</td>
+      <td class="num"><b>{{ w.occurrences }}</b> of {{ w.opportunities }}<br><span class="small muted">drills</span></td>
+      <td>
+        {% if w.rate is not none %}
+        <div class="scale{{ ' rep' if w.reported }}" role="img" aria-label="{{ '%.0f' | format(w.rate * 100) }}%">
+          <i style="width: {{ w.rate * 100 }}%"></i>
+          {% if profile.overall_rate is not none %}<em style="left: calc({{ profile.overall_rate * 100 }}% - 1px)"></em>{% endif %}
+        </div>
+        <div class="scale-axis"><span>0%</span><b style="left: clamp(16px, {{ w.rate * 100 }}%, calc(100% - 24px))">{{ '%.0f' | format(w.rate * 100) }}%</b><span>100%</span></div>
+        {% else %}<span class="small muted">No drill could show it</span>{% endif %}
+      </td>
+      <td>{% if w.reported %}<span class="tag">Reported</span>{% else %}<span class="tag quiet">Below rule</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="small muted" style="margin-top: 8px">Reported when shown in at least 3 drills at a rate above the overall error rate (black tick).
+  Reply weaknesses ({{ REPLY | map("replace", "_", " ") | join(", ") }}) are scored once reply scoring is added.</p>
+{% endmacro %}
+
+{# Dense evidence grid: one coded cell per drill. href(pos) builds the link. #}
+{% macro cells(a, done, href, hits=(), show_ids=False) %}
+<ul class="cells">
+  {% for d in a.drill_ids %}
+  {% set row = done.get(d) %}
+  {% if row %}
+  {% set fb = row.result.feedback %}
+  <li class="cell{{ ' hit' if d in hits }}"><a href="{{ href(loop.index0) }}" aria-label="Drill {{ loop.index }}: step {{ 'right' if fb.step_verdict == 'correct' else 'wrong' }}, explanation {{ fb.explanation_verdict or 'not graded' }}">
+    <span class="pos">{{ loop.index }}</span>
+    {% if show_ids %}<span class="id">{{ d[2:10] }}</span>{% endif %}
+    <span class="marks">
+      <span class="mark {{ 'right' if fb.step_verdict == 'correct' else 'wrong' }}" title="Step">{{ icon('right' if fb.step_verdict == 'correct' else 'wrong', 14) }}</span>
+      <span class="mark {{ {'same': 'right', 'different': 'wrong'}.get(fb.explanation_verdict, 'none') }}" title="Explanation">{{ icon({'same': 'right', 'different': 'wrong'}.get(fb.explanation_verdict, 'none'), 14) }}</span>
+    </span>
+  </a></li>
+  {% else %}
+  <li class="cell pending"><span><span class="pos">{{ loop.index }}</span><span class="small">not answered</span></span></li>
+  {% endif %}
+  {% endfor %}
+</ul>
+<div class="legend"><span>First mark: step</span><span>Second mark: explanation</span>
+  <span><span class="mark right">{{ icon('right', 14) }}</span>matches the teachers</span>
+  <span><span class="mark wrong">{{ icon('wrong', 14) }}</span>doesn't</span>
+  <span><span class="mark none">{{ icon('none', 14) }}</span>not graded</span></div>
+{% endmacro %}

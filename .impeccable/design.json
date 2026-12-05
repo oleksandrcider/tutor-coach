@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T16:23:39+00:00",
+  "title": "Design System: tutor-coach",
+  "extensions": {
+    "colorMeta": {
+      "spot": {
+        "role": "primary",
+        "displayName": "Reflex Blue",
+        "canonical": "#2b3a9e",
+        "cssVar": "--spot",
+        "oklch": "oklch(40.3% 0.162 270.6)",
+        "tonalRamp": [
+          "#040725",
+          "#172052",
+          "#2e3d85",
+          "#475cbc",
+          "#6982de",
+          "#93aaf5",
+          "#bccfff",
+          "#dfedff"
+        ]
+      },
+      "spot-deep": {
+        "role": "primary",
+        "displayName": "Deep Reflex",
+        "canonical": "#1f2a78",
+        "cssVar": "--spot-deep",
+        "oklch": "oklch(33.0% 0.133 270.9)",
+        "tonalRamp": [
+          "#050820",
+          "#19224b",
+          "#32407a",
+          "#4c5fad",
+          "#6f84cf",
+          "#98abe9",
+          "#c0cfff",
+          "#e2eeff"
+        ]
+      },
+      "spot-on": {
+        "role": "primary",
+        "displayName": "Blue on Blue",
+        "canonical": "#d3d8f3",
+        "cssVar": "--spot-on",
+        "oklch": "oklch(88.7% 0.037 277.3)",
+        "tonalRamp": [
+          "#0a0b11",
+          "#242631",
+          "#414454",
+          "#61657b",
+          "#84889d",
+          "#a9adbf",
+          "#cdd0de",
+          "#eceef8"
+        ]
+      },
+      "tint": {
+        "role": "primary",
+        "displayName": "Spot Tint",
+        "canonical": "#e3e6f3",
+        "cssVar": "--tint",
+        "oklch": "oklch(92.6% 0.018 275.6)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#25262b",
+          "#43454c",
+          "#636570",
+          "#868993",
+          "#abadb6",
+          "#cfd1d7",
+          "#edeef3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f3f4f1",
+        "cssVar": "--paper",
+        "oklch": "oklch(96.6% 0.004 121.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262725",
+          "#454543",
+          "#666664",
+          "#898987",
+          "#adaeac",
+          "#d1d1d0",
+          "#eeeeed"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Second Paper",
+        "canonical": "#e9ebe6",
+        "cssVar": "--paper-2",
+        "oklch": "oklch(93.7% 0.007 124.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262725",
+          "#444542",
+          "#656763",
+          "#888a86",
+          "#adaeab",
+          "#d0d1cf",
+          "#eeefed"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Writing White",
+        "canonical": "#fcfcfa",
+        "cssVar": "--white",
+        "oklch": "oklch(99.1% 0.003 106.4)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454544",
+          "#666664",
+          "#898988",
+          "#aeaead",
+          "#d1d1d0",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16181d",
+        "cssVar": "--ink",
+        "oklch": "oklch(20.9% 0.010 268.2)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#252629",
+          "#434549",
+          "#64666c",
+          "#87898f",
+          "#acaeb3",
+          "#cfd1d5",
+          "#edeef1"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#474b54",
+        "cssVar": "--ink-2",
+        "oklch": "oklch(41.3% 0.016 266.5)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24262b",
+          "#42454c",
+          "#62666f",
+          "#858992",
+          "#abaeb5",
+          "#ced1d7",
+          "#eceef3"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#62666f",
+        "cssVar": "--ink-3",
+        "oklch": "oklch(51.0% 0.015 266.6)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24262b",
+          "#42454b",
+          "#62666e",
+          "#858991",
+          "#abaeb5",
+          "#ced1d6",
+          "#edeef2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d2d4ce",
+        "cssVar": "--rule",
+        "oklch": "oklch(86.7% 0.008 121.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262724",
+          "#444642",
+          "#656762",
+          "#888a85",
+          "#adaeaa",
+          "#d0d1ce",
+          "#eeefec"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#b9bcb5",
+        "cssVar": "--rule-2",
+        "oklch": "oklch(79.1% 0.010 125.7)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262724",
+          "#444641",
+          "#656761",
+          "#888a84",
+          "#adafaa",
+          "#d0d2ce",
+          "#eeefec"
+        ]
+      },
+      "right": {
+        "role": "verdict",
+        "displayName": "Verdict Green",
+        "canonical": "#1e7a46",
+        "cssVar": "--right",
+        "oklch": "oklch(51.4% 0.117 153.6)",
+        "tonalRamp": [
+          "#001003",
+          "#022f16",
+          "#12522e",
+          "#267847",
+          "#539b6c",
+          "#85bd96",
+          "#b3ddbf",
+          "#d9f8e1"
+        ]
+      },
+      "right-tint": {
+        "role": "verdict",
+        "displayName": "Green Wash",
+        "canonical": "#e1efe5",
+        "cssVar": "--right-tint",
+        "oklch": "oklch(93.9% 0.020 154.9)",
+        "tonalRamp": [
+          "#090c0a",
+          "#222824",
+          "#3f4841",
+          "#5e6961",
+          "#818c85",
+          "#a7b1aa",
+          "#ccd3ce",
+          "#ebf0ec"
+        ]
+      },
+      "wrong": {
+        "role": "verdict",
+        "displayName": "Verdict Red",
+        "canonical": "#b3261e",
+        "cssVar": "--wrong",
+        "oklch": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#210000",
+          "#4d0705",
+          "#7d1b15",
+          "#b23127",
+          "#d75d50",
+          "#f28e81",
+          "#ffbaae",
+          "#ffded5"
+        ]
+      },
+      "wrong-tint": {
+        "role": "verdict",
+        "displayName": "Red Wash",
+        "canonical": "#f7e4e1",
+        "cssVar": "--wrong-tint",
+        "oklch": "oklch(93.3% 0.021 28.3)",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2c2423",
+          "#4d4240",
+          "#716260",
+          "#948583",
+          "#b7aba9",
+          "#d8cecd",
+          "#f4eceb"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#ffffff",
+        "cssVar": null,
+        "note": "Literal #fff in app.css, not a custom property.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454544",
+          "#666664",
+          "#898988",
+          "#aeaead",
+          "#d1d1d0",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home page claim only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "headline-weakness": {
+        "displayName": "Headline Weakness",
+        "purpose": "The profile's top weakness."
+      },
+      "problem": {
+        "displayName": "Problem",
+        "purpose": "The word problem (Literata); 19px on feedback/expert pages and mobile."
+      },
+      "step-number": {
+        "displayName": "Step Number",
+        "purpose": "Gutter step numbers in spot; 22px in drill cells and evidence tables."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "title-sm": {
+        "displayName": "Title Sm",
+        "purpose": "Sub-section heads, question labels, button text."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Headline facts on the profile."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface prose and feedback paragraphs."
+      },
+      "body-text": {
+        "displayName": "Body Text",
+        "purpose": "Solution steps and other written content (Literata)."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Student explanation and quoted tutor words (Literata italic)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase table heads, verdict badges, tags, margin annotations."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Hints, strip text, legends."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Drill and tutor ids only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-stroke",
+        "value": "0 0 0 1px var(--spot)",
+        "purpose": "Thickens a focused text field's spot border to 2px. A stroke, not elevation."
+      },
+      {
+        "name": "hit-stroke",
+        "value": "inset 0 0 0 1px var(--spot)",
+        "purpose": "Doubles the border of a drill cell where the top weakness showed."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The one easing curve (--ease): button, chip and bracket transitions."
+      },
+      {
+        "name": "state-fast",
+        "value": "150ms",
+        "purpose": "Background, colour and border changes on buttons and chips."
+      },
+      {
+        "name": "bracket-draw",
+        "value": "320ms",
+        "purpose": "The margin bracket stroking itself in when a step is picked; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desk-collapse",
+        "value": "1040px",
+        "purpose": "At and below: desk and home become one column, answer column stops being sticky, profile headline stacks."
+      },
+      {
+        "name": "compact",
+        "value": "680px",
+        "purpose": "At and below: gutter 44px, margin 104px, 16px page padding, station ticks and tutor line hidden, step numbers 24px, problem 19px, tables scroll horizontally."
+      }
+    ],
+    "focus": {
+      "value": "2px solid var(--spot), offset 2px",
+      "purpose": "Global :focus-visible ring; fields use a spot border plus 1px spot stroke instead."
+    },
+    "fonts": [
+      {
+        "family": "Literata",
+        "files": "src/tutor_coach/app/static/fonts/literata-{latin,latin-ext,italic-latin}.woff2",
+        "weights": "200-900 variable, roman + italic"
+      },
+      {
+        "family": "Schibsted Grotesk",
+        "files": "src/tutor_coach/app/static/fonts/schibsted-grotesk-{latin,latin-ext}.woff2",
+        "weights": "400-900 variable"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink block for the main move on a page (Submit answer, Next drill, Start); turns blue on hover.",
+      "html": "<button class=\"ds-btn\">Submit answer <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M2.5 8h10M9 4.5L12.5 8 9 11.5\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 0; border-radius: 0; background: var(--ink, #16181d); color: #fff; font: 700 15px/1 var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); cursor: pointer; transition: background .15s cubic-bezier(.16,1,.3,1); } .ds-btn:hover { background: var(--spot, #2b3a9e); } .ds-btn:active { background: var(--spot-deep, #1f2a78); } .ds-btn:focus-visible { outline: 2px solid var(--spot, #2b3a9e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary move (Take another assessment, Next drill at the top of feedback).",
+      "html": "<button class=\"ds-btn-ghost\">Take another assessment</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 1px solid var(--ink, #16181d); border-radius: 0; background: transparent; color: var(--ink, #16181d); font: 700 15px/1 var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); cursor: pointer; transition: background .15s cubic-bezier(.16,1,.3,1); } .ds-btn-ghost:hover { background: var(--ink, #16181d); color: #fff; } .ds-btn-ghost:focus-visible { outline: 2px solid var(--spot, #2b3a9e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Step Chips",
+      "kind": "chip",
+      "refersTo": "step-chip",
+      "description": "Square radio chips for picking the first wrong step; mirror the solution rows.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-step\"><span>0</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-step\" checked><span>1</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-step\"><span>2</span></label></div>",
+      "css": ".ds-chips { display: flex; gap: 6px; } .ds-chip input { position: absolute; opacity: 0; pointer-events: none; } .ds-chip span { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--rule-2, #b9bcb5); background: var(--white, #fcfcfa); color: var(--ink, #16181d); font: 700 17px/1 var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); font-variant-numeric: tabular-nums; cursor: pointer; transition: background .15s, color .15s, border-color .15s; } .ds-chip span:hover { border-color: var(--spot, #2b3a9e); color: var(--spot, #2b3a9e); } .ds-chip input:checked + span { background: var(--spot, #2b3a9e); border-color: var(--spot, #2b3a9e); color: #fff; } .ds-chip input:focus-visible + span { outline: 2px solid var(--spot, #2b3a9e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Serif textarea for the tutor's written answers; square, spot caret and focus border.",
+      "html": "<textarea class=\"ds-field\" placeholder=\"Name the mistake in that step, in your own words.\"></textarea>",
+      "css": ".ds-field { width: 100%; min-height: 104px; font: 400 15px/1.5 var(--serif, Literata, Georgia, serif); color: var(--ink, #16181d); background: var(--white, #fcfcfa); border: 1px solid var(--rule-2, #b9bcb5); border-radius: 0; padding: 10px 12px; caret-color: var(--spot, #2b3a9e); resize: vertical; } .ds-field::placeholder { color: var(--ink-3, #62666f); } .ds-field:hover { border-color: var(--ink-3, #62666f); } .ds-field:focus { outline: none; border-color: var(--spot, #2b3a9e); box-shadow: 0 0 0 1px var(--spot, #2b3a9e); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Solid spot-ink bar: brand, Assessment/Expert nav, tutor.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-brand\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M8 5H5v12h3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><path d=\"M11 9h6M11 13h4\" stroke=\"#fff\" stroke-width=\"2\"/></svg>tutor-coach</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Assessment</a><a href=\"#\">Expert</a></nav><p class=\"ds-who\">Tutor <b>Demo Tutor</b></p></header>",
+      "css": ".ds-bar { display: flex; align-items: center; gap: 32px; height: 60px; padding: 0 48px; background: var(--spot, #2b3a9e); color: #fff; font: 400 15px/1.5 var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); } .ds-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 17px; letter-spacing: -0.01em; } .ds-nav { display: flex; gap: 8px; height: 100%; } .ds-nav a { display: flex; align-items: center; padding: 0 12px; color: var(--spot-on, #d3d8f3); text-decoration: none; font-weight: 500; border-top: 3px solid transparent; border-bottom: 3px solid transparent; } .ds-nav a:hover { color: #fff; } .ds-nav a[aria-current=page] { color: #fff; border-bottom-color: #fff; } .ds-nav a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; } .ds-who { margin: 0 0 0 auto; font-size: 14px; color: var(--spot-on, #d3d8f3); } .ds-who b { color: #fff; }"
+    },
+    {
+      "name": "Verdict Badges",
+      "kind": "chip",
+      "refersTo": "verdict-right",
+      "description": "Verdict colour plus icon plus stroke; 'not graded' is dashed Ink 3.",
+      "html": "<div class=\"ds-verdicts\"><span class=\"ds-verdict ds-right\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M2.5 8.5l3.5 3.5 7.5-8\"/></svg>Right step</span><span class=\"ds-verdict ds-wrong\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M3.5 3.5l9 9M12.5 3.5l-9 9\"/></svg>Different mistake</span><span class=\"ds-verdict ds-none\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M3 8h10\" stroke-dasharray=\"2.5 2\"/></svg>Not graded</span></div>",
+      "css": ".ds-verdicts { display: flex; gap: 8px; flex-wrap: wrap; } .ds-verdict { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1 var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); letter-spacing: .05em; text-transform: uppercase; padding: 5px 8px 5px 6px; border: 1.5px solid currentColor; } .ds-right { color: var(--right, #1e7a46); background: var(--right-tint, #e1efe5); } .ds-wrong { color: var(--wrong, #b3261e); background: var(--wrong-tint, #f7e4e1); } .ds-none { color: var(--ink-3, #62666f); border-style: dashed; }"
+    },
+    {
+      "name": "Solution Rows with Margin Bracket",
+      "kind": "custom",
+      "refersTo": "step-row",
+      "description": "Signature: gutter step numbers, serif step text, judgement margin with a drawn bracket. Shows a picked row, the teachers' row matched by the tutor, and a wrong pick.",
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><span class=\"ds-n\">0</span><span class=\"ds-t\">The elevator will take 60 seconds to get to the ground floor.</span><span class=\"ds-m\"></span></li><li class=\"ds-step ds-pick\"><span class=\"ds-n\">1</span><span class=\"ds-t\">So, Austin descends 9 x 30 = 270 steps in 60 seconds.</span><span class=\"ds-m\"><svg class=\"ds-br\" viewBox=\"0 0 12 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M11 1.5H2v97h9\"/></svg><b>Your pick</b></span></li><li class=\"ds-step ds-key-right\"><span class=\"ds-n\">2</span><span class=\"ds-t\">Thus, Austin descends 270/60 = 4.5 steps per second.</span><span class=\"ds-m\"><svg class=\"ds-br\" viewBox=\"0 0 12 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M11 1.5H2v97h9\"/></svg><b class=\"ds-g\">Your pick</b><b>Teachers' step</b><span>2 of 2 teachers</span><span class=\"ds-tally\"><i class=\"on\"></i><i class=\"on\"></i></span></span></li><li class=\"ds-step ds-mine-wrong\"><span class=\"ds-n\">3</span><span class=\"ds-t\">Therefore, Jake will take 270/3 = 90 seconds.</span><span class=\"ds-m\"><svg class=\"ds-br\" viewBox=\"0 0 12 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M11 1.5H2v97h9\"/></svg><b class=\"ds-r\">Your pick</b></span></li></ol>",
+      "css": ".ds-steps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink, #16181d); } .ds-step { display: grid; grid-template-columns: 72px 1fr 168px; min-height: 60px; border-bottom: 1px solid var(--rule, #d2d4ce); cursor: pointer; } .ds-step:hover { background: rgba(43,58,158,.05); } .ds-n { font: 800 34px/1 var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); color: var(--spot, #2b3a9e); padding-top: 13px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .ds-t { font: 400 17px/1.55 var(--serif, Literata, Georgia, serif); color: var(--ink, #16181d); padding: 14px 16px 14px 0; } .ds-m { position: relative; border-left: 1px solid var(--rule, #d2d4ce); padding: 12px 0 12px 22px; font: 400 12px/1.35 var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); color: var(--ink-2, #474b54); display: flex; flex-direction: column; justify-content: center; gap: 3px; } .ds-m b { font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; } .ds-br { position: absolute; left: 4px; top: 6px; width: 12px; height: calc(100% - 12px); overflow: visible; } .ds-br path { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: square; } .ds-pick { background: var(--tint, #e3e6f3); } .ds-pick .ds-br path { stroke: var(--spot, #2b3a9e); stroke-dasharray: 140; animation: ds-draw .32s cubic-bezier(.16,1,.3,1) both; } .ds-pick b { color: var(--spot, #2b3a9e); } .ds-key-right { background: var(--right-tint, #e1efe5); } .ds-key-right .ds-br path { stroke: var(--right, #1e7a46); } .ds-g { color: var(--right, #1e7a46); } .ds-mine-wrong { background: var(--wrong-tint, #f7e4e1); } .ds-mine-wrong .ds-br path { stroke: var(--wrong, #b3261e); stroke-dasharray: 5 4; } .ds-r { color: var(--wrong, #b3261e); } .ds-tally { display: flex; gap: 3px; margin-top: 2px; } .ds-tally i { width: 8px; height: 8px; border: 1.5px solid var(--ink-2, #474b54); display: block; } .ds-tally i.on { background: var(--ink, #16181d); border-color: var(--ink, #16181d); } @keyframes ds-draw { from { stroke-dashoffset: 140; } to { stroke-dashoffset: 0; } } @media (prefers-reduced-motion: reduce) { .ds-pick .ds-br path { animation: none; stroke-dasharray: none; } }"
+    },
+    {
+      "name": "Weakness Scale",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Fixed 0-100% rate track; reported fills spot, unreported Ink 3; Ink tick marks the overall error rate.",
+      "html": "<div class=\"ds-scale-wrap\"><div class=\"ds-scale ds-rep\" role=\"img\" aria-label=\"60%\"><i style=\"width:60%\"></i><em style=\"left:calc(57% - 1px)\"></em></div><div class=\"ds-axis\"><span>0%</span><span><b>60%</b></span><span>100%</span></div><div class=\"ds-scale\" role=\"img\" aria-label=\"50%\" style=\"margin-top:16px\"><i style=\"width:50%\"></i><em style=\"left:calc(57% - 1px)\"></em></div><div class=\"ds-axis\"><span>0%</span><span><b>50%</b></span><span>100%</span></div></div>",
+      "css": ".ds-scale-wrap { max-width: 420px; font-family: var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); } .ds-scale { position: relative; height: 14px; background: var(--paper-2, #e9ebe6); border: 1px solid var(--rule, #d2d4ce); } .ds-scale i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink-3, #62666f); } .ds-scale.ds-rep i { background: var(--spot, #2b3a9e); } .ds-scale em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink, #16181d); } .ds-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3, #62666f); margin-top: 3px; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Drill Cells",
+      "kind": "card",
+      "refersTo": "drill-cell",
+      "description": "Dense coded evidence grid: position, id, step mark and explanation mark per drill.",
+      "html": "<ul class=\"ds-cells\"><li class=\"ds-cell ds-hit\"><a href=\"#\"><span class=\"ds-pos\">1</span><span class=\"ds-id\">2702114b</span><span class=\"ds-marks\"><span class=\"ds-w\">&#x2715;</span><span class=\"ds-o\">&#x2013;</span></span></a></li><li class=\"ds-cell\"><a href=\"#\"><span class=\"ds-pos\">2</span><span class=\"ds-id\">d5a38fbd</span><span class=\"ds-marks\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#1e7a46\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M2.5 8.5l3.5 3.5 7.5-8\"/></svg><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M3.5 3.5l9 9M12.5 3.5l-9 9\"/></svg></span></a></li><li class=\"ds-cell ds-pending\"><span><span class=\"ds-pos\">3</span><span class=\"ds-id\">not answered</span></span></li></ul>",
+      "css": ".ds-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; list-style: none; padding: 0; margin: 0; max-width: 420px; } .ds-cell a, .ds-cell > span { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; padding: 8px 10px; background: var(--white, #fcfcfa); border: 1px solid var(--rule-2, #b9bcb5); color: var(--ink, #16181d); text-decoration: none; } .ds-cell a:hover { border-color: var(--spot, #2b3a9e); background: var(--tint, #e3e6f3); } .ds-cell a:focus-visible { outline: 2px solid var(--spot, #2b3a9e); outline-offset: 2px; } .ds-pos { grid-row: span 2; align-self: center; font: 800 22px/1 var(--sans, 'Schibsted Grotesk', system-ui, sans-serif); color: var(--spot, #2b3a9e); font-variant-numeric: tabular-nums; } .ds-id { font: 500 11px/1.2 ui-monospace, Menlo, monospace; color: var(--ink-3, #62666f); } .ds-marks { display: flex; gap: 4px; align-items: center; } .ds-w { color: var(--wrong, #b3261e); font-size: 13px; } .ds-o { color: var(--ink-3, #62666f); } .ds-hit a { border-color: var(--spot, #2b3a9e); box-shadow: inset 0 0 0 1px var(--spot, #2b3a9e); } .ds-pending > span { color: var(--ink-3, #62666f); border-style: dashed; background: transparent; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Two-Colour Textbook",
+    "overview": "Every screen is set like a page of a two-colour maths textbook: cool off-white paper, near-black ink, and one spot ink (reflex blue) that does all the pointing. A drill is a worked problem: the question in a bookish serif, then the student's solution as numbered rows hanging off a wide gutter of big blue step numbers, with a narrow margin column on the right. The margin is where judgement happens. Picking a step draws a bracket there; after submitting, the same margin carries the teachers' step, how many of them agreed, and where the tutor's pick landed.\n\nThe system is dense, flat and quiet. Structure comes from rules, not boxes: a 2px ink rule opens each section, 1px hairlines separate rows, and only things that are themselves documents (the reference solution, teachers' notes, the grader's rationale) sit in ruled boxes. Corners are square everywhere. Colour carries meaning, never decoration: blue says \"this is the interface pointing at something\", and red and green are reserved for verdicts.\n\nIt is an Operate surface, desktop-first: the current drill owns the screen at laptop width, with a compact station strip for the whole assessment above it. Below 1040px everything collapses to one column; below 680px the gutter and margin shrink and the station ticks give way to a text count.",
+    "keyCharacteristics": [
+      "Paper, ink and one spot ink; verdict red and green only on verdicts.",
+      "Literata for what people wrote (problem, solution, explanations, notes); Schibsted Grotesk for interface, labels and every number.",
+      "A 72px gutter of 34px spot-ink step numbers, a 168px judgement margin, and the margin bracket as the signature mark.",
+      "2px ink rules open sections, 1px hairlines separate rows; square corners; no drop shadows.",
+      "State is shown by form as well as colour: icons, solid versus dashed strokes, filled versus outlined marks."
+    ],
+    "rules": [
+      {
+        "name": "The One Spot Ink Rule",
+        "body": "Reflex blue is the only chromatic ink outside verdicts. It points (numbers, links, selection, focus, the reported weakness); it never decorates.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict-Only Rule",
+        "body": "Red and green appear only on a verdict about the tutor's answer, always with its wash and an icon or stroke style. Neutral states (\"not graded\", \"not scored yet\", \"below rule\") use Ink 3 and dashed or quiet borders, never a third colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Who-Wrote-It Rule",
+        "body": "Serif for anything a student, tutor or teacher wrote; sans for anything the system says. Never set interface chrome in Literata or quoted content in Schibsted Grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Tabular figures only where numbers line up (step numbers, facts, numeric table cells, scale axes, the strip count, chips); elsewhere proportional, because the face's tabular set also widens punctuation.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Nothing floats. A surface is distinguished by its paper, its rule or its wash; if a box-shadow appears it is a 1px stroke doubling a border, never a blur or offset.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two-Weight Rule",
+        "body": "2px Ink opens, 1px hairline divides. Do not introduce a third rule weight or a coloured rule.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep Reflex Blue the only non-verdict colour; give it a job (number, link, selection, focus, reported) every time it appears.",
+      "Do open each section with a 2px Ink rule and divide rows with 1px hairlines.",
+      "Do set problems, solutions, explanations, notes and quoted answers in Literata, and interface, labels and numbers in Schibsted Grotesk.",
+      "Do hang numbered content off the 72px gutter with 34px spot step numbers, and put judgement in the 168px margin.",
+      "Do pair every verdict colour with a shape: a check, cross or dash icon; a solid or dashed bracket; a filled or outlined mark.",
+      "Do put a verdict next to the evidence it judges, and say \"not graded\" (dashed, Ink 3) with the reason when a verdict is absent.",
+      "Do plot every weakness rate on the same 0 to 100% scale with the overall-rate tick.",
+      "Do keep corners square (0px) on every surface, chip, field and badge."
+    ],
+    "donts": [
+      "Don't use Verdict Red or Verdict Green for anything that is not a verdict on the tutor's answer.",
+      "Don't add drop shadows, blurs or offset shadows; depth is paper, rule and wash.",
+      "Don't round corners or add a third rule weight.",
+      "Don't wrap the solution in a card with a radio list; the steps are rows on the page with the margin beside them.",
+      "Don't set interface chrome in the serif or quoted content in the sans.",
+      "Don't rescale a weakness bar to its own maximum; the scale is fixed."
+    ]
+  }
+}

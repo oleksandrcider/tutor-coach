@@ -1,122 +1,113 @@
-"""Feedback generator (DM-5, diagnosis part): tells the tutor how their diagnosis compares with the experts'.
+"""Feedback generator (DM-5), v1: a fixed template filled from the drill and the graders' verdicts. No LLM.
 
-Output = deterministic headline (from the grader's verdict) + explanation + the expert's reply to the student.
-Only the explanation can come from an LLM; the verdict and the expert reply are copied, so they can't be wrong.
+Every sentence is either a template sentence with slots filled from the drill and the verdicts, or a verbatim
+quote of the drill (the teachers' step and descriptions, the reference solution), so the feedback is faithful
+and consistent with the graders by construction (AGENTS.md: a deterministic baseline before anything clever).
 
-- `template(inp)` is the deterministic baseline: verdict + plain-language labels, nothing about the conversation.
-- `run(inp)` asks an LLM for the explanation. LLM needed only if it makes feedback more useful than the template
-  (refers to the tutor's own reasoning and this conversation) without losing faithfulness — measured in
-  evals/feedback_generator.py. On LLM failure the template is returned with `error` set.
+Rules:
+- the explanation is graded only when the tutor picked the teachers' step; otherwise it explains another step
+  and the feedback says so (NotGraded.step_wrong);
+- the teachers' descriptions and the reference solution are shown after the tutor answered (DM, "What a tutor
+  does in one drill"), whatever the verdicts.
 """
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, model_validator
 
-from tutor_coach.components.error_grader import Verdict
-from tutor_coach.components.reasoning_parser import Turn
-from tutor_coach.llm import CONFIG, LLMError, load_prompt, model_for, structured_call
-from tutor_coach.taxonomy import ERROR_DESCRIPTIONS, ErrorType, ParsedErrorType
+from tutor_coach.components import explanation_grader, step_grader
+from tutor_coach.taxonomy import ExplanationVerdict, NotGraded, StepVerdict
 from tutor_coach.tracing import span
 
-PROMPT_VERSION = CONFIG["prompts"]["feedback_generator"]
-TEMPLATE_VERSION = "template/v1"
-HEADLINES: dict[str, str] = {
-    "correct": "Your diagnosis matches the experts.",
-    "wrong": "Your diagnosis differs from the experts'.",
-    "unclear": "Your answer didn't name one clear cause.",
+STEP_TITLE, EXPLANATION_TITLE, SOLUTION_TITLE = "Your step", "Your explanation", "Reference solution"
+EXPLANATION_TEXT = {
+    ExplanationVerdict.same: "Your explanation describes the same mistake as the teachers.",
+    ExplanationVerdict.different: "Your explanation doesn't name the mistake the teachers describe, or doesn't "
+                                  "name a specific mistake.",
+    NotGraded.no_descriptions: "Not graded: no teacher described this mistake.",
+    NotGraded.grader_error: "Not graded: the explanation couldn't be graded this time.",
 }
 
 
-class ExpertDecision(BaseModel):
-    """One expert annotation with a graded error type (alternatives.jsonl / bridge_*.jsonl annotations)."""
-    error_type: ErrorType
-    strategy: str | None = None
-    intention: str | None = None
-    expert_reply: str
-
-
 class Input(BaseModel):
-    answer_id: str
-    lesson_topic: str
-    history: list[Turn] = Field(min_length=1)
-    mistake: str = ""
-    why: str
-    parsed_error_type: ParsedErrorType | None
-    verdict: Verdict
-    experts: list[ExpertDecision] = Field(min_length=1)
+    drill: dict                                         # data/processed/drills_<split>.jsonl row
+    step: step_grader.Output
+    tutor_explanation: str
+    explanation: explanation_grader.Output | None = None   # None when not graded (step wrong / no descriptions)
+
+    @model_validator(mode="after")
+    def consistent(self) -> Input:
+        if self.step.accepted_step != self.drill["accepted_step"]:
+            raise ValueError("step verdict belongs to another drill")
+        return self
 
 
-class LLMOutput(BaseModel):
-    feedback: str
+class Section(BaseModel):
+    title: str
+    lines: list[str]
 
 
 class Output(BaseModel):
-    answer_id: str
-    verdict: Verdict
-    headline: str
-    feedback: str
-    expert_reply: str
-    expert_error_types: list[ErrorType]
-    method: str                      # "template" or "llm"
-    model: str | None
-    prompt_version: str
-    error: str | None = None
-    input_tokens: int = 0
-    output_tokens: int = 0
-    cost_usd: float = 0.0
+    drill_id: str
+    step_verdict: StepVerdict
+    explanation_verdict: ExplanationVerdict | None
+    explanation_not_graded: NotGraded | None
+    sections: list[Section]
+    text: str                                           # markdown, for the UI
+    version: str = "template/v1"
 
 
-def _shown_expert(inp: Input) -> ExpertDecision:
-    """The expert whose reply is shown: the one the tutor agreed with, else the first."""
-    return next((e for e in inp.experts if e.error_type == inp.parsed_error_type), inp.experts[0])
+def explanation_status(inp: Input) -> tuple[ExplanationVerdict | None, NotGraded | None]:
+    if inp.step.verdict != StepVerdict.correct:
+        return None, NotGraded.step_wrong
+    if not inp.drill["teacher_descriptions"]:
+        return None, NotGraded.no_descriptions
+    if inp.explanation is None or inp.explanation.verdict is None:
+        return None, NotGraded.grader_error
+    return inp.explanation.verdict, None
 
 
-def _experts_view(inp: Input) -> str:
-    types = list(dict.fromkeys(e.error_type for e in inp.experts))
-    return " Another expert saw it as: ".join(f"{ERROR_DESCRIPTIONS[t]}." for t in types)
+def step_lines(drill: dict, s: step_grader.Output) -> list[str]:
+    acc, t = s.accepted_step, s.tutor_step
+    marked = f"{s.teachers_on_accepted} of {s.n_teachers} teachers marked step {acc} as the first wrong step."
+    if s.verdict == StepVerdict.correct:
+        return [f"Right step. You picked step {t}; {marked}"]
+    where = "earlier" if t < acc else "later"
+    lines = [f"Not the first wrong step. You picked step {t}, {where} than the teachers' step; {marked}"]
+    if s.matches_minority_teacher:
+        k = sum(x == t for x in drill["teacher_steps"])
+        lines.append(f"{k} of {s.n_teachers} teachers also picked step {t}, so your reading is defensible, but the "
+                     "assessment uses the step most teachers chose.")
+    lines.append(f'Step {acc}: "{drill["steps"][acc]}"')
+    return lines
 
 
-def template(inp: Input) -> Output:
-    shown = _shown_expert(inp)
-    if inp.verdict == "correct":
-        text = f"You said {ERROR_DESCRIPTIONS[inp.parsed_error_type]}, and an expert saw it the same way."
-        others = [e.error_type for e in inp.experts if e.error_type != inp.parsed_error_type]
-        if others:
-            text += f" Another expert saw it as: {ERROR_DESCRIPTIONS[others[0]]}."
-    elif inp.verdict == "wrong":
-        text = f"You said {ERROR_DESCRIPTIONS[inp.parsed_error_type]}. The experts saw it as: {_experts_view(inp)}"
-    else:
-        text = f"The experts saw it as: {_experts_view(inp)}"
-    return Output(answer_id=inp.answer_id, verdict=inp.verdict, headline=HEADLINES[inp.verdict], feedback=text,
-                  expert_reply=shown.expert_reply, expert_error_types=[e.error_type for e in inp.experts],
-                  method="template", model=None, prompt_version=TEMPLATE_VERSION)
+def solution_lines(drill: dict) -> list[str]:
+    """Reference solution, verbatim, without its trailing bare-answer line (GSM8K style), then the answer."""
+    lines = drill["reference_solution"].splitlines()
+    if lines and lines[-1].strip() == drill["reference_answer"].strip():
+        lines = lines[:-1]
+    return [*lines, f"Answer: {drill['reference_answer']}"]
 
 
-def user_message(inp: Input) -> str:
-    convo = "\n".join(f"{t.speaker.capitalize()}: {t.text}" for t in inp.history)
-    experts = "\n".join(f"- error type: {e.error_type}; expert's reply to the student: \"{e.expert_reply}\""
-                        for e in inp.experts)
-    return (f"Lesson topic: {inp.lesson_topic}\n\nConversation (last line is the student's answer):\n{convo}\n\n"
-            f"Tutor's answer to \"What did the student get wrong?\":\n{inp.mistake or '(blank)'}\n\n"
-            f"Tutor's answer to \"Why do you think they made this mistake?\":\n{inp.why}\n\n"
-            f"Tutor's diagnosis (error type): {inp.parsed_error_type or 'none stated'}\n"
-            f"Verdict: {inp.verdict}\n\nExperts' diagnosis:\n{experts}")
-
-
-def run(inp: Input, model: str | None = None, effort: str = "low", prompt_version: str | None = None) -> Output:
-    model = model or model_for("feedback_generator")
-    pv = prompt_version or PROMPT_VERSION
-    base = template(inp)
-    with span("feedback_generator", inp.answer_id, model=model, prompt_version=pv) as rec:
-        try:
-            res = structured_call(model=model, prompt_version=pv, system=load_prompt(pv), user=user_message(inp),
-                                  output_model=LLMOutput, effort=effort, max_tokens=2000)
-        except LLMError as e:  # explicit error; the faithful template is shown instead of a guess
-            rec["error"] = str(e)
-            return base.model_copy(update={"error": str(e)})
-        rec.update(input_tokens=res.input_tokens, output_tokens=res.output_tokens, cached=res.cached,
-                   verdict=inp.verdict, served_model=res.model)
-        return base.model_copy(update={"feedback": res.output.feedback, "method": "llm", "model": res.model,
-                                       "prompt_version": pv, "input_tokens": res.input_tokens,
-                                       "output_tokens": res.output_tokens, "cost_usd": res.cost_usd})
+def run(inp: Input) -> Output:
+    d = inp.drill
+    with span("feedback_generator", d["drill_id"], prompt_version="template/v1") as rec:
+        verdict, not_graded = explanation_status(inp)
+        if not_graded == NotGraded.step_wrong:
+            expl = [(f"Not graded: your explanation is about step {inp.step.tutor_step}, and the teachers "
+                     f"described step {inp.step.accepted_step}.")]
+        else:
+            expl = [EXPLANATION_TEXT[verdict or not_graded]]
+        expl.append(f'You wrote: "{inp.tutor_explanation}"')
+        if d["teacher_descriptions"]:
+            expl.append("What the teachers wrote:")
+            expl += [f'- "{x}"' for x in d["teacher_descriptions"]]
+        sections = [Section(title=STEP_TITLE, lines=step_lines(d, inp.step)),
+                    Section(title=EXPLANATION_TITLE, lines=expl),
+                    Section(title=SOLUTION_TITLE, lines=solution_lines(d))]
+        text = "\n\n".join(f"**{s.title}**\n\n" + "\n".join(s.lines) for s in sections)
+        rec.update(step_verdict=inp.step.verdict.value, explanation_verdict=verdict and verdict.value,
+                   not_graded=not_graded and not_graded.value)
+        return Output(drill_id=d["drill_id"], step_verdict=inp.step.verdict, explanation_verdict=verdict,
+                      explanation_not_graded=not_graded, sections=sections, text=text)

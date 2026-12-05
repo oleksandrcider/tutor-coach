@@ -1,0 +1,29 @@
+{
+  "component": "step_grader",
+  "split": "dev",
+  "n_drills": 73,
+  "n_teacher_answers": 208,
+  "consistent_with_key": true,
+  "teacher_answers_marked_correct": 0.875,
+  "teacher_answers_marked_correct_ci95": [
+    0.827,
+    0.918
+  ],
+  "teacher_answers_marked_wrong": 26,
+  "wrong_within_one_step": 19,
+  "wrong_distance": {
+    "-3": 3,
+    "-2": 1,
+    "-1": 13,
+    "1": 6,
+    "2": 1,
+    "3": 2
+  },
+  "baselines_accuracy": {
+    "always_first_step": 0.233,
+    "always_second_to_last": 0.219,
+    "random_step": 0.123
+  },
+  "model": null,
+  "prompt_version": null
+}

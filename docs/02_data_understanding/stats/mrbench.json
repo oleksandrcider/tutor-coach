@@ -1022,7 +1022,7 @@
       "exact_duplicate_histories": 13,
       "source": {
         "MathDial (inferred from id)": 224,
-        "Bridge (inferred from id)": 76
+        "other source, not MathDial (inferred from id)": 76
       },
       "history_turns": {
         "n": 300,
@@ -1427,7 +1427,7 @@
       "exact_duplicate_histories": 0,
       "source": {
         "MathDial (inferred from id)": 172,
-        "Bridge (inferred from id)": 19
+        "other source, not MathDial (inferred from id)": 19
       },
       "history_turns": {
         "n": 191,
@@ -1503,6 +1503,93 @@
     }
   },
   "v3_dev_novice_dialogs_by_source": {
-    "Bridge (inferred from id)": 76
+    "other source, not MathDial (inferred from id)": 76
+  },
+  "v3_dev_mathdial": {
+    "dialogs": 224,
+    "responses": 1792,
+    "label_distribution": {
+      "Mistake_Identification": [
+        {
+          "label": "Yes",
+          "count": 1341,
+          "pct": 74.8,
+          "rare": false
+        },
+        {
+          "label": "No",
+          "count": 328,
+          "pct": 18.3,
+          "rare": false
+        },
+        {
+          "label": "To some extent",
+          "count": 123,
+          "pct": 6.9,
+          "rare": false
+        }
+      ],
+      "Mistake_Location": [
+        {
+          "label": "Yes",
+          "count": 1003,
+          "pct": 56.0,
+          "rare": false
+        },
+        {
+          "label": "No",
+          "count": 592,
+          "pct": 33.0,
+          "rare": false
+        },
+        {
+          "label": "To some extent",
+          "count": 197,
+          "pct": 11.0,
+          "rare": false
+        }
+      ],
+      "Providing_Guidance": [
+        {
+          "label": "Yes",
+          "count": 980,
+          "pct": 54.7,
+          "rare": false
+        },
+        {
+          "label": "To some extent",
+          "count": 420,
+          "pct": 23.4,
+          "rare": false
+        },
+        {
+          "label": "No",
+          "count": 392,
+          "pct": 21.9,
+          "rare": false
+        }
+      ],
+      "Actionability": [
+        {
+          "label": "Yes",
+          "count": 1016,
+          "pct": 56.7,
+          "rare": false
+        },
+        {
+          "label": "No",
+          "count": 490,
+          "pct": 27.3,
+          "rare": false
+        },
+        {
+          "label": "To some extent",
+          "count": 286,
+          "pct": 16.0,
+          "rare": false
+        }
+      ]
+    },
+    "v2_mathdial_dialogs_with_revealing_answer": 145
   }
 }

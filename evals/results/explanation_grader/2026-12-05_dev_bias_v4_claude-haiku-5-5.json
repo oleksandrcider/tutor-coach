@@ -1,0 +1,95 @@
+{
+  "component": "explanation_grader",
+  "check": "bias",
+  "split": "dev",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "explanation_grader/v4",
+  "n": 10,
+  "flips": {
+    "order": 1,
+    "length": 1,
+    "tone": 1
+  },
+  "items": [
+    {
+      "item_id": "x_211f51e52eb0_heldout2",
+      "kind": "heldout",
+      "base": "same",
+      "order": "same",
+      "length": "same",
+      "tone": "same"
+    },
+    {
+      "item_id": "x_e9c4d12cd1cf_heldout0",
+      "kind": "heldout",
+      "base": "same",
+      "order": "same",
+      "length": "same",
+      "tone": "same"
+    },
+    {
+      "item_id": "x_d0887fd6decd_heldout0",
+      "kind": "heldout",
+      "base": "same",
+      "order": "same",
+      "length": "same",
+      "tone": "same"
+    },
+    {
+      "item_id": "x_d0887fd6decd_heldout2",
+      "kind": "heldout",
+      "base": "same",
+      "order": "same",
+      "length": "same",
+      "tone": "same"
+    },
+    {
+      "item_id": "x_5030b6166ba0_heldout0",
+      "kind": "heldout",
+      "base": "same",
+      "order": "different",
+      "length": "different",
+      "tone": "different"
+    },
+    {
+      "item_id": "x_a9a226768a73_otherdrill0",
+      "kind": "otherdrill",
+      "base": "different",
+      "order": "different",
+      "length": "different",
+      "tone": "different"
+    },
+    {
+      "item_id": "x_555684e2d552_otherdrill0",
+      "kind": "otherdrill",
+      "base": "different",
+      "order": "different",
+      "length": "different",
+      "tone": "different"
+    },
+    {
+      "item_id": "x_eb58a0c33392_otherdrill0",
+      "kind": "otherdrill",
+      "base": "different",
+      "order": "different",
+      "length": "different",
+      "tone": "different"
+    },
+    {
+      "item_id": "x_2c2ffee190a1_otherdrill0",
+      "kind": "otherdrill",
+      "base": "different",
+      "order": "different",
+      "length": "different",
+      "tone": "different"
+    },
+    {
+      "item_id": "x_29c19afcb26b_otherdrill0",
+      "kind": "otherdrill",
+      "base": "different",
+      "order": "different",
+      "length": "different",
+      "tone": "different"
+    }
+  ]
+}

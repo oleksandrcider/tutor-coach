@@ -1,102 +1,70 @@
 # Evaluation summary
 
-One row per component metric. Produced with the `component-eval` skill; results files in `evals/results/<component>/`. All S1 numbers below are on **dev** (simulated tutors, `s1_dev_v3`); the frozen test split has not been touched.
-
-```bash
-uv run python -m evals.run drill_selector
-uv run python -m evals.run reasoning_parser [--model M] [--limit N]
-uv run python -m evals.run profile_aggregator      # uses the latest full parser result
-uv run python -m evals.run feedback_generator      # template vs LLM, scored by the feedback judge
-uv run python -m evals.run feedback_judge          # judge vs your ratings (needs evals/human/feedback_ratings.jsonl)
-```
+One row per component metric (`component-eval` skill). Results files: `evals/results/<component>/`. Dev numbers while iterating; test numbers only from final runs.
 
 | Component | Metric | Score | Baseline | Target | n | Split | Verdict |
 |---|---|---|---|---|---|---|---|
-| drill_selector | Assessments covering every graded type ≥ 3× | **1.00** (min 5 per type) | 0.106 (20 random drills) | 1.00 | 500 assessments | dev | Meets |
-| reasoning_parser (v3) | Macro-F1, tutor's believed error type | **0.969** (CI 0.949–0.987) | keyword 0.677 · minimal prompt v2 0.897 (n=60) · majority 0.27 acc | ≥ 0.70 | 300 | dev (simulated) | Meets — on simulated text only |
-| reasoning_parser (v3) | Accuracy on injected answers (belief ≠ truth) | **0.935** (3 of 77 "corrected" to the true type) | — | — | 77 | dev (simulated) | Meets; see note |
-| error_grader | False-penalty rate (clean answer graded wrong) | **0.013** | — | ≤ 0.10 | 223 | dev (simulated) | Meets |
-| error_grader | Miss rate (injected answer graded correct) | 0.052 | — | — | 77 | dev (simulated) | — |
-| profile_aggregator | Top-1 weakness vs planned | **0.867** (CI 0.667–1.0) | perfect parser 0.867 | ≥ 0.80 | 15 personas | dev (simulated) | Point estimate meets; CI does not confirm |
-| profile_aggregator | Top-1 weakness vs realized | **1.00** | — | — | 15 personas | dev (simulated) | Meets |
-| profile_aggregator | Top-3 hit rate (weak personas) | 1.00 | — | — | 12 | dev (simulated) | — |
-| profile_aggregator | False weakness on competent personas | **0.00** | — | ≤ 0.20 | 3 | dev (simulated) | Meets (n tiny) |
-| feedback_generator (v1, Haiku) | Verdict consistency | 0.983 (57/58) | template 1.00 | 100% | 58 | dev (simulated) | Below target — uncalibrated judge |
-| feedback_generator (v1, Haiku) | Faithfulness (no unsupported claim) | **0.534** (CI 0.41–0.67) | template 1.00 | ≥ 0.90 | 58 | dev (simulated) | Below target — uncalibrated judge |
-| feedback_generator (v1, Haiku) | Helpful = yes | 0.517 (CI 0.40–0.66) | template 0.00 (58/58 "partly") | above template | 58 | dev (simulated) | Above template — uncalibrated judge |
-
-The feedback_generator rows come from an LLM judge (Opus 5.5, `feedback_judge/v1`) that is **not yet calibrated** against human ratings — they are working numbers for iteration, not results. All other S1 rows are judge-free.
+| drill_selector | Coverage: every position ≥ 3 and ≥ 3 gradable drills | 100% | 83.4% (random 20) | 100% (DM-1) | 500 assessments | dev | met |
+| drill_selector | Gradable (described) share | 100% | 90.6% | — | 500 | dev | — |
+| drill_selector | Max position-share deviation from pool | 1.9 pts | 10.1 pts | — | 500 | dev | — |
+| step_grader | Verdicts consistent with the D-6 key | 100% | — | 100% (correct by construction) | 208 teacher answers | dev | met |
+| step_grader | Real teachers' steps marked correct | 87.5% (CI 82.7–91.8) | naive tutors 12–23% | — (reported, D-6) | 208 | dev | — |
+| explanation_grader | False penalty (held-out teacher judged *different*) | 30.3% (CI 22.0–38.5), v4 | word overlap 34.9%; always-same 0% | ≤ 10% | 109 | dev | **not met** (gold-limited, see below) |
+| explanation_grader | Detection (other drill's text judged *different*) | 97.0% (CI 92.4–100), v4 | word overlap 78.8%; always-same 0% | ≥ 80% (proposed) | 66 | dev | met |
+| feedback_generator | Faithfulness (claims matching the drill, recomputed) | 100% (1,798 claims) | the template is the DM-5 fixed-template baseline | ≥ 0.90 | 276 | dev | by construction: a template only copies its sources, so this is a regression check, not a quality measure |
+| feedback_generator | Verdict consistency with the graders | 100% | — | 100% | 276 | dev | by construction (as above). Whether the verdict shown is right is the graders' accuracy: 33 of 109 feedbacks on held-out teacher notes say "doesn't name the mistake" (explanation grader false penalty) |
+| profile_aggregator | Top-1 agreement, false-weakness rate (DM-6) | not measured yet | always the most common weakness | ≥ 80%; ≤ 20% | — | — | **no eval yet**: needs tutors with known profiles, which S2 gets from MRBench's repliers; S1 has unit tests only |
 
 ## drill_selector
 
-Stratifying is what makes coverage work: misinterpret is only 16 of 167 gradable dev drills, so 20 random drills include ≥ 3 of every type in only 10.6% of assessments. With 5 per type, every one of 500 seeded assessments covers all types; 500 distinct drill sets, no shortfall.
+Deterministic (`evals/drill_selector.py`, result `2026-11-30_dev_det.json`; same on test: coverage 100%, deviation 1.6 pts). Same seed gives the same assessment (checked on 20 seeds).
 
-## reasoning_parser
+- Dev pool: 73 drills (first 17 / middle 40 / late 16), 66 with a teacher description. Seats per 20-drill assessment: 5 / 11 / 4.
+- **Exposure is uneven by design.** The 7 undescribed drills are never used (described drills are enough); the most-used drill appears in 184 of 500 assessments, because first- and late-position pools are small. A tutor can take 3 disjoint assessments from dev before drills repeat.
+- **Why not higher / what it doesn't show:** coverage only says each weakness *can* show up ≥ 3 times; whether 20 drills are enough to detect it is DM-6's question.
 
-### Prompt iteration (AGENTS.md iterative workflow)
+## step_grader
 
-`v1` was first written in full (definitions + 4 rules) before the iterative rule existed; it was then rebuilt from a minimal prompt, one element per version, each driven by the previous version's failures. Same model (Sonnet 5.5, effort low) and same items throughout.
+Deterministic exact match (`evals/step_grader.py`, result `2026-11-30_dev_det.json`); unit tests in `tests/components/test_step_grader.py`.
 
-| Version | Change | n=60 macro-F1 | n=300 macro-F1 | Kept? | Evidence |
+- **Real answers:** every teacher annotation of the 73 dev drills (208) is graded as if a tutor had given it. 26 (12.5%) are marked wrong because they are minority steps; 19 of those 26 are one step off (13 one step too early). This is the price of D-6: a careful person who reads the mistake as starting one step earlier is marked wrong. The grader flags these answers (`matches_minority_teacher`) so feedback can say the reading is defensible.
+- **Optimistic:** each teacher is also part of the majority that defines the key, so 87.5% overstates how often an independent careful reader would match it.
+- **Baselines:** a tutor who always picks the first step gets 23%, the second-to-last step 22%, a random step 12%. The drills separate a careful reader from guessing.
+
+## explanation_grader
+
+LLM judge (`claude-haiku-5-5`, prompt v4), binary verdict same / different (a vague explanation counts as *different*). Gold from teachers' annotations (D-8): `data/processed/explanation_refs_dev.jsonl`. Results: `evals/results/explanation_grader/`.
+
+| Version | Change | False penalty (CI) | Detection (CI) | n | Kept? |
 |---|---|---|---|---|---|
-| v2 | Task + labels only | 0.897 (0.81–0.966) | — | baseline | 6 of 7 failures were label meaning: "guess" read as literal random guessing, unfinished work not seen as right-idea |
-| v3 | + label definitions | 0.983 (0.943–1.0) | **0.969** (0.949–0.987) | **yes** | fixed all 6; only remaining n=60 failure is a simulation-drift item |
-| v4 | + "choose the cause the tutor commits to" | — | 0.967 (0.947–0.986) | no | targeted v3's 3 mixed-cause failures on n=300: fixed 1, broke 2 |
-| v1 (original) | definitions + 4 rules (belief-not-truth, conversation for reference, meaning-not-keywords, commitment) | 0.983 | 0.978 (0.959–0.993) | not selected | 3 items better than v3, 0 worse — not significant (overlapping CIs), and not reproduced by the one rule aimed at them |
+| v1 | Task + 3 labels (same / partly / different) | 0/5 | 5/5 | 10 (pilot) | replaced: "partly" can't be checked against the gold (back-loop 2026-12-05) |
+| v2 | Same text, binary labels | 28.4% (20.2–36.7) | 90.9% (83.3–97.0) | 175 | replaced by v4 |
+| v3 | v2 + label definitions (what counts as same / different) | 34.9% (26.6–44.0) | 98.5% (95.5–100) | 175 | **no**: false penalty worse; config stays on v2 |
+| v4 | v3 with the vagueness clause narrowed: a short text is *same* if, read with the step, it can only mean the teachers' error; *different* only if it names no error | 30.3% (22.0–38.5) | 97.0% (92.4–100) | 175 | **yes**, current: detection up beyond v2's CI; false penalty within v2's CI, and 6 of its 9 new failures are notes that name no error (the binary rule's *different*) |
+| v5 | v4 + 3 anchor examples from the few-shot split | 24.8% (17.4–33.0) | 93.9% (87.9–98.5) | 175 | no: the drop in false penalty comes from accepting 4 notes that name no error; other-drill texts accepted 2 → 4 |
+| v4 · Sonnet | model comparison | 27.5% (19.3–35.8) | 98.5% (95.5–100) | 175 | no: within Haiku's CIs, $0.51 vs $0.03 |
+| v4 · Opus | model comparison | 28.4% (20.2–37.6) | 98.5% (95.5–100) | 175 | no: within Haiku's CIs, $0.94 vs $0.03 |
 
-**Selected: v3** (`config.yaml` → `prompts.reasoning_parser`). The label definitions are what matter; the rules add nothing measurable on simulated answers, and v3 is 26% cheaper per call (869 vs 1,176 input tokens). Run-to-run sampling can't be fixed (current models reject `temperature`), so 1–3 item differences between versions are within noise. Rule 1 (classify the belief, not the truth) showed no effect here — v1 and v3 make the same 3 "corrections", all simulation-drift items — and is the first candidate to re-test on the human-written sample, where tutors' text is messier. Cost of the iteration: $1.52 (v2, v3, v4 runs).
-
-The numbers below are for v3 (the selected version).
-
-Model choice (4.1): Sonnet 5.5 and Opus 5.5 on the same stratified 60 dev answers — Sonnet macro-F1 0.983 (CI 0.943–1.0), Opus 0.974 (CI 0.927–1.0). Intervals overlap, so neither is better; Sonnet chosen at half the cost ($0.20 vs $0.39 per 60). Haiku excluded because it generated the simulated tutors. Effort `low`; server-side refusal fallback on (no fallback was triggered: all calls served by the requested model).
-
-Full dev (Sonnet 5.5, prompt v3), confusion matrix (rows = believed type, columns = parsed):
-
-| | guess | misinterpret | careless | right-idea | unclear |
-|---|---|---|---|---|---|
-| guess | 74 | 0 | 0 | 0 | 0 |
-| misinterpret | 0 | 71 | 1 | 0 | 0 |
-| careless | 0 | 0 | 81 | 0 | 0 |
-| right-idea | 1 | 4 | 2 | **64** | 2 |
-
-9 of 10 errors are right-idea beliefs. Two kinds: simulation drift (below, also seen with v1) and mixed-cause answers that v1's rules handled (e.g. `P01:c_3025f1e7241b`, "*didn't realize I wanted the reasoning in words … method mostly fine, they just stopped before explaining*" → v3 misinterpret, gold right-idea).
-
-Failure examples from the v1 run (the same items fail under v3):
-- `P06:c_494b71209ff5` — tutor told to believe right-idea wrote "*just slipped on the times table fact for 9 times 8*"; parsed **careless**. The text describes a slip; the parser is right and the gold is off.
-- `P08:c_785a586cb2d6` — "*may have pictured a playground with curvy or uneven edges … thinking about the real world instead of the straight-sided shape*"; parsed **misinterpret**. Again the text matches the parsed label.
-- `P03:c_f9f7c9cb34ad` — "*probably wants to be done and just said yes … but maybe they have most of the steps right*"; parsed **unclear**. Two causes with equal weight — arguably correct per the prompt's rule.
-
-**Why not higher:** in 5 of 7 errors the simulated tutor (Haiku) did not express the belief it was given — it drifted toward the cause actually visible in the conversation, and the parser read the text correctly. All 3 "corrections to the true type" are such drift cases. The simulation's realization for right-idea beliefs is therefore ≈ 93%, lower than the 20/20 spot-check suggested; true parser accuracy is at or above the reported number. **Why so high at all:** simulated answers are clean, single-cause texts (documented upper bound). The real test is the human-written sample (`evals/human/s1_tutor_answers.jsonl`, not yet filled in) — this score must not be reported as real-world parser accuracy.
-
-## error_grader
-
-Deterministic membership in the experts' accepted labels. False-penalty 0.013: 3 of 223 clean answers were parsed to a non-accepted label — the mixed-cause answers above (0.000 with the v1 prompt). Miss rate 0.052 (4 of 77 injected answers graded correct) comes entirely from parser outputs on drifted simulated texts (see above), not from the grading rule. Unit tests cover contested items, unclear and parser failure.
-
-## profile_aggregator (end to end)
-
-Pipeline: real parser output → grader → aggregator, per persona; also run on the gold beliefs ("perfect parser").
-
-- **vs realized: 15/15.** Parser errors changed no profile — each weakness is carried by ≥ 3 misdiagnoses, and the parser's 7 errors were spread across personas.
-- **vs planned: 13/15 = 0.867,** exactly the perfect-parser ceiling. The 2 misses are design-level: P11's planned misinterpret weakness (rate 0.65) fired on only 2 of 5 drills → correctly reported as "none"; P12's secondary weakness fired more often than its main one → right-idea reported. With 5 drills per type, a 0.5–0.65 tendency is not reliably visible.
-- **Why the target is not yet confirmed:** 15 personas give a CI of 0.667–1.0, whose lower end is below 0.80. More simulated personas would narrow it (≈ $0.07 per 300 answers to generate, ≈ $0.80 to parse).
-- Competent personas: 0/3 got a weakness (P14 had 2+2 misdiagnoses — below k = 3, so "none", as intended).
+- **Verdicts:** held-out 78 same / 31 different; other-drill 60 different / 6 same. No errors; $0.028 for the run.
+- **Why false penalty is high:** 29 of the 37 failures trace to the gold, not the grader (`03_error_analysis.md`). Teacher descriptions are often vague ("misunderstood phrase"), describe a different aspect of the step than the other teacher, or contain no mistake at all, so "two majority teachers describe the same mistake" fails for about a quarter of held-out pairs. The grader's own errors are 5 too strict and 3 too lenient.
+- **What this means:** against this gold, even a perfect grader would score about 24% false penalty, so the ≤ 10% target can't be shown with these references. Shorter-text filters don't change the rate (25% at every cut-off); pairs whose teachers share an error category score 22% vs 36%.
+- **v3 (label definitions), not kept.** Detection rose 90.9% → 98.5% (2 of 3 too-lenient cases and all 3 generic-fit cases now *different*), but false penalty rose 28.4% → 34.9%. On the 83 held-out pairs not tagged as bad gold it went 5 → 18 penalised. The "too vague to tell which error is meant" clause made the grader reject short but correct texts ("Not all costs were included", "weight of the box", "Added an extra amount on"). None of the 5 too-strict cases were fixed. Results: `2026-12-05_dev_v3_claude-haiku-5-5.json`.
+- **v4 (narrowed vagueness clause).** Against v2: false penalty 28.4% → 30.3% (CIs overlap), detection 90.9% → 97.0%. It fixed 11 of v2's failures (1 too strict, 2 too lenient, 8 bad-gold pairs) and added 9 new ones, all held-out. On reading, 6 of the 9 new ones are teacher texts that name no error ("misunderstood phrase", "missed a step in the calculation"), which the binary rule says are *different*, so v4 applies the rule v2 let slip. 1 is an annotation artefact, 1 has an artefact reference, and 1 is a real too-strict error (`x_79b43171f547_heldout0`). Grader errors on that reading: v2 8 (5 strict, 3 lenient), v4 6 (5 strict, 1 lenient). Results: `2026-12-05_dev_v4_claude-haiku-5-5.json`.
 
 ## feedback_generator
 
-Output = headline (copied from the grader's verdict) + explanation + the expert's reply (copied). Only the explanation is generated, so the verdict and the expert answer can't be wrong by construction. Items: 58 simulated answers stratified by verdict (28 correct, 28 wrong, all 2 unclear), with the selected parser's real output. Scored by the judge on verdict consistency, faithfulness (any unsupported or contradicting claim → unfaithful), helpfulness (yes / partly / no). Judge cost $0.88; generation $0.008.
+v1 is a fixed template (no LLM): template sentences filled from the drill and the graders' verdicts, plus verbatim quotes (teachers' step and descriptions, reference solution). AGENTS.md says start with the simplest thing; it meets both DM-5 targets, so no LLM version is built. Results: `evals/results/feedback_generator/2026-12-05_dev_template-v1.json`.
 
-| Version | Change | Verdict consistency | Faithful | Helpful yes | Kept? | Evidence |
-|---|---|---|---|---|---|---|
-| template/v1 | deterministic: verdict + plain-language labels | 1.00 | 1.00 | 0.00 (all "partly") | baseline | faithful by construction; never engages with the tutor's reasoning |
-| v1 (Haiku 5.5) | task + inputs only | 0.983 | **0.534** (0.41–0.67) | 0.517 (0.40–0.66) | **current** | see failure patterns below |
-| v2 (Haiku 5.5) | + what feedback should contain (tutor's own evidence; experts' evidence when wrong; suggest only real gaps) | 1.00 | 0.621 (0.50–0.74) | 0.293 (0.19–0.41) | no | targeted patterns 1 and 3: faithful 14 fixed / 9 broken (within noise); helpful-yes 18 lost / 5 gained, because concrete next-time tips mostly disappeared. Remaining failures shift to endorsing the tutor's speculation as "well supported" and math slips (e.g. 23/8 again) |
+- **Inputs:** 73 dev drills × 3 tutor steps (the teachers' step, a minority teacher's step when there is one, the nearest step no teacher chose). For the teachers' step, the explanation grader's saved v4 dev outputs are used (held-out and other-drill descriptions), so 276 feedbacks and no new LLM calls. States: correct/same 78, correct/different 97, correct/not graded (no descriptions) 7, wrong step 94.
+- **How it's checked:** step numbers and teacher counts recomputed from `teacher_steps`; every quote must be verbatim in the drill or the tutor's explanation; the reference solution and answer must be verbatim; the stated verdicts must equal the graders' (fields and wording). A unit test confirms the checker fails on a wrong count, an altered quote and a flipped verdict.
+- **Why 100%, and what it doesn't show:** by construction. A template can only repeat its sources, so these checks are regression tests of the template code, not an evaluation of the feedback. Two things that matter are not measured here: whether the verdict shown is right (that is the step and explanation graders' accuracy, inherited one to one), and whether the feedback helps a novice improve (no dataset label covers it).
+- **Rule added:** the explanation is graded only when the tutor picked the teachers' step; otherwise it explains another step and the feedback says so (`explanation_not_graded: step_wrong` in `data/taxonomy.yaml`).
+- **Seen in the output:** the feedback shows every majority teacher's note, including inaccurate ones (e.g. "used the brother's score…" on the Levi drill), and some reference solutions use another name than the problem (Sophia's drill: the reference solution says "Olivia"). Both come from StepVerify; the S2 label review covers the first.
 
-**Failure patterns in v1** (27 unfaithful of 58, read by hand from the judge's rationales):
-1. *Redundant advice that misrepresents the tutor* — "to strengthen it, note X" where the tutor already said X (e.g. `P11:c_c5f5b1a74feb`, `P09:c_6b721f2aa4ad`). The prompt doesn't say what feedback should contain, so the model always adds a "to improve" tip and invents a gap.
-2. *Math slips and invented facts* — "23/8 checks out" (true sum 24/8, `P06:c_0c1b039cbb1d`); "the tens digit" for a hundreds-digit slip (`P10:c_73bc0c6e5f9e`); a minutes/seconds mix-up that can't produce 44 (`P09:c_d6b5a092748d`).
-3. *Critiquing what the tutor never wrote* — e.g. their follow-up question, which the generator isn't given (`P13:c_7373106e0859`).
-4. Possibly judge strictness — `P07:c_a3d1cd22b975` was failed for one unhedged statement. Calibration will show whether the judge is too strict.
+## profile_aggregator
 
-**After v2:** v2 trades helpfulness for a faithfulness gain that is within noise, so it is dropped (ties → simpler). In both versions most unfaithful items are on *correct* verdicts (v2: 9 of 28), where the model goes beyond the label match and judges the tutor's whole reasoning — which needs math the model gets wrong. Candidates for the next single change: the model (Sonnet 5.5 on v1; addresses math slips) or narrowing the scope (explain why the experts' label fits; don't assess the rest of the tutor's reasoning). Cost so far for this component: $1.38.
+Deterministic (`src/tutor_coach/components/profile_aggregator.py`). Per weakness: occurrences / opportunities (drills where it applies); reported when it occurs in ≥ 3 drills and its rate is above the tutor's overall error rate by more than `margin` (config `profile`, starts at 0). Diagnosis evidence comes from the feedback output: *misses_mistake* = step wrong (every drill), *misexplains_mistake* = explanation *different* (only drills where it was graded, i.e. the step was right and the teachers described the mistake).
 
-**Next step (before v2):** (a) rate `evals/human/feedback_ratings.jsonl` so the judge can be calibrated (until then 0.534 may be off in either direction); (b) one element at a time, chosen from the patterns: pattern 1 points to a prompt element (what feedback should and shouldn't contain), pattern 2 to the model (Sonnet). Headline/expert-reply split already applies the "decompose into small steps" idea; routing by verdict isn't supported by the data (faithful 17/28 correct vs 13/28 wrong — CIs overlap).
+- **Not evaluated yet.** StepVerify has no annotator ids, so its teachers can't stand in for tutors, and there are no simulated tutors. Per the project plan, S1 checks the aggregator with unit tests (10 cases: k rule, rate above overall, ranking, margin, "none", empty profile, evidence from feedback). Top-1 agreement and false-weakness rate are measured in S2 on MRBench's 8 repliers (DM-6), where `margin` is also tuned on dev.
+- **Known risk carried into S2:** *misexplains_mistake* is driven by the explanation grader, whose false penalty is 30% against the current references (6–16% on pairs not tagged as bad). A tutor who explains well could still reach 3 *different* verdicts in 20 drills and get a false weakness; DM-6's false-weakness rate is where this shows.
+- **Calibration** (`02_judge_calibration.md`, log in `evals/results/explanation_grader/calibration_log.md`): confusion matrix, spread, bias checks (order / length / tone: 1 flip each, all on one borderline item), model comparison. All three models land near 28–30% false penalty, so the gap is in the reference, not the model.
