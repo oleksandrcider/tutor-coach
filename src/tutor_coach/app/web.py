@@ -17,6 +17,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from tutor_coach.components.feedback_generator import solution_lines
 from tutor_coach.components.profile_aggregator import REPLY_WEAKNESS_OF, WEAK_REPLY_LABEL
 from tutor_coach.taxonomy import DIAGNOSIS_WEAKNESSES, NO_WEAKNESS, REPLY_DIMENSIONS, REPLY_WEAKNESSES
 
@@ -72,7 +73,7 @@ def create_app(store: Store | None = None, pool: dict[str, dict] | None = None) 
                                  tutor_href=lambda aid: lambda pos: f"/a/{aid}/d/{pos}/feedback",
                                  expert_href=lambda aid: lambda pos: f"/expert/a/{aid}/d/{pos}")
     templates.env.filters.update(votes=lambda d: dict(Counter(d["teacher_steps"])), blocks=feedback_blocks,
-                                 rationale_text=rationale_text)
+                                 rationale_text=rationale_text, solution=solution_lines)
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 
     def page(request: Request, name: str, status_code: int = 200, **ctx) -> HTMLResponse:

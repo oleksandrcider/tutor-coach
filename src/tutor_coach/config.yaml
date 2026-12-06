@@ -18,7 +18,7 @@ prompts:
   teacher_note_reviewer: teacher_note_review/v1
   reply_label_reviewer: reply_label_review/v2   # v1 "at least as defensible" set aside 81% of Sonnet disagreements; v2 "clearly more defensible"
   reply_scorer: reply_scorer/v5               # v5 = v3 + judge location/guidance against the actual mistake (kept 2026-12-06 on 2-run means)
-  feedback_generator: template/v1             # shown to tutors. The LLM version (D-18) is at 98.9% verdict consistency on dev against a 100% target, so the switch waits for a decision
+  feedback_generator: feedback_generator/v3   # shown to tutors since 2026-12-06 (user decision, D-18): dev verdict consistency 98.9% against a 100% target, faithfulness 0.972. template/v1 is the baseline
   feedback_generator_llm: feedback_generator/v3   # the LLM version the eval runs by default. v1 task only; v2 + assess only what the verdicts cover; v3 + only No is a reply failure; v4 + 'different' is a graded verdict (not kept)
   feedback_verdict_reader: feedback_verdict_reader/v3   # v2 + reply dimensions are about the reply only; v3 + report, don't re-grade (calibration 2026-12-06)
   feedback_faithfulness_judge: feedback_faithfulness_judge/v1

@@ -45,9 +45,17 @@
       {{ m.reply_ratings(row.reply_score, expert=True) }}
       {% if drill.teacher_reply %}<p class="notes-label">A teacher's reply in the source data:</p><ul class="notes"><li>“{{ drill.teacher_reply }}”</li></ul>{% endif %}
     </section>
+    {% if not res.feedback.sections %}
+    <section class="fb">
+      <div class="fb-head"><h3 class="h3">Feedback the tutor read</h3></div>
+      {% if res.feedback.text %}{% for para in res.feedback.text.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+      {% else %}<p class="slot">The feedback couldn't be written: {{ res.feedback.error }}.</p>{% endif %}
+      <p class="small muted" style="margin-top: 12px">Written by {{ res.feedback.model }}, {{ res.feedback.version }}{{ ', cached' if res.feedback.cached }}</p>
+    </section>
+    {% endif %}
     <section class="fb">
       <div class="fb-head"><h3 class="h3">Reference solution</h3></div>
-      {% set sol = (res.feedback.sections | last).lines %}
+      {% set sol = drill | solution %}
       <div class="answerbox"><ol>{% for l in sol[:-1] %}<li>{{ l }}</li>{% endfor %}</ol><p class="ans">{{ sol[-1] }}</p></div>
     </section>
   </aside>

@@ -76,7 +76,7 @@ LLM judge (`claude-haiku-5-5`, prompt v6, reasoning effort high since 2026-12-06
 
 ## feedback_generator
 
-Two versions in `src/tutor_coach/components/feedback_generator.py`. The tutor-facing one is still the template (`prompts.feedback_generator` in config); the LLM version (D-18) is evaluated here and not yet switched on.
+Two versions in `src/tutor_coach/components/feedback_generator.py`. Tutors see the LLM version (D-18) since 2026-12-06 (`prompts.feedback_generator` in config; user decision at 98.9% verdict consistency against the 100% target). The template is the baseline, and results stored from it still render in the app.
 
 **LLM version (D-18).** One call per drill writes the whole text from the drill, the teachers' annotations, the tutor's answers and the graders' verdicts; the verdict fields of the output are copied by code. `claude-haiku-5-5`. Judges: `evals/feedback_judges.py` (verdict reader v3, faithfulness judge v1, both Haiku at high effort; calibration in `02_judge_calibration.md`). Results: `evals/results/feedback_generator/2026-12-06_dev_v*.json`.
 

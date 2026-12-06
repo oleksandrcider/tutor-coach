@@ -8,6 +8,7 @@ import sqlite3
 import pytest
 from fastapi.testclient import TestClient
 
+from tests.conftest import FEEDBACK_TEXT
 from tutor_coach import tracing
 from tutor_coach.app import service as svc_mod
 from tutor_coach.app.service import Assessments, FlowError, load_pool
@@ -155,7 +156,9 @@ def test_tutor_flow_in_the_browser(client):
     assert "b = a + 2 = 4" in r.text and "Problem " in r.text
     r = answer(client, 1, 0)
     assert r.url.path == "/a/1/d/0/feedback"
-    assert "teacher note" in r.text and "Answer: 6" in r.text and RATIONALE not in r.text
+    # D-18: the tutor reads only the generated text, no template sections, quotes or rating labels
+    assert all(f"<p>{para}</p>" in r.text for para in FEEDBACK_TEXT.split("\n\n"))
+    assert "teacher note" not in r.text and "Answer: 6" not in r.text and RATIONALE not in r.text
     # leave and come back: the start form resumes at the next drill
     r = client.post("/start", data={"name": "olena k", "length": 20}, follow_redirects=True)
     assert r.url.path == "/a/1/d/1"
@@ -188,13 +191,15 @@ def test_expert_sees_tutors_profile_and_rationale(client):
 def test_reply_ratings_shown_and_feed_the_profile(client):
     client.post("/start", data={"name": "Olena K", "length": 5})
     r = answer(client, 1, 0, reply="The answer is 6.")       # stub: every dimension "No"
-    assert "4 of 4 rated No" in r.text and "Mistake Location:</b> No" in r.text and REPLY_RATIONALE not in r.text
+    assert "4 of 4 rated No" not in r.text and REPLY_RATIONALE not in r.text    # ratings reach the tutor as text only
     for pos in range(1, 5):
         answer(client, 1, pos, reply="The answer is 6." if pos < 3 else "What is 1 + 2?")
     r = client.get("/a/1", follow_redirects=True)
     assert "Not actionable" in r.text
     r = client.get("/expert/a/1/d/0")
     assert REPLY_RATIONALE in r.text and "reply_scorer/test" in r.text
+    assert "4 of 4 rated No" in r.text and "Mistake Location:</b> No" in r.text      # the expert still sees ratings
+    assert "Feedback the tutor read" in r.text and "Answer: 6" in r.text and "feedback_generator/v3" in r.text
     r = client.get("/expert/a/1/d/4")
     assert "No reply weakness" in r.text
 

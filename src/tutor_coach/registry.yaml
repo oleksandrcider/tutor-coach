@@ -47,7 +47,7 @@
   output: Feedback (text, step / explanation verdicts, not-graded reason, reply labels; verdict fields copied by code)
   model_call: true        # LLM version (D-18): the text must say how the tutor's answers differ from the teachers', in words that fit the drill; a template can only state the verdict
   model: claude-haiku-5-5
-  prompt_version: feedback_generator/v3   # evaluated; the app still shows template/v1 (prompts.feedback_generator) until the switch is decided
+  prompt_version: feedback_generator/v3   # shown to tutors since 2026-12-06 (D-18)
   effort: high
   baseline: template/v1   # no LLM; faithful and consistent by construction (D-9)
   tool_calls: []

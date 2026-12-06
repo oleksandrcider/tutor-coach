@@ -104,8 +104,15 @@
 {% else %}<p class="slot">This reply wasn't scored (saved before reply scoring was added).</p>{% endif %}
 {% endmacro %}
 
-{# Feedback sections from feedback_generator (template/v1), rendered block by block. #}
+{# Feedback from feedback_generator. The LLM version (D-18) is text only: the tutor reads what the generator wrote
+   and nothing else. Results stored from template/v1 still have sections and are rendered block by block. #}
 {% macro feedback_sections(fb, row) %}
+{% if not fb.sections %}
+<section class="fb" aria-label="Feedback text">
+  {% if fb.text %}{% for para in fb.text.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+  {% else %}<p class="slot">The feedback couldn't be written this time. Your answers were saved and graded.</p>{% endif %}
+</section>
+{% endif %}
 {% for sec in fb.sections %}
 <section class="fb" aria-label="{{ sec.title }}">
   <div class="fb-head">

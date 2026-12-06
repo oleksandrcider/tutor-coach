@@ -119,5 +119,6 @@
 - Wiring: pipeline runs the reply scorer on the drill (D-10 framing, unmeasured); ratings reach feedback (structured field) and the profile (4 reply weaknesses); app shows ratings to the tutor and the rationale to the expert. Tests now block real API calls
 - Open risks: reply-scorer accuracy in drill framing unknown; reply weaknesses in the profile have a high false-weakness rate on dev
 - Result, same day (dev, n 380, `docs/05_evaluation/01_eval_summary.md`): judges calibrated (reader v3 120 of 120 stated verdicts; faithfulness judge 3.3% clean texts flagged, 120 of 120 injected errors, both Haiku · high). Generator `feedback_generator/v3` · Haiku · high: verdict consistency 98.9% (CI 97.9–99.7; target 100%, not met; at least 2 of the 4 mismatches are reader errors), faithfulness 0.972 (target met). v1 69.5% → v2 92.4% → v3 96.6% → v3 · high 98.9%; v4 not kept
-- Open (user): the app still shows template v1; whether 98.9% measured by a judge with its own errors is accepted against the 100% target, and the app page for text-only feedback
+- Decision (user, same day): the app shows the LLM feedback (`prompts.feedback_generator: feedback_generator/v3`) at 98.9% against the 100% target; the tutor's feedback panel is text only, the expert page shows the same text with model and prompt version. Target stays 100% and is reported as not met
+- Open: final numbers on test; judge bias checks; model comparison for the generator
 
