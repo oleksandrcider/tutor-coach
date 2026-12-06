@@ -99,6 +99,7 @@ v3 dev MathDial part (1,792 responses), used for the reply scorer:
 | Q7 | Problem overlap StepVerify ↔ MRBench | 139 problems | Group splits by problem (`group_id`) |
 | Q8 | No novice tutors with a known weakness in either dataset; StepVerify has no annotator ids and one solution per problem | — | Profile check (DM-6) uses MRBench's 8 repliers as tutors, with the profile from human labels as gold (reply family); the diagnosis profile is checked by unit tests (D-8) |
 | Q9 | *Found in phase 3.* In some drills every majority teacher wrote that the student made no error (they still had to mark a step, and chose the bare final answer) | 2 of 162 drills (both dev) | **Drop** them after splits are assigned (`prepare_data.py`, `says_no_error`); the test set is unchanged. Pool: 160 drills |
+| Q10 | *Found in S2 phase 3 (2026-12-06).* MRBench v3 has no reference solution (fields: `conversation_id`, `conversation_history`, `tutor_responses`); V1/V2 have `Ground_Truth_Solution` for their MathDial dialogs, which v3 contains | 224 MathDial dialogs | **Join** it by `conversation_id` into a separate file, else take the linked StepVerify drill's reference solution: dev 83 of 106 dialogs have one, test 78 of 99. The problem text and the student's solution are in every dialog's first two turns |
 
 ## Implications for the system
 

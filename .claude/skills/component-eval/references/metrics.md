@@ -19,9 +19,9 @@ Pick per component; adjust if the component design changes.
 - Baselines: word overlap with the teachers' descriptions (threshold tuned on dev); "always same"
 
 ## Reply scorer (LLM judge on MRBench dimensions: mistake identification, location, guidance, actionability …)
-- **Per-dimension accuracy and quadratic-weighted κ** against MRBench human labels (ordinal Yes / To some extent / No)
-- **Macro-F1** per dimension (the shared task reported these, so you can compare)
-- Baseline: majority label per dimension
+- **Per-dimension F1 of "No"** ("No" vs the other two labels) with precision and recall — the target (D-16), because only "No" becomes a weakness (D-11)
+- **Report binary only (D-17):** "No" vs the rest, with debatable MRBench labels set aside; the raw number goes on one line next to it. Weighted κ and 3-label macro-F1 are no longer reported
+- Baseline: majority label per dimension (its F1 of "No" is 0)
 
 ## Feedback generator (explanation of the verdicts + teachers' annotation)
 - **Faithfulness**: share of feedback claims supported by the drill, the teachers' step and descriptions and the reference solution (by construction for a template; an LLM version needs a claim-level check)

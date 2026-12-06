@@ -40,8 +40,9 @@
       {% endif %}
     </section>
     <section class="fb">
-      <div class="fb-head"><h3 class="h3">Reply to the student</h3><span class="verdict none">{{ m.icon("none", 14) }}Not scored yet</span></div>
+      <div class="fb-head"><h3 class="h3">Reply to the student</h3>{{ m.reply_badge(row.reply_score) }}</div>
       <p class="quote">“{{ row.reply }}”</p>
+      {{ m.reply_ratings(row.reply_score, expert=True) }}
       {% if drill.teacher_reply %}<p class="notes-label">A teacher's reply in the source data:</p><ul class="notes"><li>“{{ drill.teacher_reply }}”</li></ul>{% endif %}
     </section>
     <section class="fb">

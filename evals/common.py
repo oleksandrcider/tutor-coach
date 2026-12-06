@@ -28,7 +28,7 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
 
 def verify_test_hash() -> None:
     """Final test runs must call this first (component-eval skill)."""
-    for line in (PROCESSED / "test.sha256").read_text().splitlines():
+    for line in (line for f in sorted(PROCESSED.glob("test*.sha256")) for line in f.read_text().splitlines()):
         digest, name = line.split()
         if hashlib.sha256((PROCESSED / name).read_bytes()).hexdigest() != digest:
             raise SystemExit(f"{name} does not match the frozen hash — refusing to evaluate on test")

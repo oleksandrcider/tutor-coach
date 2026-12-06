@@ -1,0 +1,20 @@
+{
+  "component": "feedback_generator",
+  "split": "dev",
+  "version": "template/v1",
+  "explanation_grader_prompt": "explanation_grader/v6",
+  "n_feedbacks": 276,
+  "n_drills": 73,
+  "faithfulness": 1.0,
+  "n_claims": 1798,
+  "feedbacks_fully_faithful": 1.0,
+  "verdict_consistency": 1.0,
+  "cases_by_state": {
+    "correct/different": 86,
+    "correct/no_descriptions": 7,
+    "correct/same": 89,
+    "wrong/step_wrong": 94
+  },
+  "failures": [],
+  "example": "**Your step**\n\nRight step. You picked step 1; 3 of 3 teachers marked step 1 as the first wrong step.\n\n**Your explanation**\n\nYour explanation describes the same mistake as the teachers.\nYou wrote: \"Heidi calculates what Levi needs to score too early in her solution. Needs to add 3 to 12 first.\"\nWhat the teachers wrote:\n- \"Heidi calculates what Levi needs to score too early in her solution. Needs to add 3 to 12 first.\"\n- \"Needs to also add in the 3 extra baskets\"\n- \"Student used the brother's score instead of Levi's score.\"\n\n**Reference solution**\n\nAltogether, Levi's brother scores 12 + 3 = 15 times.\nIf Levi wants to beat him by 5, he needs to score a total of 15 + 5 = 20 times.\nLevi needs to score another 20 - 8 = 12 times.\nAnswer: 12"
+}

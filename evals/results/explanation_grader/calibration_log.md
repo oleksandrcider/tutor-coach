@@ -15,3 +15,15 @@ Reference: StepVerify teachers' descriptions (D-8), dev split, `data/processed/e
 Model agreement on the 175 items: Haiku–Sonnet 165, Haiku–Opus 166, Sonnet–Opus 170. All three models sit near 28–30% false penalty, which supports the error analysis: the gap to ≤ 10% is in the reference, not in model capability.
 
 Bias checks (v4, Haiku, 10 items, `2026-12-05_dev_bias_v4_claude-haiku-5-5.json`): order 1 flip, length 1, tone 1 — all on the same item (`x_5030b6166ba0_heldout0`, "1 glass of water was added", a borderline note that v3 judged *different*). No flip on the other 9; the changes move a borderline verdict, they don't push in one direction.
+
+2026-12-06, after the blind review (D-14). Raw / reviewed false penalty, raw / reviewed detection, Haiku:
+
+| Version | Effort | FP raw | FP reviewed | Det raw | Det reviewed | Cost (175) | Kept? |
+|---|---|---|---|---|---|---|---|
+| v4 | low | 30.3% | 12.1% | 97.0% | 96.4% | $0.03 | replaced |
+| v6 | low | 30.3% | 10.6% | 95.5% | 94.6% | $0.03 | no |
+| v4 | high | 25.7% | 9.1% | 93.9% | 92.9% | $0.05 | no |
+| v6 | medium | 25.7% | 9.1% | 97.0% | 96.4% | $0.04 | no |
+| v6 | high | 21.1% | 4.5% | 95.5% | 94.6% | $0.05 | **yes** |
+
+Bias checks, v6 · high: order 0, length 0, tone 0 flips.

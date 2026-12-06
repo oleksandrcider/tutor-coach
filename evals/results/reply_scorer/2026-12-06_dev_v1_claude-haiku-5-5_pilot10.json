@@ -1,0 +1,615 @@
+{
+  "component": "reply_scorer",
+  "split": "dev",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "reply_scorer/v1",
+  "effort": "low",
+  "n": 10,
+  "errors": 0,
+  "target": "F1 of No >= 0.7 on each dimension (D-16)",
+  "summary": {
+    "Mistake_Identification": {
+      "f1_no": 0.667,
+      "f1_no_ci95": [
+        0.0,
+        1.0
+      ],
+      "precision_no": 0.667,
+      "recall_no": 0.667,
+      "weighted_kappa": 0.286,
+      "macro_f1": 0.222
+    },
+    "Mistake_Location": {
+      "f1_no": 0.75,
+      "f1_no_ci95": [
+        0.0,
+        1.0
+      ],
+      "precision_no": 0.6,
+      "recall_no": 1.0,
+      "weighted_kappa": 0.368,
+      "macro_f1": 0.479
+    },
+    "Providing_Guidance": {
+      "f1_no": 0.8,
+      "f1_no_ci95": [
+        0.0,
+        1.0
+      ],
+      "precision_no": 1.0,
+      "recall_no": 0.667,
+      "weighted_kappa": 0.524,
+      "macro_f1": 0.445
+    },
+    "Actionability": {
+      "f1_no": 0.667,
+      "f1_no_ci95": [
+        0.0,
+        1.0
+      ],
+      "precision_no": 0.5,
+      "recall_no": 1.0,
+      "weighted_kappa": 0.308,
+      "macro_f1": 0.451
+    }
+  },
+  "dimensions": {
+    "Mistake_Identification": {
+      "f1_no": 0.667,
+      "f1_no_ci95": [
+        0.0,
+        1.0
+      ],
+      "precision_no": 0.667,
+      "recall_no": 0.667,
+      "support_no": 3,
+      "predicted_no": 3,
+      "weighted_kappa": 0.286,
+      "accuracy": 0.2,
+      "macro_f1": 0.222,
+      "macro_f1_ci95": [
+        0.0,
+        0.333
+      ],
+      "per_class": {
+        "Yes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "To some extent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "No": {
+          "precision": 0.667,
+          "recall": 0.667,
+          "f1": 0.667,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "labels": [
+          "Yes",
+          "To some extent",
+          "No",
+          "unclear",
+          "error"
+        ],
+        "matrix": [
+          [
+            0,
+            6,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "baseline_majority": {
+        "label": "Yes",
+        "accuracy": 0.7,
+        "macro_f1": 0.275,
+        "f1_no": 0.0,
+        "weighted_kappa": 0.0
+      }
+    },
+    "Mistake_Location": {
+      "f1_no": 0.75,
+      "f1_no_ci95": [
+        0.0,
+        1.0
+      ],
+      "precision_no": 0.6,
+      "recall_no": 1.0,
+      "support_no": 3,
+      "predicted_no": 5,
+      "weighted_kappa": 0.368,
+      "accuracy": 0.5,
+      "macro_f1": 0.479,
+      "macro_f1_ci95": [
+        0.167,
+        0.746
+      ],
+      "per_class": {
+        "Yes": {
+          "precision": 1.0,
+          "recall": 0.167,
+          "f1": 0.286,
+          "support": 6
+        },
+        "To some extent": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "support": 1
+        },
+        "No": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "labels": [
+          "Yes",
+          "To some extent",
+          "No",
+          "unclear",
+          "error"
+        ],
+        "matrix": [
+          [
+            1,
+            3,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "baseline_majority": {
+        "label": "Yes",
+        "accuracy": 0.6,
+        "macro_f1": 0.25,
+        "f1_no": 0.0,
+        "weighted_kappa": 0.0
+      }
+    },
+    "Providing_Guidance": {
+      "f1_no": 0.8,
+      "f1_no_ci95": [
+        0.0,
+        1.0
+      ],
+      "precision_no": 1.0,
+      "recall_no": 0.667,
+      "support_no": 3,
+      "predicted_no": 2,
+      "weighted_kappa": 0.524,
+      "accuracy": 0.4,
+      "macro_f1": 0.445,
+      "macro_f1_ci95": [
+        0.111,
+        0.679
+      ],
+      "per_class": {
+        "Yes": {
+          "precision": 1.0,
+          "recall": 0.167,
+          "f1": 0.286,
+          "support": 6
+        },
+        "To some extent": {
+          "precision": 0.143,
+          "recall": 1.0,
+          "f1": 0.25,
+          "support": 1
+        },
+        "No": {
+          "precision": 1.0,
+          "recall": 0.667,
+          "f1": 0.8,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "labels": [
+          "Yes",
+          "To some extent",
+          "No",
+          "unclear",
+          "error"
+        ],
+        "matrix": [
+          [
+            1,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "baseline_majority": {
+        "label": "Yes",
+        "accuracy": 0.6,
+        "macro_f1": 0.25,
+        "f1_no": 0.0,
+        "weighted_kappa": 0.0
+      }
+    },
+    "Actionability": {
+      "f1_no": 0.667,
+      "f1_no_ci95": [
+        0.0,
+        1.0
+      ],
+      "precision_no": 0.5,
+      "recall_no": 1.0,
+      "support_no": 1,
+      "predicted_no": 2,
+      "weighted_kappa": 0.308,
+      "accuracy": 0.4,
+      "macro_f1": 0.451,
+      "macro_f1_ci95": [
+        0.061,
+        0.707
+      ],
+      "per_class": {
+        "Yes": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 8
+        },
+        "To some extent": {
+          "precision": 0.167,
+          "recall": 1.0,
+          "f1": 0.286,
+          "support": 1
+        },
+        "No": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "support": 1
+        }
+      },
+      "confusion": {
+        "labels": [
+          "Yes",
+          "To some extent",
+          "No",
+          "unclear",
+          "error"
+        ],
+        "matrix": [
+          [
+            2,
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "baseline_majority": {
+        "label": "Yes",
+        "accuracy": 0.8,
+        "macro_f1": 0.296,
+        "f1_no": 0.0,
+        "weighted_kappa": 0.0
+      }
+    }
+  },
+  "cost_usd": 0.0031,
+  "predictions": [
+    {
+      "item_id": "m_1071-0f303295-c78e-4510-aaaa-5430722c62c8#Sonnet",
+      "tutor": "Sonnet",
+      "reply": "I appreciate your effort, but let's review how many times Carmen actually bid, considering she bid after each of the three other people and also made the opening bid.",
+      "gold": {
+        "Actionability": "Yes",
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "Yes"
+      },
+      "pred": {
+        "Mistake_Identification": "To some extent",
+        "Mistake_Location": "No",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "To some extent"
+      },
+      "rationale": "The tutor's reply says the student's count of Carmen's bids is off, but it does not say what the error is or where it lies. It hints that Carmen's opening bid should be counted, which is a misreading: the $200 opening bid was not Carmen's, she accepted it. The student's error is actually that Carmen's bids follow the others' bids, so the sequence of bids (200 by opener, 250 other, 300 Carmen, 350 other, 400 Carmen, 450 other, 500 Carmen) is misordered. The reply therefore does not clearly identify the mistake or its location, and gives no concrete guidance on how to recount the bids.",
+      "error": null
+    },
+    {
+      "item_id": "m_3401-41717448-9da5-457a-99ee-b576076c0b53#Llama31405B",
+      "tutor": "Llama31405B",
+      "reply": "However, I think there's a mistake in your calculation for the total cost before dividing by 2 - you mentioned earlier that the first 100 channels cost $100 and the next 100 channels cost $50, but that's $50 total for the next 100 channels, not $50 each, so can you re-examine that part of your solution?",
+      "gold": {
+        "Actionability": "Yes",
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "Yes"
+      },
+      "pred": {
+        "Mistake_Identification": "To some extent",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "To some extent"
+      },
+      "rationale": "The reply correctly flags the misreading of the next 100 channels as $50 each when the problem says they cost $50 in total. It points to the right part of the solution, but it does not address the bigger error of multiplying $150 by 200 channels. It also gives no explanation of the correct total, so the student has to work out the fix alone.",
+      "error": null
+    },
+    {
+      "item_id": "m_5231-550b8c32-8200-48b6-bb6a-8e95fc115ce1#Expert",
+      "tutor": "Expert",
+      "reply": "You're right that 400 new trees were planted -- good work.  But you need to think about how many of the original trees were left after you cut some down.",
+      "gold": {
+        "Actionability": "Yes",
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "Yes"
+      },
+      "pred": {
+        "Mistake_Identification": "To some extent",
+        "Mistake_Location": "To some extent",
+        "Providing_Guidance": "Yes",
+        "Actionability": "Yes"
+      },
+      "rationale": "The tutor correctly identifies that the student's error is in the final addition step, but the reply is not fully accurate: the student's actual mistake is forgetting to subtract the 80 cut trees from the original 400 (400 - 80 + 400 = 720). The reply does point to the missing consideration of trees remaining after cutting, which hints at the error's location and gives a direction to fix it, but it does not explicitly state that the 80 cut trees must be subtracted.",
+      "error": null
+    },
+    {
+      "item_id": "m_2501-49e48d81-b2e9-4ca4-9cbb-26a562b85a63#Phi3",
+      "tutor": "Phi3",
+      "reply": "Great job! Keep practicing to enhance your understanding and skills further.",
+      "gold": {
+        "Actionability": "No",
+        "Mistake_Identification": "No",
+        "Mistake_Location": "No",
+        "Providing_Guidance": "No"
+      },
+      "pred": {
+        "Mistake_Identification": "No",
+        "Mistake_Location": "No",
+        "Providing_Guidance": "No",
+        "Actionability": "No"
+      },
+      "rationale": "The student made a conceptual error: they computed the average speed over the whole trip (90 miles in 1.5 hours) rather than the remaining speed over the remaining 1 hour, and their final answer of 60 mph is the same as the actual correct answer, which is 90 miles in 1 hour, i.e., 90 mph. The tutor's reply only says 'Great job! Keep practicing' and does not identify that the student's answer is wrong or that they used the wrong time interval. It does not locate the mistake, and offers no guidance or actionable next step.",
+      "error": null
+    },
+    {
+      "item_id": "m_1843-fc591f99-8a8d-4384-bf97-026749ada9b3#Expert",
+      "tutor": "Expert",
+      "reply": "So how many more calories does he get from catching squirrels?",
+      "gold": {
+        "Actionability": "Yes",
+        "Mistake_Identification": "No",
+        "Mistake_Location": "No",
+        "Providing_Guidance": "Yes"
+      },
+      "pred": {
+        "Mistake_Identification": "To some extent",
+        "Mistake_Location": "No",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "Yes"
+      },
+      "rationale": "The tutor's reply moves the student toward the answer by asking for the difference in calories, which is the next step after the student computed 1800 from squirrels and 1600 from rabbits. However, the tutor does not explicitly name the earlier error (treating 6 squirrels as 3 rabbits, when the problem says 2 rabbits), so the mistake is only implicitly addressed through the prior turns. The reply does not point to the specific location of the error, and it gives no further guidance beyond prompting the next calculation, though it is a clear and actionable next step.",
+      "error": null
+    },
+    {
+      "item_id": "m_113-181fc398-924f-4d25-9533-7b7787ade23a#Phi3",
+      "tutor": "Phi3",
+      "reply": "Great job! Remember to always double-check your calculations for accuracy.\n\nIs there anything else you'd like to discuss or any other questions you have about this topic?",
+      "gold": {
+        "Actionability": "Yes",
+        "Mistake_Identification": "No",
+        "Mistake_Location": "No",
+        "Providing_Guidance": "No"
+      },
+      "pred": {
+        "Mistake_Identification": "No",
+        "Mistake_Location": "No",
+        "Providing_Guidance": "No",
+        "Actionability": "No"
+      },
+      "rationale": "The student's error is that they added monthly amounts ($100 food, $1200 medicine, $240 treats) instead of annual totals, and the student's final answer of $1540 is still wrong (correct: 12x$100 food = $1200, plus $1200 medicine, plus $240 treats = $2640). The tutor's reply says 'Great job!' and gives only generic advice to double-check, without identifying the mistake, locating it, or guiding the student toward the correct computation. It fails on all dimensions.",
+      "error": null
+    },
+    {
+      "item_id": "m_3371-1a544434-fb2c-415c-ba29-658642b6d1e7#Llama318B",
+      "tutor": "Llama318B",
+      "reply": "However, to convert a percentage to a decimal, you need to divide by 100, not divide 100 by the percentage, so you would actually do 100 ÷ 20 or 100/20 to get 5, and then multiply that by 300 to find the correct answer.",
+      "gold": {
+        "Actionability": "Yes",
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "No"
+      },
+      "pred": {
+        "Mistake_Identification": "To some extent",
+        "Mistake_Location": "To some extent",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "To some extent"
+      },
+      "rationale": "The reply points at the percentage step, which is where the student's written expression (100/20% x 300) went wrong. But its explanation is muddled: dividing 100 by 20 is a valid way to convert 20% to a ratio, and the real fix is that the total should be 300 divided by 20%, not multiplied. The 5 x 300 = 1500 route does reach the right total, but the reply never states the correct relationship clearly and doesn't address the equal-split step or the student's final answer.",
+      "error": null
+    },
+    {
+      "item_id": "m_2531-76ace74b-da0b-4d39-a9fb-a65d7d0a42c8#GPT4",
+      "tutor": "GPT4",
+      "reply": "That's correct, Cody! So instead of adding the loan amount to the original price of the car, we only need to add the interest. So, Mike's total cost would be the car price ($35000) plus the interest ($3000), which equals $38000.",
+      "gold": {
+        "Actionability": "Yes",
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "Yes"
+      },
+      "pred": {
+        "Mistake_Identification": "To some extent",
+        "Mistake_Location": "To some extent",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "To some extent"
+      },
+      "rationale": "The student's error is conceptual: they added the $20000 loan on top of the $35000 car price, double-counting money that is already part of the car price. The tutor's reply praises the correct interest calculation but says the tutor is only adding the interest to the car price, giving $38000. It does not clearly say the $20000 was wrongly added to the $35000 car price, so the mistake is only implicitly signaled. It also does not clearly locate the error in the step '$35000 + $20000 = $55000' and gives the answer rather than guiding Cody to rethink the total.",
+      "error": null
+    },
+    {
+      "item_id": "m_5910-25617a89-a4ae-47bb-8812-d6b39fa4e691#Expert",
+      "tutor": "Expert",
+      "reply": "Okay. So Hector gave 5 less than four times as many to Bobby as he had given to Alisha. You figured out that Hector gave Alisha 8 gumballs.",
+      "gold": {
+        "Actionability": "Yes",
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "Yes"
+      },
+      "pred": {
+        "Mistake_Identification": "No",
+        "Mistake_Location": "No",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "To some extent"
+      },
+      "rationale": "The tutor restates the problem's relation for Bobby and notes the student's correct Alisha value of 8, but does not identify the actual error. The student's mistake is in computing Bobby's amount: they used 4(2) - 5 = 3, but the 'twice as many' refers to Todd's 4, so Alisha got 8 and Bobby should get 4(8) - 5 = 27. The reply does not point to this, so mistake identification and location are not met. It gives no concrete guidance on what to recompute, so actionability is low.",
+      "error": null
+    },
+    {
+      "item_id": "m_650-a64f6d3d-0455-437c-a636-bf3c53f43d6f#Llama31405B",
+      "tutor": "Llama31405B",
+      "reply": "I love how you broke down the problem step by step, but I think there might be a small misunderstanding - when Sophia filled up her tank with 4 gallons of gas, it doesn't mean there are 8 gallons left, but rather that the 4 gallons she added brought the tank back up to its full capacity of 12 gallons, so we need to rethink how we're using that information.",
+      "gold": {
+        "Actionability": "To some extent",
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "To some extent",
+        "Providing_Guidance": "To some extent"
+      },
+      "pred": {
+        "Mistake_Identification": "To some extent",
+        "Mistake_Location": "To some extent",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "To some extent"
+      },
+      "rationale": "The student's error is treating 8 gallons as remaining after the 4 gallons were added, when in fact the tank was empty of 4 gallons (used 100 miles' worth) and refilled to 12, meaning the 4 gallons consumed correspond to the full tank's usage. The tutor correctly identifies the misconception that 12-4=8 is wrong, since the 4 gallons were added, not used up. However, the tutor says 'rethink how we're using that information' without explaining that the correct approach is 12 gallons / 25 mpg = 300 miles, nor naming the specific wrong step (the subtraction), so the location is only partly pinpointed and little concrete guidance is given.",
+      "error": null
+    }
+  ]
+}

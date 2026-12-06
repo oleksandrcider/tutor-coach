@@ -75,6 +75,35 @@
 </div>
 {% endmacro %}
 
+{% macro reply_badge(score) -%}
+{%- if score and score.labels -%}
+  {%- set ns = namespace(weak=0) -%}
+  {%- for d in REPLY_DIMENSIONS -%}{%- if score.labels[d] == WEAK_REPLY_LABEL -%}{%- set ns.weak = ns.weak + 1 -%}{%- endif -%}{%- endfor -%}
+  {%- set weak = ns.weak -%}
+  {%- if weak == 0 -%}<span class="verdict right">{{ icon("right", 14) }}No reply weakness</span>
+  {%- else -%}<span class="verdict wrong">{{ icon("wrong", 14) }}{{ weak }} of {{ REPLY_DIMENSIONS | length }} rated {{ WEAK_REPLY_LABEL }}</span>{%- endif -%}
+{%- elif score -%}<span class="verdict none">{{ icon("none", 14) }}Couldn't be scored</span>
+{%- else -%}<span class="verdict none">{{ icon("none", 14) }}Not scored</span>{%- endif -%}
+{%- endmacro %}
+
+{# The reply scorer's ratings, one row per MRBench dimension; the rationale only for the expert. #}
+{% macro reply_ratings(score, expert=False) %}
+{% if score and score.labels %}
+<ul class="notes">
+  {% for d in REPLY_DIMENSIONS %}{% set lab = score.labels[d] %}
+  <li><b>{{ d | replace("_", " ") }}:</b> {{ lab }}{% if lab == WEAK_REPLY_LABEL %} — {{ weakness(REPLY_WEAKNESS_OF[d]).description }}{% endif %}</li>
+  {% endfor %}
+</ul>
+{% if expert %}
+<div class="rationale" style="margin-top: 16px">
+  <p class="small"><b>Reply scorer's rationale</b> · expert only · {{ score.model }}, {{ score.prompt_version }}{{ ', cached' if score.cached }}</p>
+  <p>{{ score.rationale }}</p>
+</div>
+{% endif %}
+{% elif score %}<p class="slot">The reply couldn't be scored this time{% if expert %}: {{ score.error }}{% endif %}.</p>
+{% else %}<p class="slot">This reply wasn't scored (saved before reply scoring was added).</p>{% endif %}
+{% endmacro %}
+
 {# Feedback sections from feedback_generator (template/v1), rendered block by block. #}
 {% macro feedback_sections(fb, row) %}
 {% for sec in fb.sections %}
@@ -102,9 +131,9 @@
 {% if loop.index0 == 1 %}
 <section class="fb" aria-label="Your reply">
   <div class="fb-head"><h3 class="h3">Your reply to the student</h3>
-    {% if row.reply_score %}<span class="verdict none">Scored</span>{% else %}<span class="verdict none">{{ icon("none", 14) }}Not scored yet</span>{% endif %}</div>
+    {{ reply_badge(row.reply_score) }}</div>
   <p class="quote">“{{ row.reply }}”</p>
-  {% if not row.reply_score %}<p class="slot">Replies are saved now and scored on reply quality in a later version.</p>{% endif %}
+  {{ reply_ratings(row.reply_score) }}
 </section>
 {% endif %}
 {% endfor %}
@@ -140,7 +169,7 @@
 <table>
   <thead><tr><th>Weakness</th><th class="num">Shown in</th><th style="width:34%">Rate <span class="visually-hidden">on a 0 to 100 percent scale; the black tick is the overall error rate</span></th><th>Status</th></tr></thead>
   <tbody>
-  {% for w in profile.weaknesses if w.weakness in DIAGNOSIS %}
+  {% for w in profile.weaknesses %}
   {% set info = weakness(w.weakness) %}
     <tr>
       <td class="wname"><b>{{ info.name }}</b><span>{{ info.description }}</span>{% if show_ids %}<span class="code">{{ w.weakness }}</span>{% endif %}</td>
@@ -161,7 +190,7 @@
 </table>
 </div>
 <p class="small muted" style="margin-top: 8px">Reported when shown in at least 3 drills at a rate above the overall error rate (black tick).
-  Reply weaknesses ({{ REPLY | map("replace", "_", " ") | join(", ") }}) are scored once reply scoring is added.</p>
+  A reply weakness is shown in a drill when the reply scorer rates that dimension “{{ WEAK_REPLY_LABEL }}”.</p>
 {% endmacro %}
 
 {# Dense evidence grid: one coded cell per drill. href(pos) builds the link. #}

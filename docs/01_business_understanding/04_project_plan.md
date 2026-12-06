@@ -9,7 +9,7 @@ Covers CRISP-DM tasks 1.2 *Assess situation* and 1.4 *Produce project plan*. Agr
 | Resource | Available |
 |---|---|
 | People | One developer (student), with an AI coding assistant (Claude Code) steered by `AGENTS.md` and the skills in `.claude/skills/` |
-| LLM | Anthropic API, small budget (target ≤ $30 for the whole project) |
+| LLM | Anthropic API, small budget (target ≤ $35 for the whole project; raised from $30 on 2026-12-06, D-19) |
 | Compute | Laptop; no GPU needed (prompted models only, no fine-tuning) |
 | Data | StepVerify and MRBench (public research datasets) |
 | Experts | None available — expert judgement comes from dataset annotations (StepVerify teachers, MRBench annotators); no hand labelling (D-8) |
@@ -77,4 +77,5 @@ Phase 2 (data understanding) is done once for both datasets up front, since ever
 - Pick the review rule up front and apply it to every reference item, blind to the grader's predictions (dropping only the grader's failures would inflate the score). Candidates, all without hand labels (D-8): keep only drills with 3 or more majority notes; keep only pairs whose teachers chose the same error category; a blind check of each note against StepVerify's reference solution by a stronger model than the grader.
 - Report the raw and the reviewed false penalty side by side, with how many items were removed and why.
 - Decide in phase 1 (back-loop) whether the ≤ 10% target applies to the reviewed number.
-- The same check applies to the MRBench labels used for the reply scorer.
+- ~~The same check applies to the MRBench labels used for the reply scorer.~~ Changed 2026-12-06 (D-13): MRBench labels aren't filtered up front; doubtful labels are tagged in error analysis.
+- Rule chosen 2026-12-06 (D-14): a blind check of each teacher note by a stronger model.

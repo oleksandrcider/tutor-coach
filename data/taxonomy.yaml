@@ -13,6 +13,14 @@ explanation_not_graded:                     # why feedback shows no explanation 
   - no_descriptions  # no majority teacher described the mistake
   - grader_error     # the explanation grader returned an explicit error
 
+teacher_note_review: [valid, invalid]       # blind check of a teacher's note (D-14): names a concrete error in the marked step?
+reply_label_review: [clear, debatable]       # blind check of an MRBench label (D-17): clearly right under the definitions, or another label as defensible?
+
+feedback_reading:                           # what a blind reader recovers from a feedback text (DM-5 verdict consistency, D-18)
+  not_graded: not_graded                    # the text doesn't assess the tutor's explanation, or says it wasn't assessed
+  unclear: unclear                          # the text contradicts itself or can't be read either way
+claim_support: [supported, unsupported]     # faithfulness judge (DM-5, D-18): is a claim of the feedback backed by its sources?
+
 error_position: [first, middle, late]       # where the first wrong step sits; used to stratify drills
 
 reply_quality:

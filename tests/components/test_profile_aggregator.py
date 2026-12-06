@@ -17,6 +17,7 @@ def drills(spec: list[tuple[bool, bool | None]]) -> list[pa.DrillEvidence]:
 
 
 def profile(spec, **kw) -> pa.Output:
+    kw.setdefault("margin", 0.0)       # rule tests use margin 0; the tuned margin lives in config (DM-6)
     return pa.run(pa.Input(tutor_id="t", drills=drills(spec), **kw))
 
 
@@ -71,3 +72,19 @@ def test_evidence_from_feedback(step, expl, not_graded, expected):
     fb = fg.Output(drill_id="d", step_verdict=step, explanation_verdict=expl, explanation_not_graded=not_graded,
                    sections=[], text="")
     assert pa.diagnosis_evidence(fb).shown == expected
+
+
+def test_reply_shown_maps_no_to_the_dimension_weakness():
+    from tutor_coach.taxonomy import REPLY_DIMENSIONS, REPLY_WEAKNESSES
+    labels = dict(zip(REPLY_DIMENSIONS, ["No", "To some extent", "Yes", "No"], strict=True))
+    assert pa.reply_shown(labels) == dict(zip(REPLY_WEAKNESSES, [True, False, False, True], strict=True))
+    assert pa.reply_shown(None) == dict.fromkeys(REPLY_WEAKNESSES)
+
+
+def test_reply_weakness_reported_from_replies_only():
+    from tutor_coach.taxonomy import REPLY_DIMENSIONS
+    weak = dict(zip(REPLY_DIMENSIONS, ["Yes", "No", "Yes", "Yes"], strict=True))
+    fine = dict.fromkeys(REPLY_DIMENSIONS, "Yes")
+    ds = [pa.DrillEvidence(drill_id=f"r{i}", shown=pa.reply_shown(weak if i < 4 else fine)) for i in range(10)]
+    out = pa.run(pa.Input(tutor_id="t", drills=ds, margin=0.0))
+    assert out.top_weakness == pa.REPLY_WEAKNESS_OF["Mistake_Location"] and out.weaknesses[0].occurrences == 4

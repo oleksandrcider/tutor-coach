@@ -6,10 +6,12 @@ occurrences / all opportunities. A weakness is reported when it occurs in at lea
 (k = 3) and its rate exceeds the overall rate by more than `margin` (config `profile`); reported weaknesses are
 ranked by rate, then occurrences, then taxonomy order. With none reported the top weakness is "none".
 
-Diagnosis evidence comes from the feedback generator's output, so the rule "the explanation counts only when
-the step is right" lives in one place:
+Evidence comes from the feedback generator's output, so the rule "the explanation counts only when the step is
+right" lives in one place:
 - misses_mistake: step verdict is wrong (every drill);
-- misexplains_mistake: explanation verdict is different (only drills where the explanation was graded).
+- misexplains_mistake: explanation verdict is different (only drills where the explanation was graded);
+- reply weaknesses (S2): one per MRBench dimension, in taxonomy order; shown when the reply scorer rates that
+  dimension "No" (D-11), not applicable when the reply wasn't scored.
 """
 
 from __future__ import annotations
@@ -21,14 +23,20 @@ from tutor_coach.llm import CONFIG
 from tutor_coach.taxonomy import (
     DIAGNOSIS_WEAKNESSES,
     NO_WEAKNESS,
+    REPLY_DIMENSIONS,
     REPLY_WEAKNESSES,
+    TAXONOMY,
     ExplanationVerdict,
+    ReplyLabel,
     StepVerdict,
 )
 from tutor_coach.tracing import span
 
 WEAKNESSES: list[str] = DIAGNOSIS_WEAKNESSES + REPLY_WEAKNESSES
 MISSES, MISEXPLAINS = DIAGNOSIS_WEAKNESSES
+assert len(REPLY_DIMENSIONS) == len(REPLY_WEAKNESSES), "data/taxonomy.yaml: one reply weakness per dimension"
+REPLY_WEAKNESS_OF: dict[str, str] = dict(zip(REPLY_DIMENSIONS, REPLY_WEAKNESSES, strict=True))
+WEAK_REPLY_LABEL = ReplyLabel(TAXONOMY["reply_quality"]["labels"][-1])   # "No": the only weak rating (D-11)
 
 
 class DrillEvidence(BaseModel):
@@ -48,6 +56,19 @@ def diagnosis_evidence(fb: feedback_generator.Output) -> DrillEvidence:
     return DrillEvidence(drill_id=fb.drill_id, shown={
         MISSES: fb.step_verdict == StepVerdict.wrong,
         MISEXPLAINS: None if expl is None else expl == ExplanationVerdict.different})
+
+
+def reply_shown(labels: dict[str, str] | None) -> dict[str, bool | None]:
+    """Reply weaknesses from one reply's ratings (dimension -> label); all None when the reply wasn't scored."""
+    if not labels:
+        return dict.fromkeys(REPLY_WEAKNESSES)
+    return {REPLY_WEAKNESS_OF[d]: labels[d] == WEAK_REPLY_LABEL for d in REPLY_DIMENSIONS}
+
+
+def evidence(fb: feedback_generator.Output) -> DrillEvidence:
+    """Everything one drill says about the tutor: diagnosis and, when the reply was scored, reply quality."""
+    diag = diagnosis_evidence(fb)
+    return DrillEvidence(drill_id=fb.drill_id, shown=diag.shown | reply_shown(fb.reply_labels))
 
 
 class Input(BaseModel):

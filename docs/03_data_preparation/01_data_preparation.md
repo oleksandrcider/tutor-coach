@@ -57,4 +57,37 @@ Seed 20261129; shares few-shot 8% / dev 46% / test 46% per stratum. Drill groups
 | dev | 73 | 17 / 40 / 16 | 106 (848) |
 | test | 74 | 16 / 40 / 18 | 99 (792) |
 
-Test files (drills, reply items, explanation refs) are frozen in `data/processed/test.sha256`; `evals.common.verify_test_hash()` refuses to evaluate if they change. Tests: `tests/test_prepare_data.py` (groups never cross splits, D-6 pool, no "no error" drills, teacher reply hidden, labels kept, explanation refs built only from the same split's annotations, test hash).
+Test files (drills, reply items, explanation refs, and since S2 reply refs and profile assessments) are frozen in `data/processed/test.sha256`; adding the S2 files left the earlier three hashes unchanged; `evals.common.verify_test_hash()` refuses to evaluate if they change. Tests: `tests/test_prepare_data.py` (groups never cross splits, D-6 pool, no "no error" drills, teacher reply hidden, labels kept, explanation refs built only from the same split's annotations, reply refs and assessments, test hash).
+
+## S2: MRBench dialogues that contain a drill (2026-12-06)
+
+D-10 puts the reply question on StepVerify drills, where no reply labels exist. 43 MRBench dev dialogues (31 drills, 344 rated replies) open with a dev drill's student solution word for word, so their labels are the only human ratings of replies to a drill's student. Annotators rated each reply in the context of the whole dialogue, though, so the labels carry over to the drill framing only if the dialogue hasn't moved past the original solution.
+
+Each of the 43 was read and given a `dialogue_state` with a one-line reason (`evals/gold/reply_drill_overlap_dev.jsonl`). This was done by Claude at the user's request, with criteria fixed before reading. It is a selection of items, not a grading label:
+
+| State | Rule | Dialogues |
+|---|---|---|
+| close | Since the solution, the tutor only asked for a walk-through or said there is an error without locating it; the student still holds the original solution | 13 (11 drills) |
+| partial | The student still holds the original wrong answer, but the tutor pointed at the mistake or its step, or narrowed the talk to a sub-question | 19 |
+| moved | The student's latest turn changes the solution: new answer, new error or a partial fix | 11 |
+
+A rule based only on the answer ("the student still gives the original answer") would wrongly keep 3 moved dialogues (same final answer, new reasoning or a partial fix). The test split's overlap dialogues have not been read.
+
+## S2: reply references and profile assessments (2026-12-06)
+
+Both come from `scripts/prepare_data.py` (re-running gives identical hashes) and are written to new files, so the S1 files are unchanged.
+
+**Reply references** (`reply_refs_<split>.jsonl`, Q10). One row per reply item:
+- `reference_solution`: from MRBench V1/V2 (`Ground_Truth_Solution`, matched by `conversation_id`), otherwise from the StepVerify drill whose solution the dialogue contains, otherwise none.
+- `drill_id`: that drill, when every step of its solution appears in the dialogue (the D-10 link).
+
+| Split | V1/V2 | StepVerify | none | linked to a drill |
+|---|---|---|---|---|
+| few-shot | 12 | 3 | 4 | 8 |
+| dev | 69 | 14 | 23 | 43 |
+| test | 64 | 14 | 21 | 33 |
+
+Reply scorer v1 doesn't use the reference solution. It is there in case error analysis shows the scorer needs the correct answer.
+
+**Profile assessments** (`profile_assessments_<split>.jsonl`, DM-6). Each split's reply items are shuffled once (seed `20261129:<split>:assessments`) and cut into disjoint 20-item assessments; the remainder is left out. All 8 MRBench repliers answer the same assessments, so their profiles are compared on the same dialogues. Dev: 5 assessments × 8 repliers = 40 (100 of 106 items). Test: 4 × 8 = 32 (80 of 99). Few-shot: none (19 items).
+

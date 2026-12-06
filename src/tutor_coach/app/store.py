@@ -2,7 +2,8 @@
 
 One local file (default `var/tutor_coach.sqlite3`, git-ignored; `TUTOR_COACH_DB` overrides it). Pipeline outputs
 are stored as their pydantic JSON so the expert view can show exactly what the graders returned, including the
-explanation grader's rationale. `results.reply_score` stays empty until slice S2 (reply scorer).
+explanation grader's rationale. `results.reply_score` holds the reply scorer's output (S2); empty when the reply
+wasn't scored (rows stored before S2).
 """
 
 from __future__ import annotations
@@ -128,9 +129,10 @@ class Store:
             c.execute("INSERT INTO answers VALUES (?, ?, ?, ?, ?, ?, ?)",
                       (assessment_id, drill_id, position, step, explanation, reply, now))
             c.execute("INSERT INTO results (assessment_id, drill_id, step_verdict, explanation_verdict, not_graded, "
-                      "result, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                      "reply_score, result, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                       (assessment_id, drill_id, fb["step_verdict"], fb["explanation_verdict"],
-                       fb["explanation_not_graded"], json.dumps(result), now))
+                       fb["explanation_not_graded"], json.dumps(result["reply"]) if result.get("reply") else None,
+                       json.dumps(result), now))
 
     def drills(self, assessment_id: int) -> dict[str, dict]:
         """drill_id -> {answer fields..., result} for every answered drill of the assessment."""

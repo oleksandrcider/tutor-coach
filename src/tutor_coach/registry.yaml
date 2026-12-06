@@ -19,31 +19,47 @@
   eval: evals/step_grader.py
 - name: explanation_grader
   purpose: judge whether the tutor's explanation describes the same mistake as the teachers' descriptions
-  input: drill (problem, steps, marked step) + tutor's explanation + teachers' descriptions
+  input: drill (problem, steps, marked step, reference solution) + tutor's explanation + teachers' descriptions
   output: ExplanationVerdict (same / different) + rationale, or an explicit error
   model_call: true        # meaning, not wording: teachers and tutors describe one mistake in very different words
   model: claude-haiku-5-5
-  prompt_version: explanation_grader/v4
+  prompt_version: explanation_grader/v6
+  effort: high
   tool_calls: []
   upstream: [drill_selector]
   downstream: [feedback_generator]
   eval: evals/explanation_grader.py
-- name: feedback_generator
-  purpose: tell the tutor after each drill whether the step and explanation match the teachers, with the teachers' notes and the reference solution
-  input: drill + step verdict + tutor's explanation + explanation verdict (or none)
-  output: Feedback (sections, markdown text, step / explanation verdicts, not-graded reason)
-  model_call: false       # v1 is a fixed template: faithful and consistent with the graders by construction (DM-5 baseline)
-  version: template/v1
+- name: reply_scorer
+  purpose: rate the tutor's reply to the student on MRBench's four dimensions (identification, location, guidance, actionability)
+  input: reply + context (MRBench dialogue, or the drill's problem, steps and student explanation; D-10)
+  output: one label per dimension (Yes / To some extent / No) + rationale, or an explicit error
+  model_call: true        # judging whether a reply identifies, locates and guides is about meaning, not keywords
+  model: claude-sonnet-5-5
+  prompt_version: reply_scorer/v5
+  effort: low
   tool_calls: []
-  upstream: [step_grader, explanation_grader]
+  upstream: [drill_selector]
+  downstream: [feedback_generator]   # labels copied into the feedback output; "No" ratings become reply weaknesses (D-11)
+  eval: evals/reply_scorer.py
+- name: feedback_generator
+  purpose: tell the tutor after each drill how their step, explanation and reply compare with the teachers' annotations
+  input: drill + step verdict + tutor's explanation + explanation verdict (or none) + tutor's reply and its ratings (when scored)
+  output: Feedback (text, step / explanation verdicts, not-graded reason, reply labels; verdict fields copied by code)
+  model_call: true        # LLM version (D-18): the text must say how the tutor's answers differ from the teachers', in words that fit the drill; a template can only state the verdict
+  model: claude-haiku-5-5
+  prompt_version: feedback_generator/v3   # evaluated; the app still shows template/v1 (prompts.feedback_generator) until the switch is decided
+  effort: high
+  baseline: template/v1   # no LLM; faithful and consistent by construction (D-9)
+  tool_calls: []
+  upstream: [step_grader, explanation_grader, reply_scorer]
   downstream: []
-  eval: evals/feedback_generator.py
+  eval: evals/feedback_generator.py   # judges: evals/feedback_judges.py, calibration: evals/feedback_judges_calibration.py
 - name: profile_aggregator
   purpose: turn one tutor's per-drill evidence into ranked weaknesses with the drills behind each, or "none"
-  input: per-drill evidence (diagnosis from feedback_generator output; reply weaknesses in S2) + k and margin from config
+  input: per-drill evidence from feedback_generator output (diagnosis; reply weaknesses when the reply was scored) + k and margin from config
   output: Profile (top weakness, per-weakness occurrences / opportunities / rate / drill ids, overall rate, rationale)
   model_call: false       # counting and ranking; deterministic by AGENTS.md
   tool_calls: []
   upstream: [feedback_generator]
   downstream: []
-  eval: evals/profile_aggregator.py   # stub until S2 (DM-6 on MRBench repliers); S1: tests/components/test_profile_aggregator.py
+  eval: evals/profile_aggregator.py   # DM-6 on MRBench repliers (reply weaknesses); diagnosis family: unit tests

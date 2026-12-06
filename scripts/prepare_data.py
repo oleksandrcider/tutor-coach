@@ -1,4 +1,4 @@
-"""Phase 3 (slice S1): raw StepVerify + MRBench -> drills, reply-quality items, grouped splits, frozen test.
+"""Phase 3 (slices S1, S2): raw StepVerify + MRBench -> drills, reply-quality items, grouped splits, frozen test.
 
     uv run python scripts/prepare_data.py
 
@@ -16,6 +16,11 @@ docs/01_business_understanding/03_data_mining_goals.md:
   other-drill = a description from another drill in the same split, same majority error category (gold: "different")
 - drills where every majority teacher wrote that there is no error are dropped (Q9); this happens after splits
   are assigned, so the other drills keep their split
+- S2, reply references (Q10): MRBench v3 has no reference solution, so it is joined from MRBench V1/V2
+  (`Ground_Truth_Solution`, by conversation_id) or, failing that, from the StepVerify drill whose student solution
+  the dialogue contains; the drill link is kept for the D-10 check. Separate files, so earlier files are unchanged
+- S2, DM-6 assessments: each split's reply items are shuffled once (fixed seed) and cut into disjoint 20-item
+  assessments; every MRBench replier answers the same assessments
 Re-running from raw gives identical files (fixed seed, sorted output).
 """
 
@@ -34,6 +39,7 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "processed"
 SEED = 20261129
 SPLIT_SHARE = {"fewshot": 0.08, "dev": 0.46, "test": 0.46}
+ASSESSMENT_SIZE = 20                          # drills per assessment (D-3)
 LOG: list[str] = []
 NO_ERROR = re.compile(r"no error|not an error|no mistake|nothing wrong|correct solution|correct answer|calculated correctly", re.IGNORECASE)
 
@@ -177,6 +183,39 @@ def build_explanation_refs(drills: list[dict], split: str) -> list[dict]:
     return refs
 
 
+def build_reply_refs(items: list[dict], drills: list[dict]) -> list[dict]:
+    """Q10: a reference solution per reply item (V1/V2 first, then the linked drill) and the drill link (D-10)."""
+    gts = {}
+    for name in ("MRBench_V1.json", "MRBench_V2.json"):
+        for r in json.loads((RAW / "mrbench" / name).read_text(encoding="utf-8")):
+            if source_of(r).startswith("MathDial") and (r.get("Ground_Truth_Solution") or "").strip():
+                gts[r["conversation_id"]] = r["Ground_Truth_Solution"].strip()
+    by_group = defaultdict(list)
+    for d in drills:
+        by_group[d["group_id"]].append(d)
+    refs = []
+    for it in items:
+        hist = norm(it["history"])
+        drill = next((d for d in by_group[it["group_id"]] if all(norm(s) in hist for s in d["steps"][:-1])), None)
+        gt = gts.get(it["item_id"][2:])
+        source = "mrbench_v1v2" if gt else ("stepverify" if drill else None)
+        refs.append({"item_id": it["item_id"], "group_id": it["group_id"], "split": it["split"],
+                     "drill_id": drill["drill_id"] if drill else None,
+                     "reference_solution": gt or (drill["reference_solution"] if drill else None),
+                     "reference_source": source})
+    return refs
+
+
+def build_assessments(items: list[dict], split: str) -> list[dict]:
+    """DM-6: disjoint ASSESSMENT_SIZE-item assessments per replier; the remainder is left out."""
+    ids = sorted(i["item_id"] for i in items)
+    random.Random(f"{SEED}:{split}:assessments").shuffle(ids)
+    chunks = [ids[k:k + ASSESSMENT_SIZE] for k in range(0, len(ids) - ASSESSMENT_SIZE + 1, ASSESSMENT_SIZE)]
+    tutors = sorted({r["tutor"] for i in items for r in i["responses"]})
+    return [{"assessment_id": f"a_{split}_{t}_{k}", "split": split, "tutor": t, "item_ids": c}
+            for t in tutors for k, c in enumerate(chunks)]
+
+
 def write_jsonl(path: Path, rows: list[dict]) -> str:
     text = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows)
     path.write_text(text, encoding="utf-8")
@@ -199,11 +238,20 @@ def main() -> None:
         hashes[f"replies_{split}.jsonl"] = write_jsonl(OUT / f"replies_{split}.jsonl", m)
         x = build_explanation_refs(d, split)
         hashes[f"explanation_refs_{split}.jsonl"] = write_jsonl(OUT / f"explanation_refs_{split}.jsonl", x)
+        r = build_reply_refs(m, d)
+        hashes[f"reply_refs_{split}.jsonl"] = write_jsonl(OUT / f"reply_refs_{split}.jsonl", r)
+        a = build_assessments(m, split)
+        hashes[f"profile_assessments_{split}.jsonl"] = write_jsonl(OUT / f"profile_assessments_{split}.jsonl", a)
+        log(f"{split}: reply refs {dict(Counter(x['reference_source'] for x in r))}, "
+            f"{sum(x['drill_id'] is not None for x in r)} linked to a drill; "
+            f"{len(a)} assessments of {ASSESSMENT_SIZE} ({len(a) // max(1, len({x['tutor'] for x in a}))} per replier)")
         log(f"{split}: {len(d)} drills {dict(Counter(x['error_position'] for x in d))}, "
             f"{len(m)} reply items ({sum(len(x['responses']) for x in m)} labelled replies), "
             f"explanation refs {dict(Counter(i['kind'] for i in x))}")
     (OUT / "test.sha256").write_text("".join(f"{hashes[f]}  {f}\n" for f in ("drills_test.jsonl", "replies_test.jsonl",
-                                                                          "explanation_refs_test.jsonl")))
+                                                                          "explanation_refs_test.jsonl",
+                                                                          "reply_refs_test.jsonl",
+                                                                          "profile_assessments_test.jsonl")))
     (OUT / "SPLITS.md").write_text(
         "# Splits\n\nGenerated by `scripts/prepare_data.py` (seed "
         f"{SEED}). Split unit: `group_id` (problem). Shares: {SPLIT_SHARE}. Drill groups are stratified by "

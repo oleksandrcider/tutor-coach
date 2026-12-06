@@ -1,8 +1,8 @@
-"""tutor-coach web app (slice S1): the tutor takes an assessment, the expert reviews profiles.
+"""tutor-coach web app (slices S1–S2): the tutor takes an assessment, the expert reviews profiles.
 
 Run:  uv run tutor-coach-app          (http://127.0.0.1:8501)
 Server-rendered FastAPI + Jinja2; every answer goes through tutor_coach.pipeline.run_drill (see service.py).
-The explanation grader's rationale is rendered on expert pages only.
+The explanation grader's and the reply scorer's rationales are rendered on expert pages only.
 """
 
 from __future__ import annotations
@@ -17,7 +17,8 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from tutor_coach.taxonomy import DIAGNOSIS_WEAKNESSES, NO_WEAKNESS, REPLY_WEAKNESSES
+from tutor_coach.components.profile_aggregator import REPLY_WEAKNESS_OF, WEAK_REPLY_LABEL
+from tutor_coach.taxonomy import DIAGNOSIS_WEAKNESSES, NO_WEAKNESS, REPLY_DIMENSIONS, REPLY_WEAKNESSES
 
 from .service import FULL_LENGTH, LENGTHS, Assessments, FlowError, weakness
 from .store import Store
@@ -66,6 +67,8 @@ def create_app(store: Store | None = None, pool: dict[str, dict] | None = None) 
     templates = Jinja2Templates(directory=HERE / "templates")
     templates.env.globals.update(weakness=weakness, NO_WEAKNESS=NO_WEAKNESS, FULL_LENGTH=FULL_LENGTH,
                                  LENGTHS=LENGTHS, DIAGNOSIS=DIAGNOSIS_WEAKNESSES, REPLY=REPLY_WEAKNESSES,
+                                 REPLY_DIMENSIONS=REPLY_DIMENSIONS, REPLY_WEAKNESS_OF=REPLY_WEAKNESS_OF,
+                                 WEAK_REPLY_LABEL=WEAK_REPLY_LABEL.value,
                                  tutor_href=lambda aid: lambda pos: f"/a/{aid}/d/{pos}/feedback",
                                  expert_href=lambda aid: lambda pos: f"/expert/a/{aid}/d/{pos}")
     templates.env.filters.update(votes=lambda d: dict(Counter(d["teacher_steps"])), blocks=feedback_blocks,

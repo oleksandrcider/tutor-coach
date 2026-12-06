@@ -11,7 +11,7 @@
   {% endif %}
 </div>
 {% if profile %}
-  {{ m.profile_headline(profile, done, "A starting point for the session, not a verdict. Check the drills behind a weakness before acting on it; the explanation grader's rationale is on each drill page and is not shown to the tutor.") }}
+  {{ m.profile_headline(profile, done, "A starting point for the session, not a verdict. Check the drills behind a weakness before acting on it; the explanation grader's and reply scorer's rationales are on each drill page and are not shown to the tutor.") }}
   <section class="section">
     <h2 class="h2">Weaknesses</h2>
     {{ m.weakness_table(profile, show_ids=True) }}
@@ -32,6 +32,26 @@
           <td><b class="{{ 'm-right' if fb.step_verdict == 'correct' else 'm-wrong' }}">{{ row.step }}</b> / {{ pool[d].accepted_step }}</td>
           <td><span class="quote">“{{ row.explanation | truncate(160) }}”</span></td>
           <td>{{ m.explanation_badge(fb) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  {% endfor %}
+  {% for w in profile.weaknesses if w.weakness in REPLY and w.drill_ids %}
+  <section class="section">
+    <h2 class="h3">Where “{{ weakness(w.weakness).name | lower }}” showed <span class="muted" style="font-weight:400">· {{ w.occurrences }} of {{ w.opportunities }} drills</span></h2>
+    <div class="table-scroll"><table class="ev">
+      <thead><tr><th>Drill</th><th>Problem</th><th>Tutor's reply</th><th>Reply</th></tr></thead>
+      <tbody>
+      {% for d in w.drill_ids %}
+        {% set pos = a.drill_ids.index(d) %}
+        {% set row = done[d] %}
+        <tr>
+          <td class="pos"><a href="/expert/a/{{ a.id }}/d/{{ pos }}" aria-label="Open drill {{ pos + 1 }}">{{ pos + 1 }}</a></td>
+          <td class="excerpt">{{ pool[d].problem | truncate(110) }}</td>
+          <td><span class="quote">“{{ row.reply | truncate(160) }}”</span></td>
+          <td>{{ m.reply_badge(row.reply_score) }}</td>
         </tr>
       {% endfor %}
       </tbody>

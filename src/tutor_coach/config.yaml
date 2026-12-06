@@ -4,18 +4,39 @@ models:
   explanation_grader: claude-haiku-5-5        # phase 4.1: Sonnet / Opus within Haiku's CIs on dev (2026-12-05)
   step_verifier: claude-sonnet-5-5             # data audit: blind first-wrong-step check of StepVerify
   step_verifier_adjudicator: claude-opus-5-5   # second opinion where the verifier matches no teacher
+  reply_scorer: claude-sonnet-5-5             # switched from Haiku 2026-12-06: F1 of No +0.04–0.11 on the dev subset (phase 4.1)
+  teacher_note_reviewer: claude-opus-5-5       # D-14: blind review of explanation-grader references; stronger than the grader
+  reply_label_reviewer: claude-opus-5-5        # D-17: blind review of MRBench labels; never sees the scorer's output
+  feedback_generator: claude-haiku-5-5        # D-18 starting point (cheapest); comparison on dev pending (phase 4.1)
+  feedback_verdict_reader: claude-haiku-5-5   # DM-5 judge: recovers the verdicts from the feedback text alone
+  feedback_faithfulness_judge: claude-haiku-5-5   # DM-5 judge: checks the text's claims against the sources
 
 # Selected prompt version per LLM component (iterations keep older versions in prompts/)
 prompts:
-  explanation_grader: explanation_grader/v4   # v1 3 labels (pilot); v2 binary; v3 + definitions (not kept); v4 narrowed vagueness clause; v5 + anchors (not kept)
+  explanation_grader: explanation_grader/v6   # v6 + effort high selected 2026-12-06 (reviewed FP 4.5%); v1 3 labels (pilot); v2 binary; v3 + definitions (not kept); v4 narrowed vagueness clause; v5 + anchors (not kept); v6 + reference solution (not kept at low effort; kept at high)
   step_verifier: step_verifier/v1
+  teacher_note_reviewer: teacher_note_review/v1
+  reply_label_reviewer: reply_label_review/v2   # v1 "at least as defensible" set aside 81% of Sonnet disagreements; v2 "clearly more defensible"
+  reply_scorer: reply_scorer/v5               # v5 = v3 + judge location/guidance against the actual mistake (kept 2026-12-06 on 2-run means)
+  feedback_generator: template/v1             # shown to tutors. The LLM version (D-18) is at 98.9% verdict consistency on dev against a 100% target, so the switch waits for a decision
+  feedback_generator_llm: feedback_generator/v3   # the LLM version the eval runs by default. v1 task only; v2 + assess only what the verdicts cover; v3 + only No is a reply failure; v4 + 'different' is a graded verdict (not kept)
+  feedback_verdict_reader: feedback_verdict_reader/v3   # v2 + reply dimensions are about the reply only; v3 + report, don't re-grade (calibration 2026-12-06)
+  feedback_faithfulness_judge: feedback_faithfulness_judge/v1
+
+# Reasoning effort per LLM component (sent as output_config.effort; part of the cache key)
+effort:
+  reply_scorer: low
+  explanation_grader: high   # 2026-12-06: v6 · high selected (low → high cut reviewed false penalty 10.6% → 4.5%, more lenient)
+  feedback_generator: high            # 2026-12-06: v3 verdict consistency 96.6% at low, 98.9% at high (dev, n 380)
+  feedback_verdict_reader: high       # calibration 2026-12-06: with v3, 120 of 120 stated verdicts recovered
+  feedback_faithfulness_judge: high   # calibration 2026-12-06: clean texts flagged 61.7% at low, 3.3% at high
 
 # Profile aggregator (DM-6): a weakness is reported when it occurs in >= min_occurrences drills and its rate
 # exceeds the tutor's overall error rate by more than margin ("clearly above", agreed rule, k = 3).
 # margin starts at 0 (simplest); it is measured and tuned on MRBench's repliers in S2 (DM-6), never on test.
 profile:
   min_occurrences: 3
-  margin: 0.0
+  margin: 0.20      # chosen on dev by DM-6 top-1 (evals/profile_aggregator.py, 2026-12-06)
 
 # USD per 1M tokens, for cost logging (Anthropic published rates, checked 2026-11-29)
 prices:

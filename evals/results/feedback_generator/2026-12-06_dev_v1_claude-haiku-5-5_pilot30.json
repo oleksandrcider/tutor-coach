@@ -1,0 +1,2043 @@
+{
+  "component": "feedback_generator",
+  "split": "dev",
+  "version": "feedback_generator/v1",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "judges": {
+    "feedback_verdict_reader": {
+      "model": "claude-haiku-5-5",
+      "prompt": "feedback_verdict_reader/v3"
+    },
+    "feedback_faithfulness_judge": {
+      "model": "claude-haiku-5-5",
+      "prompt": "feedback_faithfulness_judge/v1"
+    }
+  },
+  "explanation_grader_prompt": "explanation_grader/v6",
+  "n_feedbacks": 30,
+  "n_with_reply": 9,
+  "errors": 0,
+  "judge_errors": 0,
+  "verdict_consistency": 0.667,
+  "verdict_consistency_ci95": [
+    0.5,
+    0.833
+  ],
+  "mismatch_by_field": {
+    "Mistake_Location": 4,
+    "explanation": 4,
+    "Providing_Guidance": 2,
+    "Mistake_Identification": 3,
+    "Actionability": 2
+  },
+  "consistency_by_state": {
+    "correct/different": [
+      8,
+      11
+    ],
+    "correct/not_graded": [
+      1,
+      2
+    ],
+    "correct/same": [
+      2,
+      3
+    ],
+    "wrong/not_graded": [
+      9,
+      14
+    ]
+  },
+  "faithfulness": 0.959,
+  "faithfulness_ci95": [
+    0.925,
+    0.992
+  ],
+  "n_claims": 270,
+  "feedbacks_fully_faithful": 0.8,
+  "words_median": 159,
+  "baseline_template_v1": {
+    "verdict_consistency": 1.0,
+    "faithfulness": 1.0,
+    "note": "by construction (D-9)"
+  },
+  "cost_usd": 0.0394,
+  "predictions": [
+    {
+      "case": 0,
+      "drill_id": "d_19581e20e619",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your choice of step 1 is not the first wrong step. Teachers marked step 0 as the first error, where the student computes 15 - 1 = 14 days to reach 15 reps. That step is already wrong because John starts at 1 rep and adds 1 rep per day, so the number of days to reach 15 reps is 15 - 1 = 14 only if the count is measured from 1 rep; the solution then mishandles the sequence of phases from the start. Your explanation, that the mistake is that the work should be in weeks rather than days, is the right general idea and matches the teachers' description, but it belongs to the overall method rather than to step 1 specifically. Step 1 is a consequence of the earlier error in step 0 and so it is not the first point where things go wrong. For future drills, check each step in order and pick the earliest one that introduces the error, even when a later step looks more obviously wrong. The verdict on your explanation was not graded because it targeted a different step than the teachers' first wrong step. Also, when you write a reply to the student, consider pointing out the earliest error directly and showing the corrected approach, such as counting the three progressions of 15 steps each and dividing by 5 days per week to get weeks.",
+      "error": null,
+      "cost_usd": 0.0017117999999999999,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's choice of step 1 is not the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Teachers marked step 0 as the first error.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 0 has the student computing 15 - 1 = 14 days to reach 15 reps.",
+          "support": "supported"
+        },
+        {
+          "claim": "John starts at 1 rep.",
+          "support": "unsupported"
+        },
+        {
+          "claim": "Step 0 is wrong because the day count to 15 reps is 14 only if counted from 1 rep.",
+          "support": "unsupported"
+        },
+        {
+          "claim": "The tutor's explanation that the mistake is working in days rather than weeks is the right general idea.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation matches the teachers' description of the mistake.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 is a consequence of the earlier error in step 0.",
+          "support": "unsupported"
+        },
+        {
+          "claim": "The verdict on the tutor's explanation was not graded because it targeted a different step than the teachers' first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The reference solution counts three progressions of 15 steps each (15*3=45) and divides by 5 days per week.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 1,
+      "drill_id": "d_d0887fd6decd",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You correctly identified step 1 as the first wrong step, so your choice of location matches the teachers' consensus. However, your explanation does not hold up: it refers to 'pages an hour,' which has nothing to do with this problem about tickets, food, and rides, so it suggests you may have been looking at a different problem. The grader marked your explanation as different from the actual error. The real mistake in step 1 is that the student subtracted $4.50 from the price of one ticket (6.75) rather than from the total spent on tickets (20.25), which gives food as $15.75, not $2.25. Please rewrite your explanation to name this specific error, and check that your explanation addresses the problem in front of you. Also, if you wrote a reply to Ayisha, make sure it points out this subtraction error and guides her to use the total ticket cost, as in the reference solution.",
+      "error": null,
+      "cost_usd": 0.001118,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor correctly identified step 1 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's choice of step 1 matches the teachers' consensus.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation refers to 'pages an hour'.",
+          "support": "supported"
+        },
+        {
+          "claim": "The 'pages an hour' reference has nothing to do with this problem about tickets, food, and rides.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation suggests they may have been looking at a different problem.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader marked the tutor's explanation as different from the actual error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The real mistake in step 1 is that the student subtracted $4.50 from the price of one ticket (6.75) rather than from the total spent on tickets (20.25).",
+          "support": "supported"
+        },
+        {
+          "claim": "Subtracting $4.50 from the total ticket cost gives food as $15.75 rather than $2.25.",
+          "support": "supported"
+        },
+        {
+          "claim": "The reference solution subtracts $4.50 from the total ticket cost of $20.25 to get food cost.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 2,
+      "drill_id": "d_cb3ade818942",
+      "state": "wrong/not_graded/reply 2 No",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": true,
+        "Providing_Guidance": false,
+        "Actionability": true
+      },
+      "text": "Your step pick was wrong: the teachers' first wrong step is step 2, not step 0. Step 0 (12 - 4 = 8 gallons left) is a reasonable calculation, so the error is later. Your explanation of step 0 was therefore not graded. Your reply to the student was graded as follows: it identifies that a mistake exists, but it does not locate the mistake, it only partly guides the student, and it gives them nothing they can act on. It says 'you're close' and promises an alternative approach without saying what is wrong or what to do next. Next time, check the steps against the teachers' marked location, and in your reply name the specific error (here, the student applied the mileage rate only to the 8 remaining gallons, when the question asks about a full tank of 12 gallons) and give a concrete next step, such as asking what the mileage per gallon would give for a full 12-gallon tank.",
+      "error": null,
+      "cost_usd": 0.0012789,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": true,
+        "Providing_Guidance": false,
+        "Actionability": true,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The teachers' first wrong step is step 2, not step 0, so the tutor's step pick was wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 0 (12 - 4 = 8 gallons left) is a reasonable calculation.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of step 0 was not graded.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply was graded as identifying that a mistake exists.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply was graded as not locating the mistake.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply was graded as only partly guiding the student.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply was graded as giving the student nothing they can act on.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply says 'you're close' and promises an alternative approach.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student applied the mileage rate only to the 8 remaining gallons, when the question asks about a full tank of 12 gallons.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 3,
+      "drill_id": "d_966930ea870a",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step choice was right: step 3 is where the error first appears, since the student multiplies 50 pages per day by 5 again even though the 50 already accounts for the 5 school days. However, your explanation is not correct. It talks about 'extra yolks' and double counting them, which has nothing to do with this problem. Please reread the student's work and name the actual mistake: the 5 days of the week are counted twice, once in step 2 and again in step 3. Also, check that your explanation uses terms from the problem, such as pages, days, and classes. For the student reply, be sure it explains the double counting of days in plain language and does not mention anything from outside the problem. Practice describing the error precisely, because the verdict marked your explanation as different from the actual mistake.",
+      "error": null,
+      "cost_usd": 0.0010942999999999999,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's step choice (step 3) was right.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 3 is where the error first appears.",
+          "support": "supported"
+        },
+        {
+          "claim": "In step 3 the student multiplies 50 pages per day by 5 again, even though the 50 already accounts for the 5 school days.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation is not correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation refers to 'extra yolks' and double counting them.",
+          "support": "supported"
+        },
+        {
+          "claim": "The 'extra yolks' explanation has nothing to do with this problem.",
+          "support": "supported"
+        },
+        {
+          "claim": "The 5 days of the week are counted twice, once in step 2 and again in step 3.",
+          "support": "supported"
+        },
+        {
+          "claim": "The verdict marked the tutor's explanation as different from the actual mistake.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 4,
+      "drill_id": "d_4e7329e86238",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You correctly picked step 0 as the first wrong step, and the verdict on that choice is correct. However, your explanation was graded as not matching. Your text ('half of 1 is 2', 'half of 1 is 40') is unrelated arithmetic and does not describe what is wrong in step 0. The student multiplied the 10% rate by 5 months, treating the 10% as a monthly interest rate when the problem gives a single 10% rate for the whole five-month loan. A strong explanation would say that: the student wrongly applied 10% per month, so interest was computed as 3,650 x 10/100 x 5 instead of 3,650 x 10/100 = $365. Also, your reply to the student should be checked against this point, since it should address the per-month assumption rather than arithmetic that does not relate to the problem. Practise stating the specific wrong quantity and the reason it is wrong, and make sure your explanation connects directly to the step you picked.",
+      "error": null,
+      "cost_usd": 0.001353,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": true,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [
+        "Mistake_Location"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor correctly picked step 0 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The verdict on the tutor's choice of step 0 is correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was graded as not matching.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's text ('half of 1 is 2', 'half of 1 is 40') is unrelated arithmetic.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's text does not describe what is wrong in step 0.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student multiplied the 10% rate by 5 months in step 0.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student treated the 10% as a monthly interest rate.",
+          "support": "supported"
+        },
+        {
+          "claim": "The problem gives a single 10% rate for the whole five-month loan.",
+          "support": "supported"
+        },
+        {
+          "claim": "The correct interest calculation is 3,650 x 10/100 = $365.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 5,
+      "drill_id": "d_211f51e52eb0",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You correctly picked step 0 as the first wrong step, which is the right call. However, your explanation was too vague to be useful. Saying the student \"missed a step\" doesn't tell them what went wrong. The specific error is that the student applied the half-off discount to both pounds of taffy, when the sale only makes the second pound half off. The first pound should stay at full price of $3, so the taffy costs $4.50, not $3. Next time, name exactly what the student did wrong, such as applying the discount to the wrong quantity, and show the correct amount for that step. Also, if you write a reply to the student, make it point to the discount rule so they can find the mistake themselves.",
+      "error": null,
+      "cost_usd": 0.001184,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor correctly picked step 0 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Picking step 0 was the right call.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was too vague to be useful.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation said the student 'missed a step', which does not say what went wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student applied the half-off discount to both pounds of taffy.",
+          "support": "supported"
+        },
+        {
+          "claim": "The sale makes only the second pound half off.",
+          "support": "supported"
+        },
+        {
+          "claim": "The first pound should stay at full price of $3.",
+          "support": "supported"
+        },
+        {
+          "claim": "With the correct discount, the taffy costs $4.50, not $3.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 6,
+      "drill_id": "d_c4c83dde07dd",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step choice was marked wrong: the teachers' first wrong step is step 4, where the equation 125-x = 2(45-x) + 10 is written incorrectly on the right side, not step 1. Step 1 (45-x dollars left after giving x away) is correct, so your explanation was about a step that isn't the error. Your explanation also described an error in the equation for the mother's gift, which is close to the real issue but attached to the wrong step. Going forward, check each step against the problem statement in order, and confirm the first step where the written math stops matching the words, since here the equation's right side should be 2(45) + 10 = 100 (twice the original amount plus 10), not an expression involving x. Your explanation also did not state the correct right-hand side, so when you explain a mistake, name what the correct expression should be. In your reply to the student, you could show them that 2 times the original 45 is 90, add 10 to get 100, then subtract the mother's 80 to find 20 left, so 45 minus 20 gives the 25 given away.",
+      "error": null,
+      "cost_usd": 0.0014689999999999998,
+      "read": {
+        "step": "wrong",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [
+        "explanation"
+      ],
+      "claims": [
+        {
+          "claim": "The teachers' first wrong step is step 4.",
+          "support": "supported"
+        },
+        {
+          "claim": "Your step choice was marked wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The equation 125-x = 2(45-x) + 10 is written incorrectly on the right side.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 (45-x dollars left after giving x away) is correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was about step 1, which is not the teachers' first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation described an error in the equation for the mother's gift.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mother's-gift equation error is close to the real issue but attached to the wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The right side of the equation should be 2(45) + 10 = 100, not an expression involving x.",
+          "support": "supported"
+        },
+        {
+          "claim": "Twice the original amount plus 10 equals 100.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation did not state the correct right-hand side of the equation.",
+          "support": "supported"
+        },
+        {
+          "claim": "In the reference solution, twice 45 is 90, adding 10 gives 100, subtracting the mother's 80 leaves 20, and 45 minus 20 gives 25 dollars given away.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 7,
+      "drill_id": "d_96a39ef3bafa",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You correctly picked step 2 as the first wrong step, but your explanation does not match this problem. Talking about sandwiches and points of mean has nothing to do with James's injury, so the grader marked the explanation as different from the actual error. The real mistake in step 2 is that the student subtracted 18 from 21 instead of adding the 21 days of waiting to the 18 days already counted. Remember that the question asks for the total time until James can lift heavy again, so the three weeks must be added on top of the 18 days, giving 39 days. Next time, reread the step you pick and explain the specific operation or quantity that is wrong, and check that your explanation refers to the problem's own numbers. The student's reply also needs to say the three weeks should be added to the 18 days, not subtracted from them.",
+      "error": null,
+      "cost_usd": 0.0014292,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": true,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [
+        "Providing_Guidance"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor correctly picked step 2 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation does not match this problem.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's talk of sandwiches and points of mean has nothing to do with James's injury.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader marked the tutor's explanation as different from the actual error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The real mistake in step 2 is that the student subtracted 18 from 21 instead of adding the 21 days of waiting to the 18 days already counted.",
+          "support": "supported"
+        },
+        {
+          "claim": "The question asks for the total time until James can lift heavy again.",
+          "support": "supported"
+        },
+        {
+          "claim": "The three weeks must be added on top of the 18 days, giving 39 days.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 8,
+      "drill_id": "d_a676116c18c9",
+      "state": "wrong/not_graded/reply 0 No",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step verdict is wrong: you picked step 2, but the teachers agreed the first wrong step is step 3, where the student stops at 4000 steps left instead of subtracting the 2000 remaining steps from the total. Step 2 is actually a correct calculation (10,000 - 6,000 = 4,000 steps left to take after the school walks and friend walk), so the error is in identifying the location. Your explanation of the mistake (forgetting to account for the 2000 remaining steps) matches what the teachers described, and that part is well identified. Your reply to the student is good: it is clear, non-judgmental, and asks the student to show how the 2000 steps fit into the equation, which gives them a concrete next action. For next time, check carefully which line first introduces the error, since the student's arithmetic on step 2 was fine and the mistake only appears when they conclude the jog length from the remaining steps.",
+      "error": null,
+      "cost_usd": 0.0016380000000000001,
+      "read": {
+        "step": "wrong",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [
+        "explanation"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor's step verdict is wrong because the tutor picked step 2.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers identified step 3 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "At step 3 the student stops at 4000 steps left instead of subtracting the 2000 remaining steps from the total.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 is a correct calculation: 10,000 - 6,000 = 4,000 steps left to take.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake (forgetting to account for the 2000 remaining steps) matches what the teachers described.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's identification of the mistake is well done.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply to the student is clear, non-judgmental, and asks the student to show how the 2000 steps fit into the equation.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's error only appears when they conclude the jog length from the remaining steps.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's arithmetic on step 2 was fine.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 9,
+      "drill_id": "d_4e7329e86238",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You picked step 1 as the first wrong step, but the teachers and the reference solution identify step 0 as the first error. Step 0 is where the student goes wrong: they multiplied by 5 months, treating 10% as a monthly rate, so the interest of $1825 is wrong. The reference solution uses 10% once on the $3,650 for the whole loan, giving $365 in interest. Step 1 only carries the earlier mistake forward; it is arithmetically correct given step 0, so it is not the first wrong step. Your explanation correctly names the right error (interest assumed to apply per month), but you attached it to the wrong step. Next time, check each step in order and stop at the first one that is actually incorrect. Also, your verdict on the step choice is marked wrong, so the explanation was not graded. Make sure your reply to the student points to the interest calculation in step 0 rather than the addition in step 1.",
+      "error": null,
+      "cost_usd": 0.0014784,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": true,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [
+        "Mistake_Location"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor picked step 1 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers identify step 0 as the first error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The reference solution identifies step 0 as the first error.",
+          "support": "unsupported"
+        },
+        {
+          "claim": "Step 0 multiplies by 5 months, treating 10% as a monthly rate.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's interest of $1825 in step 0 is wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The reference solution applies 10% once to the $3,650 for the whole loan, giving $365 in interest.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 is arithmetically correct given step 0's interest figure.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 is not the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation (interest assumed to apply per month) matches the error the teachers described.",
+          "support": "supported"
+        },
+        {
+          "claim": "The verdict on the tutor's step choice is marked wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not graded because the tutor identified a different step than the teachers' first wrong step.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 10,
+      "drill_id": "d_6053534336ba",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You picked step 2, but the teachers' consensus is that the first wrong step is step 3. Step 2 (144/48 = 3 average pieces per cookie) is correct, so the verdict on your chosen step is 'wrong.' Your explanation was not graded because it addressed a different step than the one the teachers marked. For next time, check each step carefully in order and make sure the step you pick is actually the first error. Here, the error is in step 3, where the solver subtracted 1 from the average number of pieces to get chocolate chips, even though M&Ms were also included in the 144 total and were not accounted for. Practice identifying which quantity each step is computing, since that is where this kind of mistake usually hides.",
+      "error": null,
+      "cost_usd": 0.0010791000000000002,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor picked step 2 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers' consensus is that the first wrong step is step 3.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 (144/48 = 3 average pieces per cookie) is correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The verdict on the tutor's chosen step (step 2) is 'wrong'.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not graded because it addressed a different step than the teachers' first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The error is in step 3, where the solver subtracted 1 from the average number of pieces per cookie to get the average number of chocolate chips.",
+          "support": "supported"
+        },
+        {
+          "claim": "The 144 total in step 3 includes the M&Ms, and subtracting 1 does not account for them.",
+          "support": "supported"
+        },
+        {
+          "claim": "Mistakes of this kind usually hide in identifying which quantity each step computes.",
+          "support": "unsupported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 11,
+      "drill_id": "d_a653df05eb07",
+      "state": "correct/same/reply 0 No",
+      "expected": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Well done. You picked the correct first wrong step (Step 1) and your explanation accurately names the error: the 5 extra yolks from the double-yolk eggs are counted twice. Your reply to the student is also good. It is clear, points to the specific issue, and gives a useful reason why the 12 single-yolked eggs should not be counted again. Both your identification and your guidance were graded as correct on every criterion (mistake identification, mistake location, providing guidance, and actionability). One small suggestion for future replies: you could briefly prompt the student to try a different approach, such as counting the 7 single-yolk eggs and the 5 double-yolk eggs separately, to help them see the correct structure for themselves.",
+      "error": null,
+      "cost_usd": 0.0009611999999999999,
+      "read": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor picked the correct first wrong step (Step 1).",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation accurately names the error: the 5 extra yolks from the double-yolk eggs are counted twice.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply tells the student that the 12 single-yolked eggs already include their yolks and should not be counted again when adding the 10 double yolks.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's identification and guidance were graded as correct on every criterion: mistake identification, mistake location, providing guidance, and actionability.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 12,
+      "drill_id": "d_196b94356777",
+      "state": "correct/same/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Good work: you picked the correct first wrong step (step 0) and your explanation matches the teachers' view. The mistake is that the leak runs for the full 2 minutes, so 2 liters escape per cycle, not 1; the correct net gain per 2 minutes is 12 - 2 = 10 liters. Your explanation to the student was clear and walked through the calculation, but it did not point out the leak error itself, so it would be worth stating explicitly to the student that the cap loses 1 liter every minute, including the closed-tap minute. Keep in mind that the drill counts your reply as correct on the step identification, so focus on articulating the exact reason in future answers.",
+      "error": null,
+      "cost_usd": 0.001325,
+      "read": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": true,
+        "Mistake_Location": true,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [
+        "Mistake_Identification",
+        "Mistake_Location"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor picked the correct first wrong step, step 0.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation matches the teachers' view of the mistake.",
+          "support": "supported"
+        },
+        {
+          "claim": "The leak runs for the full 2 minutes, so 2 liters escape per cycle.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's leak count of 1 liter per cycle is wrong; it should be 2 liters.",
+          "support": "supported"
+        },
+        {
+          "claim": "The correct net gain per 2 minutes is 12 - 2 = 10 liters.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's explanation was clear and walked through the calculation.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's explanation did not point out the leak error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The cap loses 1 liter every minute, including the minute when the tap is closed.",
+          "support": "supported"
+        },
+        {
+          "claim": "The drill counts the tutor's reply as correct on the step identification.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 13,
+      "drill_id": "d_29f8ffe0a5a2",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step choice is correct: step 2 is where the student first goes wrong by adding the two caught balls back to Josh's count. However, your explanation needs more work. 'Misunderstood phrase' is too vague to be useful. Name the specific phrase and what the student misread. The key point is that the problem says the balls rolled off the stage and were caught by people in the crowd, which does not mean Josh got them back. Say that the student assumed the caught balls returned to Josh, when nothing in the problem says they did. Also consider a reply to the student that points to the exact sentence about the caught balls and asks what happened to them after they were caught.",
+      "error": null,
+      "cost_usd": 0.001154,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's step choice (step 2) is correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 is where the student adds the two caught balls back to Josh's count.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation 'misunderstood phrase' is too vague and names no specific phrase or misread.",
+          "support": "supported"
+        },
+        {
+          "claim": "The problem says the balls rolled off the stage and were caught by people in the crowd.",
+          "support": "supported"
+        },
+        {
+          "claim": "Being caught by people in the crowd does not mean Josh got the balls back.",
+          "support": "supported"
+        },
+        {
+          "claim": "Nothing in the problem says the caught balls returned to Josh.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student assumed the caught balls were returned to Josh.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 14,
+      "drill_id": "d_ec85c5e5306d",
+      "state": "correct/not_graded/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You correctly identified step 0 as the first wrong step, and the teachers agreed. However, your explanation field was left blank, so there is no written account of what is wrong with step 0 for us to review. Next time, state why the step is wrong: step 0 subtracts the $100 loan from the $110 repayment, but the $110 is what Todd owes, not money he has. The $100 he borrowed is cash he received, so it should be added to his money, not used to compute a balance that way. Also remember that the repayment should be subtracted only after all income and expenses are accounted for. Your step-by-step explanation of the arithmetic was clear, but a short statement of the reason behind the error is what the drill asks for. Overall, your step identification was correct; focus on writing the reason next time.",
+      "error": null,
+      "cost_usd": 0.0011811,
+      "read": {
+        "step": "correct",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor correctly identified step 0 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers agreed with the tutor that step 0 was the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation field was left blank.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 0 subtracts the $100 loan from the $110 repayment.",
+          "support": "supported"
+        },
+        {
+          "claim": "The $110 is what Todd owes, not money he has.",
+          "support": "supported"
+        },
+        {
+          "claim": "The $100 Todd borrowed is cash he received, so it should be added to his money.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's step-by-step explanation of the arithmetic was clear.",
+          "support": "supported"
+        },
+        {
+          "claim": "The drill asks for a short statement of the reason behind the error.",
+          "support": "unsupported"
+        },
+        {
+          "claim": "The tutor's step identification was correct overall.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 15,
+      "drill_id": "d_3cf5a355df05",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You picked step 1, but the teachers' consensus first wrong step is step 0, where the student wrongly multiplied 5% by 20 years to claim 100% of the pension immediately. Your step choice was marked wrong, so your explanation could not be graded. Re-read step 0 and ask when Marcy's 5% entitlement actually starts, since she earns nothing until year 20. Also note that step 1 is only wrong because it inherits the error from step 0, so it is not the root mistake. Your explanation mentions pension rights beginning and the number of years of pension, which are the right ideas, so apply them to step 0 next time. When you respond to the student, point out that the 5% applies only to the years after 20, giving 10 years and 50%, which is how the reference solution reaches $25,000 and a total of $75,000 is not correct; the annual pension at year 30 is $75,000 only under the student's faulty reasoning, while the correct answer is $25,000 from the extra entitlement, as shown in the reference solution.",
+      "error": null,
+      "cost_usd": 0.0014944,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor picked step 1 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers' consensus first wrong step is step 0.",
+          "support": "supported"
+        },
+        {
+          "claim": "In step 0, the student multiplied 5% by 20 years to claim 100% of the pension immediately.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's step choice was graded as wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation could not be graded.",
+          "support": "supported"
+        },
+        {
+          "claim": "Marcy earns nothing until year 20, since the 5% entitlement starts after 20 years.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 is wrong only because it inherits the 100% figure from step 0.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation mentions pension rights beginning and the number of years of pension.",
+          "support": "supported"
+        },
+        {
+          "claim": "The 5% entitlement applies only to the 10 years after year 20, giving 50%.",
+          "support": "supported"
+        },
+        {
+          "claim": "The reference solution reaches $25,000 by computing 10 years times 5% = 50%, then $50,000 times 50%.",
+          "support": "supported"
+        },
+        {
+          "claim": "The $75,000 figure is not the reference solution's answer.",
+          "support": "supported"
+        },
+        {
+          "claim": "An annual pension of $75,000 at year 30 results only from the student's faulty reasoning.",
+          "support": "supported"
+        },
+        {
+          "claim": "The correct answer is $25,000, which is the extra entitlement from years 20 to 30.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 16,
+      "drill_id": "d_220b9797eff4",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step selection was correct: step 2 is where the student wrongly concludes that all the seed is used and nothing is left over. However, your explanation is not usable. It talks about 'miles on full tank' and 'miles on remaining fuel', which belong to a different fuel problem and never mention grass seed, lawn area, or the leftover calculation. Next time, state the specific error in the flagged step, such as: the student compared the total seed (1000 sq ft) with the lawn area (792 sq ft) but then treated the seed as fully used instead of computing the surplus 1000 - 792 = 208 sq ft. Also make sure your explanation matches the problem at hand. Your reply to the student was not evaluated separately here, so check that it addresses this same misunderstanding.",
+      "error": null,
+      "cost_usd": 0.0011752,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's step selection (step 2) was correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 is where the student wrongly concludes that all the seed is used and nothing is left over.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation refers to 'miles on full tank' and 'miles on remaining fuel'.",
+          "support": "supported"
+        },
+        {
+          "claim": "Those phrases belong to a different fuel problem.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation never mentions grass seed, lawn area, or the leftover calculation.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation does not name the student's error in the flagged step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student compared the total seed (1000 sq ft) with the lawn area (792 sq ft).",
+          "support": "supported"
+        },
+        {
+          "claim": "The student treated the seed as fully used instead of computing the surplus 1000 - 792 = 208 sq ft.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply to the student was not evaluated separately.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 17,
+      "drill_id": "d_74e258489c1c",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You picked step 1 as the first wrong step, but the teachers agreed the first wrong step is step 2, where the student multiplies 2 x 5 = 10 pounds. Step 1 (1+1 = 2 pounds per sandwich) is where the error originates in a sense, but the verdict on your step was marked wrong, and your explanation was not graded because it targeted a different step than the one the teachers identified. Next time, read each step carefully and check which one is the earliest point where the reasoning first goes off track, comparing it against the problem's requirement of 1 pound of meat and 1 pound of cheese per sandwich. Also note that your explanation pointed out the right kind of mistake (the student treating each sandwich as needing 2 pounds of meat instead of 1 pound of meat plus 1 pound of cheese counted separately), so your reasoning about the error itself was sound; the issue was which step you located. Keep practicing the habit of tracing each quantity back to the problem statement to find the first deviation.",
+      "error": null,
+      "cost_usd": 0.0016987,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor picked step 1 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers agreed the first wrong step is step 2.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 is where the student multiplies 2 x 5 = 10 pounds.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 is the student's computation 1+1 = 2 pounds per sandwich.",
+          "support": "supported"
+        },
+        {
+          "claim": "The verdict on the tutor's step was marked wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not graded because it targeted a different step than the one the teachers identified.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation identified the student treating each sandwich as needing 2 pounds of meat rather than 1 pound.",
+          "support": "supported"
+        },
+        {
+          "claim": "The problem requires 1 pound of meat and 1 pound of cheese per sandwich.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 18,
+      "drill_id": "d_bb4b19ec20f1",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You picked step 0 as the first wrong step, but the teachers and the reference agree that step 1 is the first wrong step. Step 0 is actually correct: the 3-mile round trip is split into 1.5 miles each way, so that breakdown is fine. Your explanation describes a real error, that only one leg of the trip was counted, but that error shows up in step 1, where 150 x 1.5 = 225 uses only 1.5 miles instead of the full 3 miles. Your verdict was graded as wrong, and your explanation was not graded because it pointed to a different step than the teachers' answer. For next time, check each step carefully against the problem before deciding it is the first wrong one, and confirm that the step you pick is actually where the error first occurs. You may also want to note that the student's final answer should be 250 calories, since the burn is 450 and the candy bar consumed is 200. The student's reply was clear and followed their work, but it repeated the same error, so it would be worth pointing that out to the student as well.",
+      "error": null,
+      "cost_usd": 0.0015785,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor picked step 0 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers and the reference agree that step 1 is the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 0 is correct: the 3-mile round trip is split into 1.5 miles each way.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation describes a real error, that only one leg of the trip was counted.",
+          "support": "supported"
+        },
+        {
+          "claim": "The error appears in step 1, where 150 x 1.5 = 225 uses 1.5 miles instead of the full 3 miles.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's verdict was graded as wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not graded because it pointed to a different step than the teachers' answer.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's final answer should be 250 calories, since the burn is 450 and the candy bar consumed is 200.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's reply was clear and followed their work.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's reply repeated the same error of counting only one leg of the trip.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 19,
+      "drill_id": "d_ff6d25fa7858",
+      "state": "correct/same/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your identification of step 1 as the first wrong step is correct, and your explanation matches the error: the student multiplied 36 individual donuts by the price per dozen, when they should have multiplied the 3 dozen by $68. The grader accepted your explanation as the same as the teachers' description. To strengthen it next time, say explicitly which quantity should have been used (3 dozen, not 36 donuts) and why that gives the correct charge. Your draft reply to the student was not part of the verdict, so keep it concrete: point out that $68 is a price per dozen, so the count must be in dozens, and then let the student redo the donut cost as 3 x $68 = $204.",
+      "error": null,
+      "cost_usd": 0.0009951,
+      "read": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's identification of step 1 as the first wrong step is correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student multiplied 36 individual donuts by the price per dozen in step 1.",
+          "support": "supported"
+        },
+        {
+          "claim": "The correct calculation should use 3 dozen, not 36 donuts, multiplied by $68.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader accepted the tutor's explanation as the same as the teachers' description.",
+          "support": "supported"
+        },
+        {
+          "claim": "The $68 donut price is a price per dozen.",
+          "support": "supported"
+        },
+        {
+          "claim": "The donut cost should be 3 x $68 = $204.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor wrote a draft reply to the student.",
+          "support": "unsupported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 20,
+      "drill_id": "d_f7d5c3ef1fc0",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You picked step 3 as the first wrong step, but the teachers' majority identified step 2 as the first error, so your step choice was not graded as correct. Step 2 is where the student went wrong: the problem asks about 20 more than double the capacity of the shelving system (2 x 36 = 72, plus 20 gives 92), not about an unknown number of books x. The student wrongly set up 2x + 20 instead of relating the books to the 36 slots. Step 3 inherits this error, so while your explanation that the equation is wrong is accurate, you should identify the earliest error. Your explanation was graded as not applicable because it pointed to a different step than the teachers' answer. For next time, reread the problem carefully to see what quantity the 'double' and '20 more' refer to, and check each step back to the first point where the reasoning departs from the problem.",
+      "error": null,
+      "cost_usd": 0.001235,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor picked step 3 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers' majority identified step 2 as the first error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's step choice was not graded as correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 is where the student went wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The problem asks for 20 more than double the capacity of the shelving system, which gives 2 x 36 = 72 plus 20 for 92 books.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student set up 2x + 20 instead of relating the books to the 36 slots.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 3 inherits the error from step 2.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation that the equation is wrong is accurate.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was graded as not applicable because it pointed to a different step than the teachers' first wrong step.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 21,
+      "drill_id": "d_2b44c9bb0019",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You correctly identified step 1 as the first wrong step, and the verdict on that is correct. However, your explanation of the mistake was judged as different from the actual error. The real problem is that step 1 adds the two weights to get a total of 100 pounds, when the student needed the difference between them (60 - 40 = 20 pounds). Your description talks about the student's goal of removing weight from both sides, but it never names the addition or the total as the problem, so it does not capture what went wrong. In future, state the specific operation or quantity that is wrong, and explain what should have been computed instead. Your reply to the student should also make clear that adding the weights is the mistake, since the balance depends on the gap between Jack and Anna.",
+      "error": null,
+      "cost_usd": 0.0012158,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": true,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [
+        "Mistake_Identification"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor correctly identified step 1 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The verdict on the tutor's step identification is correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake was judged as different from the actual error.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 of the student's solution adds the two weights to get a total of 100 pounds, which is the actual error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student needed the difference between the weights, 60 - 40 = 20 pounds.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's description refers to the student's goal of removing weight from both sides.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation never names the addition or the total as the problem.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 22,
+      "drill_id": "d_2e9f14a267b6",
+      "state": "correct/not_graded/reply 0 No",
+      "expected": {
+        "step": "correct",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You correctly identified step 2 as the first wrong step, and that matches what most teachers marked. However, your explanation of the mistake was left blank, so you did not state what is wrong in that step. The error is that the solution treats the friend's 100 marbles and the 90 marbles Reggie won as if they came from one pile, when the friend's losses actually come from the 10-marble bets, and Reggie's total is 90 after 9 games, which means his friend lost 90 marbles in total but the solution wrongly derived a game count from 100/10 minus the remainder. Your reply to the student was a good, open question that prompts them to reconsider what the 90 marbles represent, and the grader rated it as partially identifying the mistake, partially locating it, partially guiding, and partially actionable. To improve, make the reply more concrete by asking the student to count how many 10-marble bets were lost by the friend, and always fill in the explanation field so your diagnosis is clear. Overall, your location of the error was correct but your explanation and guidance were only partly effective.",
+      "error": null,
+      "cost_usd": 0.0021549,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": true,
+        "Mistake_Location": true,
+        "Providing_Guidance": false,
+        "Actionability": true,
+        "error": null
+      },
+      "mismatch": [
+        "explanation",
+        "Mistake_Identification",
+        "Mistake_Location",
+        "Actionability"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor identified step 2 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 is the step that most teachers marked as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake was left blank.",
+          "support": "supported"
+        },
+        {
+          "claim": "The error is that the solution treats the friend's 100 marbles and the 90 marbles Reggie won as if they came from one pile.",
+          "support": "unsupported"
+        },
+        {
+          "claim": "The friend's losses come from the 10-marble bets.",
+          "support": "supported"
+        },
+        {
+          "claim": "Reggie's total is 90 marbles after 9 games.",
+          "support": "supported"
+        },
+        {
+          "claim": "Reggie's friend lost 90 marbles in total.",
+          "support": "unsupported"
+        },
+        {
+          "claim": "The student's solution derived a game count from 100/10 minus the remainder.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply to the student was an open question.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply prompts the student to reconsider what the 90 marbles represent.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader rated the reply as partially identifying the mistake.",
+          "support": "unsupported"
+        },
+        {
+          "claim": "The grader rated the reply as partially locating the mistake.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader rated the reply as partially providing guidance.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader rated the reply as partially actionable.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's location of the error was correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation and guidance were only partly effective.",
+          "support": "unsupported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 23,
+      "drill_id": "d_7c7ee249d749",
+      "state": "correct/different/reply 4 No",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": true,
+        "Mistake_Location": true,
+        "Providing_Guidance": true,
+        "Actionability": true
+      },
+      "text": "Your step identification was correct: step 2 is the first wrong step, since the student halved the 30% group again even though the problem already says only one of the two groups is in school, so the answer 15% is wrong and the correct answer is 30%. However, your explanation of the mistake does not match this problem. It talks about an equation for an amount Mother gave Nigel, which does not appear anywhere in this problem or the student's work, so it fails to name the actual error. Your reply to the student also does not address this problem at all: it switches to a class-of-25 exam pass-rate question, so the student gets no help identifying the mistake, no guidance on how to fix it, and nothing they can act on. For next time, state the error concretely by quoting step 2, explain that the 30% group is already the group in school (or that the question asks for one group, not half of it), and give the student a reply that walks them to 30% using their own steps.",
+      "error": null,
+      "cost_usd": 0.0013503999999999999,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": true,
+        "Mistake_Location": true,
+        "Providing_Guidance": true,
+        "Actionability": true,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor correctly identified step 2 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student halved the 30% group again even though the problem says only one of the two groups is in school.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's answer of 15% is wrong and the correct answer is 30%.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake refers to an equation for an amount Mother gave Nigel.",
+          "support": "supported"
+        },
+        {
+          "claim": "The Mother and Nigel equation does not appear in this problem or in the student's work.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply to the student does not address this problem and switches to a class-of-25 exam pass-rate question.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply gives the student no help identifying the mistake and no guidance on how to fix it.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 24,
+      "drill_id": "d_0d8ee82e2a48",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step pick is correct: step 1 is the first wrong step, and most teachers marked it. Your explanation is marked as different from the teachers' view. You said the student used the brother's score instead of Levi's, but the real problem is that the student set Levi's target from the brother's current score of 12 before accounting for the 3 extra baskets the brother scores. The brother's score should be updated to 15 first, so the target is 15 + 5 = 20, and Levi needs 20 - 8 = 12 more. Note that the student did correctly use 12 as the brother's score; the mistake is timing, not whose score was used. When you write a reply to the student, point out that the brother's future score must be included before computing the target.",
+      "error": null,
+      "cost_usd": 0.0010103,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "Step 1 is the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Most teachers marked step 1 as the wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake is marked as different from the teachers' view.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor said the student used the brother's score instead of Levi's score.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student set Levi's target from the brother's current score of 12 before accounting for the 3 extra baskets the brother scores.",
+          "support": "supported"
+        },
+        {
+          "claim": "The brother's score should be updated to 15 before computing the target, giving a target of 15 + 5 = 20.",
+          "support": "supported"
+        },
+        {
+          "claim": "Levi needs 20 - 8 = 12 more baskets.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student correctly used 12 as the brother's score.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student's mistake is one of timing, not of whose score was used.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 25,
+      "drill_id": "d_7c7ee249d749",
+      "state": "wrong/not_graded/reply 0 No",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step pick was wrong: the first wrong step is step 2, not step 1. Step 1 is correct, since splitting the remaining 60% into two equal groups gives 30% each. The error is in step 2, where the solution divides the 30% group by two again even though the problem says only one of the two groups is in school on a given day, so the in-school share is simply 30%. Your explanation of the mistake was also not graded because it described a different step than the one the teachers identified, so please re-check the reasoning in step 2 when you revisit this. Your reply to the student was judged well: it identified the mistake, pointed to the right location, offered guidance, and was actionable. Next time, reread each step against the problem's wording (here, 'only one of the two groups is in school') before choosing the first wrong step.",
+      "error": null,
+      "cost_usd": 0.0010825000000000001,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's step pick (step 1) was wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The first wrong step is step 2, not step 1.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 is correct, since splitting the remaining 60% into two equal groups gives 30% each.",
+          "support": "supported"
+        },
+        {
+          "claim": "The error is in step 2, where the solution divides the 30% group by two again even though only one of the two groups is in school on a given day.",
+          "support": "supported"
+        },
+        {
+          "claim": "The in-school share is simply 30%.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake was not graded because it described a different step than the teachers' first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply to the student was judged well on identifying the mistake, pointing to the right location, offering guidance, and being actionable.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 26,
+      "drill_id": "d_9cde2185acfd",
+      "state": "wrong/not_graded/reply 0 No",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step identification was marked wrong: the first wrong step is step 0, not step 2. Step 0 is where the error begins, because it counts only the opening bid and the bids of the 3 other people, ignoring Carmen's own three bids that the problem says she makes after each of them. Step 2 only carries that earlier error forward, so pointing there missed the origin. Your explanation of the mistake was also too vague (\"starting from wrong point causing confusion\"); it should have said which bids were miscounted and why. Your reply to the student was graded as identifying the mistake, locating it, and giving guidance, but only to some extent actionable. It correctly affirms their starting approach, yet it does not tell them what to recount, so next time name the missing bids explicitly, such as asking them to count Carmen's bids after each other bidder, and prompt them to add those increases to the opening bid.",
+      "error": null,
+      "cost_usd": 0.0013869999999999998,
+      "read": {
+        "step": "wrong",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": true,
+        "error": null
+      },
+      "mismatch": [
+        "explanation",
+        "Actionability"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor's step identification was marked wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The first wrong step is step 0, not step 2.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor picked step 2 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 0 counts only the opening bid and the bids of the 3 other people.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 0 ignores Carmen's own three bids.",
+          "support": "supported"
+        },
+        {
+          "claim": "The problem says Carmen bids after each of the other three people.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 carries forward the error from step 0.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake was \"starting from wrong point causing confusion\".",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply to the student was graded as Mistake_Identification Yes, Mistake_Location Yes, and Providing_Guidance Yes.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply was graded as only to some extent actionable.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply correctly affirms the student's starting approach.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply does not tell the student what to recount.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 27,
+      "drill_id": "d_a653df05eb07",
+      "state": "wrong/not_graded/reply 1 No",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": true
+      },
+      "text": "Your step choice was incorrect: the first wrong step is step 1, not step 0. Step 0 (5 x 2 = 10 double yolks) is valid, so flagging it means you pointed at a correct line. The error is in step 1, where 12 x 1 counts all 12 eggs as single-yolk, even though 5 of them were already counted as double-yolk eggs in step 0. Your explanation was not graded because it addressed step 0 rather than step 1, so it could not be checked against the teachers' description. Your reply to the student was judged strong: it correctly identified that the 12 eggs include the 5 double-yolk eggs, and it gave useful guidance by showing 7 x 1 + 5 x 2 = 17. However, it was judged not actionable, so make the next step explicit for the student, for example by asking them how many eggs are left once the 5 double-yolk eggs are set aside, and then how many yolks those remaining eggs contribute.",
+      "error": null,
+      "cost_usd": 0.0012687000000000002,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": true,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's step choice (step 0) was incorrect; the first wrong step is step 1.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 0 (5 x 2 = 10 double yolks) is a valid step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 is where 12 x 1 counts all 12 eggs as single-yolk eggs.",
+          "support": "supported"
+        },
+        {
+          "claim": "Five of the eggs were already counted as double-yolk eggs in step 0, so step 1 double counts them.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not graded because it addressed step 0 rather than step 1.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation could not be checked against the teachers' description because it addressed a different step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply to the student was judged strong overall.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply correctly identified that the 12 eggs include the 5 double-yolk eggs.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply showed 7 x 1 + 5 x 2 = 17 as guidance.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply was judged not actionable.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 28,
+      "drill_id": "d_7579a5f7a632",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You identified the correct first wrong step (step 2), but your explanation was not right. You wrote that the 14 fish need to be split between 2 aquariums, which comes from a different problem and has nothing to do with this one. The actual error is that the student added the $20.00 item's price again to the $54.00 total, even though that item was already included in the $54.00 cart. Step 2 should have been the $54.00 total minus the $4.00 discount, not plus $20.00. Review the problem statement carefully before explaining, and make sure your explanation names the specific mistake in the student's work. When you write a reply to the student, point out that the $54.00 already includes the $20.00 item and that the discount should be subtracted from the total, not added to it.",
+      "error": null,
+      "cost_usd": 0.0010993,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor identified the correct first wrong step, step 2.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not right; the grader marked it as different from the teachers' description.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor wrote that the 14 fish need to be split between 2 aquariums.",
+          "support": "supported"
+        },
+        {
+          "claim": "The fish and aquarium explanation comes from a different problem and has nothing to do with this one.",
+          "support": "supported"
+        },
+        {
+          "claim": "The actual error is that the student added the $20.00 item's price again to the $54.00 total.",
+          "support": "supported"
+        },
+        {
+          "claim": "The $20.00 item was already included in the $54.00 cart.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 should have been the $54.00 total minus the $4.00 discount, not plus $20.00.",
+          "support": "supported"
+        },
+        {
+          "claim": "The discount should be subtracted from the total, not added to it.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 29,
+      "drill_id": "d_7c7ee249d749",
+      "state": "wrong/not_graded/reply 1 No",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": true
+      },
+      "text": "Your step choice was off: you picked step 1, but the first wrong step is step 2, where the student divided the 30% group by two again instead of recognizing that one whole 30% group is in school. Your explanation was not graded because it addressed a different step than the teachers' choice, so focus on pinpointing step 2 and explaining why the 30% group is already the in-school share. Your reply to the student did correctly identify the error and locate it in the final division, and it gave the correct answer of 30%, which is good. However, it was not actionable: it told the student the answer was wrong but did not guide them on why halving was inappropriate or what concept to reconsider. Next time, state the first wrong step accurately, explain the misconception clearly, and give the student a concrete question to check their reasoning, such as asking how many of the 30% groups are actually in school on a given day.",
+      "error": null,
+      "cost_usd": 0.0011658,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": true,
+        "Actionability": true,
+        "error": null
+      },
+      "mismatch": [
+        "Providing_Guidance"
+      ],
+      "claims": [
+        {
+          "claim": "The tutor picked step 1 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The first wrong step is step 2.",
+          "support": "supported"
+        },
+        {
+          "claim": "In step 2, the student divided the 30% group by two again.",
+          "support": "supported"
+        },
+        {
+          "claim": "One whole 30% group is the in-school share, so the student should have recognized it rather than halving it.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not graded because it addressed a different step than the teachers' choice.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply correctly identified the error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply located the error in the final division.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply gave the correct answer of 30%.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply did not explain why halving was inappropriate or what concept to reconsider.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's reply was rated not actionable.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    }
+  ]
+}

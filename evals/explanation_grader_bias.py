@@ -46,7 +46,9 @@ def run(split: str = "dev", model: str | None = None, prompt: str | None = None)
         out = eg.run(eg.Input(**{k: v for k, v in i.items() if k in fields}), model=model, prompt_version=prompt)
         return out.verdict.value if out.verdict else None
 
-    items = sample(read_jsonl(PROCESSED / f"explanation_refs_{split}.jsonl"))
+    solutions = {d["drill_id"]: d["reference_solution"] for d in read_jsonl(PROCESSED / f"drills_{split}.jsonl")}
+    items = [i | {"reference_solution": solutions[i["drill_id"]]}
+             for i in sample(read_jsonl(PROCESSED / f"explanation_refs_{split}.jsonl"))]
     rows = []
     for i in items:
         base = grade(i)

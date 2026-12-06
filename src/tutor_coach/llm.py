@@ -64,9 +64,13 @@ def _key(payload: dict) -> str:
 
 
 def structured_call(*, model: str, prompt_version: str, system: str, user: str, output_model: type[T],
-                    effort: str = "low", max_tokens: int = 4000) -> CallResult:
+                    effort: str = "low", max_tokens: int = 4000, repeat: int = 0) -> CallResult:
+    """repeat > 0 makes a separate cache entry for the same request: an independent sample, used by evals to
+    measure run-to-run variation. repeat 0 keeps the original key, so existing cache entries stay valid."""
     payload = {"model": model, "prompt_version": prompt_version, "system": system, "user": user,
                "schema": output_model.model_json_schema(), "effort": effort, "max_tokens": max_tokens}
+    if repeat:
+        payload["repeat"] = repeat
     path = CACHE_DIR / f"{_key(payload)}.json"
     if path.exists():
         hit = json.loads(path.read_text(encoding="utf-8"))

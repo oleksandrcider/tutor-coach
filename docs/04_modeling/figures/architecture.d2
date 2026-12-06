@@ -15,6 +15,7 @@ pick: "Pick ~20 drills" {class: code}
 tutor: "Novice tutor" {class: person}
 step: "Grade the step" {class: code}
 explain: "Grade the\nexplanation" {class: llm}
+reply: "Rate the reply" {class: llm}
 feedback: "Feedback" {class: code}
 profile: "Weakness\nprofile" {class: code}
 expert: "Expert tutor" {class: person}
@@ -24,6 +25,8 @@ pick -> tutor: "drills"
 tutor -> step: "answers"
 step -> explain
 explain -> feedback
+tutor -> reply: "reply"
+reply -> feedback: "ratings"
 feedback -> tutor: {style.stroke-dash: 4}
 feedback -> profile
 profile -> expert: "where to focus"

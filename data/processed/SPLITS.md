@@ -10,7 +10,10 @@ drills (strict majority step): 162; with a description: 147
 MRBench v3 dev dialogs: 300; MathDial: 224
 MRBench items sharing a problem with a drill: 87
 dropped (majority teachers say no error, Q9): 2 ['d_757cf547cf75', 'd_baaa59dec4ad']; drills kept: 160
+fewshot: reply refs {'stepverify': 3, 'mrbench_v1v2': 12, None: 4}, 8 linked to a drill; 0 assessments of 20 (0 per replier)
 fewshot: 13 drills {'late': 3, 'middle': 7, 'first': 3}, 19 reply items (152 labelled replies), explanation refs {'heldout': 29, 'otherdrill': 13}
+dev: reply refs {'stepverify': 14, 'mrbench_v1v2': 69, None: 23}, 43 linked to a drill; 40 assessments of 20 (5 per replier)
 dev: 73 drills {'middle': 40, 'late': 16, 'first': 17}, 106 reply items (848 labelled replies), explanation refs {'heldout': 109, 'otherdrill': 66}
+test: reply refs {'mrbench_v1v2': 64, 'stepverify': 14, None: 21}, 33 linked to a drill; 32 assessments of 20 (4 per replier)
 test: 74 drills {'middle': 40, 'first': 16, 'late': 18}, 99 reply items (792 labelled replies), explanation refs {'otherdrill': 66, 'heldout': 116}
 ```

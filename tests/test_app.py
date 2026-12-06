@@ -14,9 +14,11 @@ from tutor_coach.app.service import Assessments, FlowError, load_pool
 from tutor_coach.app.store import Store
 from tutor_coach.app.web import create_app
 from tutor_coach.components import explanation_grader as eg
-from tutor_coach.taxonomy import ExplanationVerdict
+from tutor_coach.components import reply_scorer as rs
+from tutor_coach.taxonomy import REPLY_DIMENSIONS, ExplanationVerdict, ReplyLabel
 
 RATIONALE = "RATIONALE-FOR-EXPERT-ONLY"
+REPLY_RATIONALE = "REPLY-RATIONALE-FOR-EXPERT-ONLY"
 POSITIONS = ["first", "middle", "late"]
 
 
@@ -43,7 +45,15 @@ def grader(monkeypatch):
             return eg.Output(item_id=inp.item_id, verdict=verdict, rationale=RATIONALE, model="m",
                              prompt_version="explanation_grader/test")
 
+    def fake_reply(inp, model=None, prompt_version=None, effort=None, repeat=0):
+        """Reply scorer stub: every dimension "No" when the reply says 'answer is', else "Yes"."""
+        label = ReplyLabel.No if "answer is" in inp.reply else ReplyLabel.Yes
+        with tracing.span("reply_scorer", inp.item_id, model="m"):
+            return rs.Output(item_id=inp.item_id, labels=dict.fromkeys(REPLY_DIMENSIONS, label),
+                             rationale=REPLY_RATIONALE, model="m", prompt_version="reply_scorer/test")
+
     monkeypatch.setattr(eg, "run", fake)
+    monkeypatch.setattr(rs, "run", fake_reply)
     return calls
 
 
@@ -72,7 +82,7 @@ def test_store_round_trip(tmp_path):
     s.save_drill(aid, "d_1", 0, 1, "expl", "reply", result)
     row = s.drills(aid)["d_1"]
     assert (row["step"], row["explanation"], row["reply"], row["result"]) == (1, "expl", "reply", result)
-    assert row["reply_score"] is None                  # filled in slice S2
+    assert row["reply_score"] is None                  # no reply scorer output in this result
     with pytest.raises(sqlite3.IntegrityError):
         s.save_drill(aid, "d_1", 0, 2, "again", "again", result)
     s.finish(aid, {"top_weakness": "none"})
@@ -173,6 +183,20 @@ def test_expert_sees_tutors_profile_and_rationale(client):
     r = client.get("/expert/a/1/d/3")
     assert RATIONALE in r.text and "b should be 3" in r.text and "What is 1 + 2?" in r.text
     assert "Tutor&#39;s pick" in r.text and "Your pick" not in r.text
+
+
+def test_reply_ratings_shown_and_feed_the_profile(client):
+    client.post("/start", data={"name": "Olena K", "length": 5})
+    r = answer(client, 1, 0, reply="The answer is 6.")       # stub: every dimension "No"
+    assert "4 of 4 rated No" in r.text and "Mistake Location:</b> No" in r.text and REPLY_RATIONALE not in r.text
+    for pos in range(1, 5):
+        answer(client, 1, pos, reply="The answer is 6." if pos < 3 else "What is 1 + 2?")
+    r = client.get("/a/1", follow_redirects=True)
+    assert "Not actionable" in r.text
+    r = client.get("/expert/a/1/d/0")
+    assert REPLY_RATIONALE in r.text and "reply_scorer/test" in r.text
+    r = client.get("/expert/a/1/d/4")
+    assert "No reply weakness" in r.text
 
 
 def test_grader_failure_keeps_the_answer_unsaved(client, monkeypatch):

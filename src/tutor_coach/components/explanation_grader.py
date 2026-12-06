@@ -4,6 +4,8 @@ An LLM is needed because the comparison is about meaning: teachers and tutors de
 different words ("Not every class is three hours long" vs "length of third class").
 Verdicts come from data/taxonomy.yaml (explanation_verdict). Output is validated against the contract; on
 invalid output the call is retried once, then an explicit error is returned (verdict None), never a guess.
+The reference solution is sent only when the prompt version asks for it (its text says "reference solution",
+from v6), so earlier versions keep their exact inputs and cache entries.
 """
 
 from __future__ import annotations
@@ -26,6 +28,7 @@ class Input(BaseModel):
     accepted_step: int = Field(description="the teachers' majority first wrong step (the step being explained)")
     explanation: str = Field(description="the tutor's explanation of what is wrong in that step")
     references: list[str] = Field(min_length=1, description="the teachers' descriptions of the mistake")
+    reference_solution: str | None = Field(default=None, description="a correct solution (used from prompt v6)")
 
 
 class Output(BaseModel):
@@ -39,22 +42,35 @@ class Output(BaseModel):
     cached: bool = False
 
 
-def message(inp: Input) -> str:
+def uses_reference(system: str) -> bool:
+    return "reference solution" in system.lower()
+
+
+def message(inp: Input, with_reference: bool = False) -> str:
     steps = "\n".join(f"Step {i}: {s}" for i, s in enumerate(inp.steps))
     refs = "\n".join(f"- {r}" for r in inp.references)
+    reference = f"Reference solution:\n{inp.reference_solution}\n\n" if with_reference else ""
     return (f"Problem:\n{inp.problem}\n\nStudent's solution:\n{steps}\n\nThe first wrong step: Step "
-            f"{inp.accepted_step}\n\nTeachers' descriptions of the mistake:\n{refs}\n\n"
+            f"{inp.accepted_step}\n\n{reference}Teachers' descriptions of the mistake:\n{refs}\n\n"
             f"Tutor's explanation:\n{inp.explanation}")
 
 
-def run(inp: Input, model: str | None = None, prompt_version: str | None = None) -> Output:
+def run(inp: Input, model: str | None = None, prompt_version: str | None = None, effort: str | None = None) -> Output:
     model = model or model_for("explanation_grader")
     prompt_version = prompt_version or CONFIG["prompts"]["explanation_grader"]
+    effort = effort or CONFIG.get("effort", {}).get("explanation_grader", "low")
     system = load_prompt(prompt_version).replace("{labels}", ", ".join(LABELS))
-    with span("explanation_grader", inp.item_id, model=model, prompt_version=prompt_version) as rec:
+    with_reference = uses_reference(system)
+    with span("explanation_grader", inp.item_id, model=model, prompt_version=prompt_version, effort=effort) as rec:
+        if with_reference and not inp.reference_solution:
+            err = f"{prompt_version} needs a reference solution"
+            rec.update(status="error", error=err)
+            return Output(item_id=inp.item_id, verdict=None, rationale="", error=err, model=model,
+                          prompt_version=prompt_version)
         try:
-            res = structured_call(model=model, prompt_version=prompt_version, system=system, user=message(inp),
-                                  output_model=Judgement, effort="low", max_tokens=2000)
+            res = structured_call(model=model, prompt_version=prompt_version, system=system,
+                                  user=message(inp, with_reference),
+                                  output_model=Judgement, effort=effort, max_tokens=8000 if effort != "low" else 2000)
         except LLMError as e:
             rec.update(status="error", error=str(e))
             return Output(item_id=inp.item_id, verdict=None, rationale="", error=str(e), model=model,

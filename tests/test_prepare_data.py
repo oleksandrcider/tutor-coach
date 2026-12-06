@@ -82,3 +82,34 @@ def test_explanation_refs_come_from_the_same_split_and_annotations(data):
 def test_test_split_is_frozen(data):
     verify_test_hash()   # raises SystemExit if a test file changed
 
+
+
+def test_reply_refs_cover_every_item_and_link_within_the_split(data):
+    for s in SPLITS:
+        refs = load(f"reply_refs_{s}.jsonl")
+        assert [r["item_id"] for r in refs] == [x["item_id"] for x in data[s]["replies"]]
+        drills = {d["drill_id"]: d for d in data[s]["drills"]}
+        for r in refs:
+            assert (r["reference_solution"] is None) == (r["reference_source"] is None)
+            if r["drill_id"]:
+                assert drills[r["drill_id"]]["group_id"] == r["group_id"]   # same problem, same split
+            if r["reference_source"] == "stepverify":
+                assert r["drill_id"] and r["reference_solution"] == drills[r["drill_id"]]["reference_solution"]
+
+
+def test_profile_assessments_are_disjoint_and_shared_by_all_repliers(data):
+    for s in SPLITS:
+        rows = load(f"profile_assessments_{s}.jsonl")
+        items = {x["item_id"] for x in data[s]["replies"]}
+        tutors = {r["tutor"] for x in data[s]["replies"] for r in x["responses"]}
+        by_tutor: dict[str, list[list[str]]] = {}
+        for a in rows:
+            assert len(a["item_ids"]) == 20 and set(a["item_ids"]) <= items
+            by_tutor.setdefault(a["tutor"], []).append(a["item_ids"])
+        if not rows:
+            continue
+        assert set(by_tutor) == tutors
+        chunks = next(iter(by_tutor.values()))
+        assert all(c == chunks for c in by_tutor.values())                   # same assessments for every replier
+        flat = [i for c in chunks for i in c]
+        assert len(flat) == len(set(flat)) == 20 * (len(items) // 20)         # disjoint, remainder left out

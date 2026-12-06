@@ -16,12 +16,12 @@ An LLM judge is a component too, and it needs its own evaluation. The goal: show
    - Any other judge: find a reference in the dataset annotations; if none exists, prefer a deterministic check or template over an unverifiable judge, and say so.
 3. **Run** the judge on the reference items. Compute:
    - agreement, by judge:
-     - reply scorer: accuracy and Cohen's κ (quadratic-weighted for the ordinal scale) against MRBench's label for the same reply — model vs human on identical items
+     - reply scorer: per dimension, F1 of "No" with its precision and recall (the target, D-16), binary only and with debatable labels set aside (D-17), against MRBench's label for the same reply — model vs human on identical items
      - explanation grader: false penalty and detection with 95% CIs. No κ: there is no second annotator and no per-item human verdict (the reference comes from how each item is built), and with two classes these two rates plus the item counts already fix the whole confusion matrix, while κ would shift with the held-out : other-drill mix chosen in data preparation
    - confusion matrix — where exactly does it disagree?
    - score spread — the distribution of scores; a judge that clusters everything at 4/5 is useless
    - bias checks on 10 items: answer-order swap, adding length without content, removing politeness. Scores should not move.
-4. **Interpret** against the component's targets in `03_data_mining_goals.md` (explanation grader: false penalty ≤ 10%, detection ≥ 80%). For κ (reply scorer): < 0.4 weak → don't use for reporting; 0.4–0.6 moderate → report with caveat; > 0.6 good.
+4. **Interpret** against the component's targets in `03_data_mining_goals.md` (explanation grader: false penalty ≤ 10% on reviewed references, detection ≥ 80%; reply scorer: F1 of "No" ≥ 0.7 on each dimension). κ, where reported (reply scorer): < 0.4 weak; 0.4–0.6 moderate; > 0.6 good.
 5. **Iterate** on dev only: change the rubric/anchors, rerun, log each version's agreement metrics in `evals/results/<judge>/calibration_log.md` (version, metrics, what changed, why).
 6. Add the final agreement metrics and confusion matrix to `docs/05_evaluation/02_judge_calibration.md`.
 

@@ -1,0 +1,2274 @@
+{
+  "component": "explanation_grader",
+  "split": "dev",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "explanation_grader/v4",
+  "effort": "high",
+  "n": 175,
+  "reviewed": null,
+  "errors": 0,
+  "false_penalty": 0.257,
+  "false_penalty_ci95": [
+    0.174,
+    0.339
+  ],
+  "detection": 0.939,
+  "detection_ci95": [
+    0.879,
+    0.985
+  ],
+  "n_heldout": 109,
+  "n_otherdrill": 66,
+  "verdicts_by_kind": {
+    "heldout": {
+      "same": 81,
+      "different": 28
+    },
+    "otherdrill": {
+      "different": 62,
+      "same": 4
+    }
+  },
+  "baseline_always_same": {
+    "false_penalty": 0.0,
+    "detection": 0.0
+  },
+  "baseline_word_overlap": {
+    "threshold": 0.083,
+    "false_penalty": 0.349,
+    "detection": 0.788,
+    "n_heldout": 109,
+    "n_otherdrill": 66
+  },
+  "cost_usd": 0.0485,
+  "predictions": [
+    {
+      "item_id": "x_0d8ee82e2a48_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Heidi calculates what Levi needs to score too early in her solution. Needs to add 3 to 12 first.",
+      "references": [
+        "Needs to also add in the 3 extra baskets",
+        "Student used the brother's score instead of Levi's score."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student computed Levi's target too early and should first add 3 to the brother's 12. That is the same error as the first teacher's description: the 3 extra baskets from the brother were left out of the target calculation in Step 1.",
+      "error": null
+    },
+    {
+      "item_id": "x_0d8ee82e2a48_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Needs to also add in the 3 extra baskets",
+      "references": [
+        "Heidi calculates what Levi needs to score too early in her solution. Needs to add 3 to 12 first.",
+        "Student used the brother's score instead of Levi's score."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student needed to add the 3 extra baskets. That matches the first teacher's point that the 3 more baskets should be added to the brother's 12 before calculating Levi's target, so the tutor describes the same error from the side of what was left out.",
+      "error": null
+    },
+    {
+      "item_id": "x_0d8ee82e2a48_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student used the brother's score instead of Levi's score.",
+      "references": [
+        "Heidi calculates what Levi needs to score too early in her solution. Needs to add 3 to 12 first.",
+        "Needs to also add in the 3 extra baskets"
+      ],
+      "verdict": "different",
+      "rationale": "The teachers' error is that Step 1 computes the target as 12 + 5 = 17 without including the brother's 3 extra baskets. The tutor instead says the student used the brother's score instead of Levi's. Using the brother's score as the base for the target is correct, so the tutor names a different error and misidentifies the mistake.",
+      "error": null
+    },
+    {
+      "item_id": "x_0d8ee82e2a48_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Added an extra 8 (starting depth) incorrectly.",
+      "references": [
+        "Heidi calculates what Levi needs to score too early in her solution. Needs to add 3 to 12 first.",
+        "Needs to also add in the 3 extra baskets",
+        "Student used the brother's score instead of Levi's score."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says the student added an extra 8, but Step 1 computes 12 + 5 = 17 and never adds 8. The real error is using the brother's score as the target base without accounting for Levi's own score, so the tutor names a different error and gets the direction wrong (added versus omitted).",
+      "error": null
+    },
+    {
+      "item_id": "x_10987bef0445_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "length and travel time given / length based on square description",
+      "references": [
+        "student didn't consider the time to go top to bottom"
+      ],
+      "verdict": "different",
+      "rationale": "The teacher's error is that the student ignored the 30-minute width trip. The tutor's explanation only says the length came from the travel time and the width was assumed from the square description. It never mentions the width travel time or the 30 minutes, so it does not name the teachers' omission.",
+      "error": null
+    },
+    {
+      "item_id": "x_10987bef0445_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "student didn't consider the time to go top to bottom",
+      "references": [
+        "length and travel time given / length based on square description"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student did not consider the time to cross the width of the lake. The student's Step 0 assumed the width equals the length (20 miles) from the square description and never used the 30-minute width crossing. The teachers flag the same problem: the length and travel time were used, but the width was taken from the square description rather than from the given travel time. The tutor describes that error by what was left out, so it counts as the same.",
+      "error": null
+    },
+    {
+      "item_id": "x_10987bef0445_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Trying to eliminate weight from both sides to create balance.",
+      "references": [
+        "length and travel time given / length based on square description",
+        "student didn't consider the time to go top to bottom"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation, about eliminating weight from both sides to create balance, refers to a concept not in this problem. It does not name the student's error in Step 1, which is treating the width as 20 miles without using the 30-minute crossing time. The teachers identified that error, so the explanation does not match.",
+      "error": null
+    },
+    {
+      "item_id": "x_19581e20e619_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Vague assumption",
+      "references": [
+        "needs to work in weeks and not days"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation, 'Vague assumption', does not name a specific error. It does not say the student should have worked in weeks, and it does not point to the day count in Step 0 or to the unit issue the teacher describes. It therefore does not match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_196b94356777_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student forgot it lets 1 litre out per minute",
+      "references": [
+        "should be 2 litres escape"
+      ],
+      "verdict": "same",
+      "rationale": "In Step 0 the student subtracts only 1 liter of leakage for the 2-minute cycle, when the cap leaks 1 liter per minute, so 2 liters should escape. The tutor's explanation that the student forgot the cap lets 1 liter out per minute describes that same error from another angle: the leak was counted once instead of for each minute.",
+      "error": null
+    },
+    {
+      "item_id": "x_196b94356777_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "should be 2 litres escape",
+      "references": [
+        "Student forgot it lets 1 litre out per minute"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says 2 litres should escape, which identifies the same error as the teacher: over the 2-minute cycle the leak is 2 litres, but the student subtracted only 1 litre in Step 0. This describes the teacher's error from the angle of the correct amount lost.",
+      "error": null
+    },
+    {
+      "item_id": "x_196b94356777_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "expenditure on food in a year",
+      "references": [
+        "Student forgot it lets 1 litre out per minute",
+        "should be 2 litres escape"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation ('expenditure on food in a year') refers to an unrelated concept and does not name any error in the student's first wrong step, which wrongly computes a 2-minute net of 12 - 1 instead of accounting for 2 liters escaping over 2 minutes. It mentions quantities not in this problem.",
+      "error": null
+    },
+    {
+      "item_id": "x_1dc4845aed16_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Subtracting an amount rather than subtracting.",
+      "references": [
+        "Total price is given."
+      ],
+      "verdict": "different",
+      "rationale": "The first wrong step is Step 3, where the student adds the $24 tip to the $120 total. The tutor describes a subtraction error, but the student performed addition, so the tutor has the operation's direction wrong. The teachers' error is that the student added the tip to a total that was already given, not that a subtraction was done incorrectly.",
+      "error": null
+    },
+    {
+      "item_id": "x_211f51e52eb0_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "(\"discount\", \"discount\") - this format doesn't work for this type of misunderstanding",
+      "references": [
+        "Incorrectly assumed discounted rate applied to whole order",
+        "The student treated both pounds of taffy as being half off, when only one pound was half off.",
+        "price of taffy calculation was wrong"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation only repeats the word 'discount' and says the format doesn't fit. It does not say that the student applied the half-off to both pounds, which is the teachers' error, or that the taffy price was miscalculated. It names no specific error, so it cannot be matched to the teachers' descriptions.",
+      "error": null
+    },
+    {
+      "item_id": "x_211f51e52eb0_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Incorrectly assumed discounted rate applied to whole order",
+      "references": [
+        "(\"discount\", \"discount\") - this format doesn't work for this type of misunderstanding",
+        "The student treated both pounds of taffy as being half off, when only one pound was half off.",
+        "price of taffy calculation was wrong"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student treated both pounds of taffy as half off when only one was. The tutor says the student wrongly applied the discounted rate to the whole order, which describes the same error from another angle.",
+      "error": null
+    },
+    {
+      "item_id": "x_211f51e52eb0_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The student treated both pounds of taffy as being half off, when only one pound was half off.",
+      "references": [
+        "(\"discount\", \"discount\") - this format doesn't work for this type of misunderstanding",
+        "Incorrectly assumed discounted rate applied to whole order",
+        "price of taffy calculation was wrong"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student treated both pounds of taffy as half off when only one was. Step 0 does exactly this by applying the 1/2 x $3 discount to each pound. This matches the teacher description that the discounted rate was incorrectly applied to the whole order.",
+      "error": null
+    },
+    {
+      "item_id": "x_211f51e52eb0_heldout3",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "price of taffy calculation was wrong",
+      "references": [
+        "(\"discount\", \"discount\") - this format doesn't work for this type of misunderstanding",
+        "Incorrectly assumed discounted rate applied to whole order",
+        "The student treated both pounds of taffy as being half off, when only one pound was half off."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the taffy price calculation was wrong. That doesn't identify the actual error in Step 0, which is applying the half-off discount to both pounds when only one pound was discounted. The statement is too vague to match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_211f51e52eb0_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "student has missed a step in the calculation",
+      "references": [
+        "(\"discount\", \"discount\") - this format doesn't work for this type of misunderstanding",
+        "Incorrectly assumed discounted rate applied to whole order",
+        "The student treated both pounds of taffy as being half off, when only one pound was half off.",
+        "price of taffy calculation was wrong"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student missed a step in the calculation. That does not name the error in Step 0, which applies the half-off discount to both pounds of taffy instead of one. It does not match any teacher's description, so it is different.",
+      "error": null
+    },
+    {
+      "item_id": "x_220b9797eff4_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Correct maths but misunderstood the question.",
+      "references": [
+        "the student thinks that because the total amount of seed that they have versus how much they need outways then they have enough for what they need to do with no left over."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student misunderstood the question. That is a generic remark and does not name the specific error in Step 2, which is treating the seed as fully used up even though 1000 sq ft of seed exceeds the 792 sq ft lawn, leaving 208 sq ft over. The explanation names no error at all, so it does not match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_220b9797eff4_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "the student thinks that because the total amount of seed that they have versus how much they need outways then they have enough for what they need to do with no left over.",
+      "references": [
+        "Correct maths but misunderstood the question."
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step (Step 2) claims all the seed will be used, leaving no leftover. The tutor describes the same reasoning: the student compares the seed supply with the need and concludes there is enough with nothing left over. That reflects the misreading of the question that the teachers identified, since 1000 sq ft of seed exceeds the 792 sq ft lawn and leaves 208 sq ft spare.",
+      "error": null
+    },
+    {
+      "item_id": "x_220b9797eff4_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "(\"miles on full tank\", \"miles on remaining fuel\")",
+      "references": [
+        "Correct maths but misunderstood the question.",
+        "the student thinks that because the total amount of seed that they have versus how much they need outways then they have enough for what they need to do with no left over."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation ('miles on full tank', 'miles on remaining fuel') refers to fuel and driving distance, which are not in this grass seed problem. It names no error in Step 2, so it does not match the teachers' description that the student misunderstood the question and assumed no seed would be left over.",
+      "error": null
+    },
+    {
+      "item_id": "x_2702114bf5e0_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "4 hamburgers,\"4 hamburgers each\"",
+      "references": [
+        "Didn't understand that there were 6 burgers sold"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor's explanation points to the student treating the 4 hamburgers as 'each' per customer, when the problem gives 4 as the total for the first two people. Read with Step 0 (4*2=8), this is the same misreading of the sold quantity as the teachers' note that only 6 burgers were sold.",
+      "error": null
+    },
+    {
+      "item_id": "x_2702114bf5e0_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Didn't understand that there were 6 burgers sold",
+      "references": [
+        "4 hamburgers,\"4 hamburgers each\""
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student misread the first group's 4 hamburgers as 4 each rather than 4 total. The tutor says the student did not realize only 6 burgers were sold. That total of 6 comes from 4 + 2, which treats the first group as buying 4 in total. The student's Step 0 instead multiplied 4*2 = 8, so the tutor is describing the same misreading from the other side, what the correct total should be.",
+      "error": null
+    },
+    {
+      "item_id": "x_2702114bf5e0_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "I dont understand how they got this figure as they ahev already worked out how many there are after the first night in the first step",
+      "references": [
+        "4 hamburgers,\"4 hamburgers each\"",
+        "Didn't understand that there were 6 burgers sold"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says they don't understand how the student got the figure in the first step. They don't name the error, which is treating '2 people purchased 4' as 4 hamburgers each (8 total) rather than 4 in total. The reference to a 'first night' is not in this problem, so the explanation doesn't identify the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_29c19afcb26b_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "She took away 8 twice",
+      "references": [
+        "The student deducted the whole sprigs twice"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student deducted the whole sprigs twice. The tutor says the student took away 8 twice, which describes the same error: the 8 whole sprigs are subtracted in Step 0 and again in Step 1's total of 14. The explanation is brief but names the same double-counted quantity.",
+      "error": null
+    },
+    {
+      "item_id": "x_29c19afcb26b_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The student deducted the whole sprigs twice",
+      "references": [
+        "She took away 8 twice"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student deducted the whole sprigs twice, which matches the teachers' description that she took away 8 twice. The student subtracted the 8 whole sprigs from 25 and then subtracted them again within the total used in Step 1.",
+      "error": null
+    },
+    {
+      "item_id": "x_29c19afcb26b_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "10 seasons altogether-  not 9",
+      "references": [
+        "She took away 8 twice",
+        "The student deducted the whole sprigs twice"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'seasons' and '9' vs '10', which are not quantities in this parsley problem. It does not name the error in Step 1, where the student deducted the 8 whole sprigs a second time. It names no relevant error.",
+      "error": null
+    },
+    {
+      "item_id": "x_29f8ffe0a5a2_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "He added back to two recovered balls, but it doesn't say he got them back.",
+      "references": [
+        "Student thought that the balls that were caught will be given back to Josh.",
+        "The balls that rolled off stager weren't returned, so should have been omitted from calculation.",
+        "misunderstood phrase"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student added the two caught balls back, even though the problem never says Josh got them back. That is the same error as the teachers' first description: the student assumed the caught balls returned to Josh, when they should have been left out of the count.",
+      "error": null
+    },
+    {
+      "item_id": "x_29f8ffe0a5a2_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student thought that the balls that were caught will be given back to Josh.",
+      "references": [
+        "He added back to two recovered balls, but it doesn't say he got them back.",
+        "The balls that rolled off stager weren't returned, so should have been omitted from calculation.",
+        "misunderstood phrase"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student wrongly assumed the caught balls were given back to Josh. That is the same error the teachers describe: Step 2 adds the two recovered balls back, but the problem never says Josh gets them back, and the balls that rolled off stage should not be counted.",
+      "error": null
+    },
+    {
+      "item_id": "x_29f8ffe0a5a2_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The balls that rolled off stager weren't returned, so should have been omitted from calculation.",
+      "references": [
+        "He added back to two recovered balls, but it doesn't say he got them back.",
+        "Student thought that the balls that were caught will be given back to Josh.",
+        "misunderstood phrase"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor identifies the error in Step 2: the two balls caught by the crowd were not returned to Josh, so they should not have been added back. This matches the teachers' description that the student wrongly treated the caught balls as given back to Josh, described from the angle of what the correct calculation should omit.",
+      "error": null
+    },
+    {
+      "item_id": "x_29f8ffe0a5a2_heldout3",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "misunderstood phrase",
+      "references": [
+        "He added back to two recovered balls, but it doesn't say he got them back.",
+        "Student thought that the balls that were caught will be given back to Josh.",
+        "The balls that rolled off stager weren't returned, so should have been omitted from calculation."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student 'misunderstood phrase' without identifying what was misread or what the error was. It does not name the teachers' error, that the caught balls were not returned to Josh and should not be added back in Step 2. A vague misreading claim with no specific error is not enough to match.",
+      "error": null
+    },
+    {
+      "item_id": "x_29f8ffe0a5a2_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "(\"miles on full tank\", \"miles on remaining fuel\")",
+      "references": [
+        "He added back to two recovered balls, but it doesn't say he got them back.",
+        "Student thought that the balls that were caught will be given back to Josh.",
+        "The balls that rolled off stager weren't returned, so should have been omitted from calculation.",
+        "misunderstood phrase"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'miles on full tank' and 'miles on remaining fuel', which are quantities from a different problem about fuel and driving. It does not address the student's Step 2 error of adding back the two caught balls, so it names no error in this problem.",
+      "error": null
+    },
+    {
+      "item_id": "x_2b44c9bb0019_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student needed to find the difference to know how to balance the weight. Not the total weight",
+      "references": [
+        "Trying to eliminate weight from both sides to create balance."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student used the total weight (60 + 40) when they needed the difference between the two weights. That is the error in Step 1, and it matches the teacher's description of the student trying to balance by working with combined weight instead of closing the gap. The explanation is brief, but read with Step 1 it can only mean that error.",
+      "error": null
+    },
+    {
+      "item_id": "x_2b44c9bb0019_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Trying to eliminate weight from both sides to create balance.",
+      "references": [
+        "Student needed to find the difference to know how to balance the weight. Not the total weight"
+      ],
+      "verdict": "different",
+      "rationale": "The teacher's error is that the student added the two weights (60 + 40 = 100) when the balancing step needed the difference (20). The tutor only says the student was trying to eliminate weight from both sides, which does not name the addition in Step 1 or the total-versus-difference mix-up. It also does not match what Step 1 actually does, so it does not identify the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_2b44c9bb0019_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Student has used the wrong number",
+      "references": [
+        "Student needed to find the difference to know how to balance the weight. Not the total weight",
+        "Trying to eliminate weight from both sides to create balance."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student used the wrong number. That does not identify which quantity was wrong or what relationship was misapplied. The teachers' error is specifically using the total weight (100) where the difference (40) was needed. Read with Step 1, the explanation is too generic to clearly name that error, so it cannot be matched to it.",
+      "error": null
+    },
+    {
+      "item_id": "x_2c2ffee190a1_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Phrase \" It takes him 2 hours to pick 300 cherries and 3 hours to make the syrup.\" relies on student knowing that the syrup will be made in one batch for all quantities of syrup.",
+      "references": [
+        "missing data"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 2, where the student multiplies the 3-hour syrup-making time by 9 quarts, treating it as 3 hours per quart. The tutor locates the problem in the wording about making the syrup, which relies on the student assuming one batch covers all quantities. That is the same gap the teacher describes as missing data: the problem never states that the 3 hours applies regardless of quantity. The tutor describes the same error from another angle, so this counts as same.",
+      "error": null
+    },
+    {
+      "item_id": "x_2c2ffee190a1_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "missing data",
+      "references": [
+        "Phrase \" It takes him 2 hours to pick 300 cherries and 3 hours to make the syrup.\" relies on student knowing that the syrup will be made in one batch for all quantities of syrup."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation is only 'missing data', which names no error in Step 2. It does not identify the teachers' mistake of multiplying the 3 hours by 9 instead of treating syrup-making as one batch.",
+      "error": null
+    },
+    {
+      "item_id": "x_2c2ffee190a1_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "length of third class",
+      "references": [
+        "Phrase \" It takes him 2 hours to pick 300 cherries and 3 hours to make the syrup.\" relies on student knowing that the syrup will be made in one batch for all quantities of syrup.",
+        "missing data"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation, 'length of third class', does not identify any error in Step 2. It does not mention the 3-hour syrup-making time being multiplied by 9 or the assumption that it is done in one batch. It names no error at all, so it cannot match the teachers' descriptions.",
+      "error": null
+    },
+    {
+      "item_id": "x_2d48d1467709_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "If Bill double-counted 8 toddlers, how many extra toddlers did he include?",
+      "references": [
+        "she thought the double counting of 8 meant there were 16, not 8"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor asks how many extra toddlers Bill included after double-counting 8, which points to the student's error in Step 1. The student wrote 16 extra toddlers, but double-counting 8 adds only 8. This matches the teacher's description that the double counting of 8 meant 8 extra, not 16.",
+      "error": null
+    },
+    {
+      "item_id": "x_2d48d1467709_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "she thought the double counting of 8 meant there were 16, not 8",
+      "references": [
+        "If Bill double-counted 8 toddlers, how many extra toddlers did he include?"
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's description says the extra count from double-counting 8 toddlers should be 8, not more. The student's Step 1 wrongly turns the 8 double-counted toddlers into 16 extra. The tutor says the student thought double-counting 8 meant 16, not 8. That names the same wrong quantity in the first wrong step.",
+      "error": null
+    },
+    {
+      "item_id": "x_2d48d1467709_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Added an extra 8 (starting depth) incorrectly.",
+      "references": [
+        "If Bill double-counted 8 toddlers, how many extra toddlers did he include?",
+        "she thought the double counting of 8 meant there were 16, not 8"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step (Step 1) treats the 8 double-counted toddlers as 16 extra toddlers. The tutor says the student 'added an extra 8 incorrectly', which describes the same wrong quantity: an extra 8 was added on top of the 8 that were actually double-counted. The phrase '(starting depth)' is unclear, but the core error matches the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_3336456c3f30_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "got confused with how to work out the pages an hour.",
+      "references": [
+        "student has missed a step in the calculation"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student was confused about how to work out pages per hour. That names no specific error, so it does not identify the teachers' error of a missed step in the calculation (the round-trip time not being doubled before dividing).",
+      "error": null
+    },
+    {
+      "item_id": "x_3336456c3f30_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "student has missed a step in the calculation",
+      "references": [
+        "got confused with how to work out the pages an hour."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student missed a step in the calculation, without saying which step or what was wrong. That does not identify the teachers' error, which is confusion about how to work out pages per hour in Step 2. Read with Step 2, the vague comment could mean several things, so it cannot be taken to name the same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_3336456c3f30_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Needs to multiply by 12 for full tank of gas",
+      "references": [
+        "got confused with how to work out the pages an hour.",
+        "student has missed a step in the calculation"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to a full tank of gas, which is not part of this problem. It does not identify the student's error in Step 2, where the student divided total pages by total time without converting the time properly or accounting for the one-hour rate. It names no error that matches the teachers' descriptions.",
+      "error": null
+    },
+    {
+      "item_id": "x_33aad3341d0a_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student has used the wrong number",
+      "references": [
+        "Used wrong week for basis of calculation"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student 'used the wrong number' without identifying which quantity or week was wrong. The teachers' error is specifically using the second week's 7 miles as the basis instead of the third week's 9 miles. The vague statement does not clearly name that error, so it cannot be read as the same mistake.",
+      "error": null
+    },
+    {
+      "item_id": "x_33aad3341d0a_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Used wrong week for basis of calculation",
+      "references": [
+        "Student has used the wrong number"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 2, where the student subtracted 5 from 7 (the second week's total) instead of from 9 (the third week's total, which the reduction follows). The tutor says the student used the wrong week as the basis for the calculation, which describes that same error: the wrong quantity was used. This matches the teacher's 'wrong number' description, since the 7 is the wrong number.",
+      "error": null
+    },
+    {
+      "item_id": "x_33aad3341d0a_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "There were twice as many adult women as adult men, not the other way around.",
+      "references": [
+        "Student has used the wrong number",
+        "Used wrong week for basis of calculation"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation discusses adult women and men, which do not appear in this Carly running problem, so it does not identify the student's error. The student's Step 2 uses the second week's 7 miles minus 5, and the teachers flag a wrong number or wrong week as the basis. The tutor names neither.",
+      "error": null
+    },
+    {
+      "item_id": "x_34b1620685c9_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Lillibeth's strawberries extra.",
+      "references": [
+        "The student is double counting the first 25 songs."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'Lillibeth's strawberries', which is not in this problem, and does not name any error in the student's work. The teachers identified double counting of the first 25 songs in Step 2, which the explanation does not mention.",
+      "error": null
+    },
+    {
+      "item_id": "x_3cf5a355df05_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "(\"when pension rights begin\", \"number of years of pension\")",
+      "references": [
+        "She thought she received 5% for every year she worked.",
+        "Student does not seem to understand how to calculate pensions"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor's terms point to the error in Step 0: the student counted the 20 years before pension rights begin (5% x 20 = 100%) instead of starting the 5% accrual only after year 20. That matches the teachers' description that she took 5% for every year worked, read together with the first wrong step.",
+      "error": null
+    },
+    {
+      "item_id": "x_3cf5a355df05_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "She thought she received 5% for every year she worked.",
+      "references": [
+        "(\"when pension rights begin\", \"number of years of pension\")",
+        "Student does not seem to understand how to calculate pensions"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step, Step 0, computes 5% x 20 = 100%, which applies the 5% rate for all 20 years worked, even though entitlement only starts after 20 years. The tutor says the student thought she received 5% for every year she worked. Read with Step 0, this is the teachers' error about when pension rights begin and how many years of pension count.",
+      "error": null
+    },
+    {
+      "item_id": "x_3cf5a355df05_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student does not seem to understand how to calculate pensions",
+      "references": [
+        "(\"when pension rights begin\", \"number of years of pension\")",
+        "She thought she received 5% for every year she worked."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student does not understand how to calculate pensions. That is too general to name the specific error in Step 0, where the student counts 5% per year from year 0 instead of starting after 20 years. It names no error at all, so it does not match the teachers' descriptions.",
+      "error": null
+    },
+    {
+      "item_id": "x_3cf5a355df05_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "the student thinks that because the total amount of seed that they have versus how much they need outways then they have enough for what they need to do with no left over.",
+      "references": [
+        "(\"when pension rights begin\", \"number of years of pension\")",
+        "She thought she received 5% for every year she worked.",
+        "Student does not seem to understand how to calculate pensions"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation discusses seed quantities and needs, which do not appear in this pension problem. It does not name the student's error in Step 0, which treats 5% per year as applying from year 0 over 20 years and does not address when pension rights begin. The explanation refers to objects not in this problem, so it does not match the teachers' descriptions.",
+      "error": null
+    },
+    {
+      "item_id": "x_3e166eae3096_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "added instead of subtracted",
+      "references": [
+        "Daily wage per worker = $105 \"Daily wage per worker = $42\""
+      ],
+      "verdict": "different",
+      "rationale": "The first wrong step is Step 4, where the student divides 9450 by 90 but writes $42 instead of $105. The tutor's explanation says the student added instead of subtracted, which names an operation that does not appear in this step. It does not identify the division error or the wrong daily wage value, so it describes a different error.",
+      "error": null
+    },
+    {
+      "item_id": "x_4ab0a9f5e940_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Starting from worng point causing confusion",
+      "references": [
+        "added instead of subtracted"
+      ],
+      "verdict": "different",
+      "rationale": "The teachers' error is that the student added 7 when the correct step should subtract it (Carmen has 2x20 minus 7). The tutor's explanation only says the student started from a wrong point causing confusion, which names no specific error such as adding instead of subtracting. It does not identify the wrong operation or quantity, so it is different.",
+      "error": null
+    },
+    {
+      "item_id": "x_4e7329e86238_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "(\"half of 1 is 2\",\"half of 1 is 40\")",
+      "references": [
+        "Incorrectly assumed interest was per month"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation ('half of 1 is 2', 'half of 1 is 40') does not identify any error in Step 0. It says nothing about interest being applied per month or about the 5-month multiplication, so it does not name the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_5030b6166ba0_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "1 glass of water was added",
+      "references": [
+        "Added soda as water",
+        "Added the soda to the water count.",
+        "Confused the quantity of water only, with total quantity of drinks (which includes both water and soda)",
+        "two glasses of soda on weekend are counted as glasses of water"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says a glass of water was added, but the student's Step 1 adds a soda to the water count. The tutor never mentions the soda, so the explanation reads as an extra water glass rather than soda being counted as water. It does not clearly name the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_5030b6166ba0_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Added soda as water",
+      "references": [
+        "1 glass of water was added",
+        "Added the soda to the water count.",
+        "Confused the quantity of water only, with total quantity of drinks (which includes both water and soda)",
+        "two glasses of soda on weekend are counted as glasses of water"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student counted the soda as water in Step 1. This matches the teachers' descriptions that the soda was added to the water count, so it names the same error in the first wrong step.",
+      "error": null
+    },
+    {
+      "item_id": "x_5030b6166ba0_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Added the soda to the water count.",
+      "references": [
+        "1 glass of water was added",
+        "Added soda as water",
+        "Confused the quantity of water only, with total quantity of drinks (which includes both water and soda)",
+        "two glasses of soda on weekend are counted as glasses of water"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student added the soda to the water count in Step 1. That is the same error teachers describe as 'Added soda as water', so the explanation matches.",
+      "error": null
+    },
+    {
+      "item_id": "x_5030b6166ba0_heldout3",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Confused the quantity of water only, with total quantity of drinks (which includes both water and soda)",
+      "references": [
+        "1 glass of water was added",
+        "Added soda as water",
+        "Added the soda to the water count.",
+        "two glasses of soda on weekend are counted as glasses of water"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student confused the water count with the total number of drinks, including soda. In Step 1 the student adds the soda to the water count (3 + 1 = 4), which is the error the teachers describe as counting soda as water.",
+      "error": null
+    },
+    {
+      "item_id": "x_5030b6166ba0_heldout4",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "two glasses of soda on weekend are counted as glasses of water",
+      "references": [
+        "1 glass of water was added",
+        "Added soda as water",
+        "Added the soda to the water count.",
+        "Confused the quantity of water only, with total quantity of drinks (which includes both water and soda)"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the soda is being counted as a glass of water, which matches the teachers' descriptions of adding the soda to the water count (\"Added soda as water\", \"Added the soda to the water count\"). In Step 1 the student adds 1 soda to the 3 waters, which is exactly this error. The tutor says \"two glasses of soda\" where there is one soda per day, but the core error identified is the same.",
+      "error": null
+    },
+    {
+      "item_id": "x_5030b6166ba0_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Needs to also add in the 3 extra baskets",
+      "references": [
+        "1 glass of water was added",
+        "Added soda as water",
+        "Added the soda to the water count.",
+        "Confused the quantity of water only, with total quantity of drinks (which includes both water and soda)",
+        "two glasses of soda on weekend are counted as glasses of water"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'extra baskets', which do not appear in this problem. It does not name the actual error in Step 1, where the soda was counted as a glass of water. It also does not describe the student's mistake from any other angle, so it does not match the teachers' descriptions.",
+      "error": null
+    },
+    {
+      "item_id": "x_555684e2d552_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Did not pick up on the specialists only requiring 15 minutes of time each.",
+      "references": [
+        "Student computes charges for a full hour of 2 specialist, not just 15 minutes as indicated in the question."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student did not account for the specialists only being there 15 minutes each. The teacher's description is that the student charged a full hour per specialist instead of 15 minutes. Both describe the same error in Step 1, seen from the angle of what was left out.",
+      "error": null
+    },
+    {
+      "item_id": "x_555684e2d552_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student computes charges for a full hour of 2 specialist, not just 15 minutes as indicated in the question.",
+      "references": [
+        "Did not pick up on the specialists only requiring 15 minutes of time each."
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's description says the student failed to account for the specialists only being seen for 15 minutes each. The tutor says the student charged for a full hour for the two specialists rather than the 15 minutes stated. Both identify the same error in Step 1: the time quantity used was an hour instead of 15 minutes. The tutor's wording differs but describes the same misreading of the time quantity.",
+      "error": null
+    },
+    {
+      "item_id": "x_555684e2d552_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Only 1 point of mean is needed for each sandwich, not 2.",
+      "references": [
+        "Did not pick up on the specialists only requiring 15 minutes of time each.",
+        "Student computes charges for a full hour of 2 specialist, not just 15 minutes as indicated in the question."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to sandwiches and a point of mean, which are not part of this problem. It does not identify the student's actual error of charging a full hour instead of 15 minutes for each specialist.",
+      "error": null
+    },
+    {
+      "item_id": "x_5f31723417e3_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "They forgot to divide by 2 at the end",
+      "references": [
+        "the 14 fish need to be split between the 2 aquariaums."
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the 14 fish must be split between the two aquariums. The tutor says the student forgot to divide by 2 at the end, which describes the same error from the other side: the correct calculation needs a final division by 2 to split the 14 into 7 per aquarium. This matches the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_5f31723417e3_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "the 14 fish need to be split between the 2 aquariaums.",
+      "references": [
+        "They forgot to divide by 2 at the end"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student forgot to divide by 2 at the end, so the 14 should be halved. The tutor says the 14 fish need to be split between the 2 aquariums, which describes the same missing division from the other angle (the correct calculation). It refers to the first wrong step, Step 6, and the same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_5f31723417e3_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "She took away 8 twice",
+      "references": [
+        "They forgot to divide by 2 at the end",
+        "the 14 fish need to be split between the 2 aquariaums."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says the student 'took away 8 twice', which does not match the first wrong step (Step 6, reporting 14 fish per aquarium without splitting the total). It does not mention forgetting to divide by 2 or splitting the 14 fish between the two aquariums, and the number 8 does not appear in the problem's calculations.",
+      "error": null
+    },
+    {
+      "item_id": "x_62b9804b6c8f_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Added an extra 8 (starting depth) incorrectly.",
+      "references": [
+        "Added an extra amount on"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 2, where the student adds the original 8 feet to the 6 feet currently on top, giving 14 feet. The tutor says the student added an extra 8 (the starting depth) incorrectly. That names the same error as the teachers' 'added an extra amount on', since the 8 feet is already counted in the 6 feet remaining on top of the treasure.",
+      "error": null
+    },
+    {
+      "item_id": "x_62b9804b6c8f_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Added an extra amount on",
+      "references": [
+        "Added an extra 8 (starting depth) incorrectly."
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 2, where the student adds the full 8 feet of original depth to the 6 feet above the treasure. The tutor's 'added an extra amount on' is brief, but read with Step 2 it can only mean adding the extra 8 feet, which matches the teachers' description of adding an extra 8 starting depth.",
+      "error": null
+    },
+    {
+      "item_id": "x_62b9804b6c8f_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Not every class is three hours long",
+      "references": [
+        "Added an extra 8 (starting depth) incorrectly.",
+        "Added an extra amount on"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation about class lengths being three hours refers to a quantity that does not appear in this problem. It does not identify the error in Step 2, where the student wrongly adds an extra 8 feet to the 6 feet of remaining sand. It names no error in the solution.",
+      "error": null
+    },
+    {
+      "item_id": "x_6613f8d80378_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "has split the quantity for miles and Davis when need the whole amount",
+      "references": [
+        "Student doubled twice."
+      ],
+      "verdict": "different",
+      "rationale": "The teacher identifies the error in Step 1 as doubling twice: the run count should be 28, twice the 14 in the coop, not 56. The tutor's explanation refers to 'miles and Davis,' which do not appear in this problem, and it does not clearly name the doubling error. It describes no identifiable error in this solution, so it does not match the teacher's description.",
+      "error": null
+    },
+    {
+      "item_id": "x_6782dd0407c0_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "(\"miles on full tank\", \"miles on remaining fuel\")",
+      "references": [
+        "Subtracting an amount rather than subtracting."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'miles on full tank' and 'miles on remaining fuel', which are quantities not present in this gift-money problem. It does not name the teachers' error of subtracting the wrong thing or subtracting an amount when the problem calls for a different operation at Step 3.",
+      "error": null
+    },
+    {
+      "item_id": "x_6819040fadc6_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Added an extra amount on",
+      "references": [
+        "The student added an extra 20 crates of bread, which ended up in miscalculating the quantity Sam was off."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student added an extra amount on. Read with Step 2, where the 20 weekend crates are added a second time to the 65 already counted, this can only mean the teachers' error of adding an extra 20 crates.",
+      "error": null
+    },
+    {
+      "item_id": "x_6d743e9ca4b5_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Wrong equation",
+      "references": [
+        "has split the quantity for miles and Davis when need the whole amount"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says 'Wrong equation' without naming the wrong quantity. The teachers' error is that Miles and Davis were given 3 cups each instead of sharing the full 6 cups. The tutor's phrase does not identify that misreading, and it could describe many different mistakes, so it does not name the same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_6f1b2f6981d4_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Doubled the amount of trout rather than salmon",
+      "references": [
+        "Incorrect comparison group for twice as much"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers identify the error as using the wrong comparison group for 'twice as much'. The tutor says the student doubled the trout amount rather than the salmon amount, which is the same error described from another angle. Step 2 computes 200 x 2 for tuna, and the correct comparison is salmon (300), so the tutor's explanation matches.",
+      "error": null
+    },
+    {
+      "item_id": "x_6f1b2f6981d4_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Incorrect comparison group for twice as much",
+      "references": [
+        "Doubled the amount of trout rather than salmon"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 2, where the student computed tuna as twice the trout (200 x 2) instead of twice the salmon. The tutor says the comparison group for 'twice as much' is incorrect. Read with Step 2, which explicitly uses trout as the base, this can only mean the teachers' error of doubling trout rather than salmon.",
+      "error": null
+    },
+    {
+      "item_id": "x_6f1b2f6981d4_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Subtracting an amount rather than subtracting.",
+      "references": [
+        "Doubled the amount of trout rather than salmon",
+        "Incorrect comparison group for twice as much"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says the student was subtracting an amount, but the student never subtracts. The first wrong step (Step 2) doubles the trout amount to get tuna, when 'twice as much tuna' should be relative to the salmon (300 x 2 = 600). The tutor's explanation names a different, nonexistent operation and does not identify the wrong comparison group.",
+      "error": null
+    },
+    {
+      "item_id": "x_74e258489c1c_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Only 1 point of mean is needed for each sandwich, not 2.",
+      "references": [
+        "Student calculated 10 pounds of cheese and meat per sandwich"
+      ],
+      "verdict": "same",
+      "rationale": "The student's first wrong step is Step 2, where 2 pounds per sandwich is multiplied by 5 sandwiches to get 10 pounds. The tutor says only 1 pound per sandwich is needed, not 2. That names the same wrong per-sandwich quantity, from the angle of what the correct amount should be, and it matches the teachers' description of the student using 10 pounds of each ingredient instead of 5.",
+      "error": null
+    },
+    {
+      "item_id": "x_74e258489c1c_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student calculated 10 pounds of cheese and meat per sandwich",
+      "references": [
+        "Only 1 point of mean is needed for each sandwich, not 2."
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 2, where the student uses 2 pounds per sandwich (1 meat plus 1 cheese) and gets 10 pounds total. The teacher's error is using 2 pounds per sandwich when only 1 pound is needed. The tutor's explanation points to the same 10-pound quantity from Step 2, saying the student computed 10 pounds of cheese and meat, though it garbles the 'per sandwich' detail and never states the per-sandwich quantity explicitly.",
+      "error": null
+    },
+    {
+      "item_id": "x_74e258489c1c_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Didn't understand that there were 6 burgers sold",
+      "references": [
+        "Only 1 point of mean is needed for each sandwich, not 2.",
+        "Student calculated 10 pounds of cheese and meat per sandwich"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 6 burgers sold, which is not in this problem (it involves muffaletta sandwiches, 5 sandwiches, and no burgers). It does not name the actual error of counting 2 pounds per sandwich instead of 1 pound of meat and cheese combined per sandwich, so it is a different error and refers to objects not in the problem.",
+      "error": null
+    },
+    {
+      "item_id": "x_7579a5f7a632_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "the 14 fish need to be split between the 2 aquariaums.",
+      "references": [
+        "added the item's price again"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation concerns 14 fish split between two aquariums, which does not appear in this problem. It does not name the student's error of adding the $20 item's price again in Step 2.",
+      "error": null
+    },
+    {
+      "item_id": "x_764ab1d294a4_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Has not understood that there were 15 games when the comparison was made.",
+      "references": [
+        "student calculated the number of video games that brian had after losing 5. then calculated the next step with the 20 video games."
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student computed Brian's count after losing 5 (15) but then used the original 20 for the comparison. The tutor says the student did not understand that there were 15 games when the comparison was made. That describes the same error: the wrong quantity (20 instead of 15) is used as the base of the comparison in Step 1.",
+      "error": null
+    },
+    {
+      "item_id": "x_764ab1d294a4_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "student calculated the number of video games that brian had after losing 5. then calculated the next step with the 20 video games.",
+      "references": [
+        "Has not understood that there were 15 games when the comparison was made."
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's error is that the student did not use 15 games as Brian's count at the time of comparison. The tutor says the student correctly computed 15 after the loss but then used 20 in the next step. That describes the same error, using 20 instead of 15 in the comparison, from another angle.",
+      "error": null
+    },
+    {
+      "item_id": "x_764ab1d294a4_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Calculated post-its that were used with numbers available although it was already determined how many post-its were used.",
+      "references": [
+        "Has not understood that there were 15 games when the comparison was made.",
+        "student calculated the number of video games that brian had after losing 5. then calculated the next step with the 20 video games."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to post-its, which do not appear in this problem, so it cannot be clearly matched to the video-game error. It vaguely gestures at using available numbers instead of an already-determined count, but it does not clearly state that Step 1 used Brian's original 20 games instead of the 15 he had when the comparison was made.",
+      "error": null
+    },
+    {
+      "item_id": "x_79b43171f547_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Not all cots were included",
+      "references": [
+        "should be 90-(5 x 3)"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step (Step 0) subtracts only one $5 for arcade tokens, but the tokens are needed for Morgan and each friend. The tutor says 'not all costs were included,' which describes the same error from the angle of what was left out. It is vague, but read with Step 0 it can only mean the token cost was not counted for everyone, matching the teacher's 90-(5 x 3).",
+      "error": null
+    },
+    {
+      "item_id": "x_79b43171f547_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "should be 90-(5 x 3)",
+      "references": [
+        "Not all cots were included"
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's note says not all costs were included. The tutor's correction, 90-(5 x 3), subtracts an extra $5 cost for each of three people from the starting budget, which means Step 0 left out a mini-golf cost. That matches the teachers' description of a missing cost.",
+      "error": null
+    },
+    {
+      "item_id": "x_79b43171f547_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "added a fictional box weight",
+      "references": [
+        "Not all cots were included",
+        "should be 90-(5 x 3)"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says the student added a fictional box weight, which does not appear in this problem. The teachers describe the error as leaving out costs (not all people or items were included, and the arcade tokens and per-person costs were not handled correctly). The tutor's explanation names a different, nonexistent quantity, so it does not match the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_7a48eba2fe0c_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "10 seasons altogether-  not 9",
+      "references": [
+        "missed one episode to begin with"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step (Step 0) subtracts 1 from the 9 seasons, giving 8 regular seasons. The tutor says there are 10 seasons altogether, not 9, which identifies the same miscount: the student left out one season (the announced one). This matches the teacher's description that one item was missed at the start, so the explanation names the same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_7a48eba2fe0c_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "missed one episode to begin with",
+      "references": [
+        "10 seasons altogether-  not 9"
+      ],
+      "verdict": "different",
+      "rationale": "The teachers' error is that there are 10 seasons in total, not 9, so the student wrongly subtracted 1 in Step 0. The tutor instead says the student missed one episode. That names a different quantity (episodes rather than seasons), and it doesn't match the subtraction in Step 0, so it cannot be read as the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_7a48eba2fe0c_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Missing an extra 18",
+      "references": [
+        "10 seasons altogether-  not 9",
+        "missed one episode to begin with"
+      ],
+      "verdict": "different",
+      "rationale": "The student's first wrong step is Step 0, subtracting one season from the nine (9-1=8) when the new season makes ten seasons in total. The teachers describe this as missing a season. The tutor says the student is 'missing an extra 18', but the omitted season contributes 22 episodes, not 18, so the tutor's quantity doesn't match the error. The explanation does not clearly identify the wrongly dropped season.",
+      "error": null
+    },
+    {
+      "item_id": "x_7c7ee249d749_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Equation written for amount Mother gave Nigel incorrect",
+      "references": [
+        "Misapplied information due to inadequate knowledge of topic."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to an equation about an amount Mother gave Nigel, which is not in this problem. It does not name the actual error in Step 2, where the student halved the 30% group again instead of treating one group of 30% as present in school. The explanation refers to objects not in this problem, so it does not match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_882f47ff91aa_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Mis-read the question and proceeded based on subsequent data.",
+      "references": [
+        "There were twice as many adult women as adult men, not the other way around."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student mis-read the question and proceeded from later data. That does not name the reversed ratio, that women were twice men rather than men twice women, or any specific wrong quantity or operation in Step 1. A general 'misread' is not enough to match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_882f47ff91aa_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "There were twice as many adult women as adult men, not the other way around.",
+      "references": [
+        "Mis-read the question and proceeded based on subsequent data."
+      ],
+      "verdict": "same",
+      "rationale": "The student's Step 1 reverses the stated relationship: the problem says adult women were twice the adult men, but the student treats men as twice the women and divides 600 by 2. The tutor names exactly this reversal, which is the misreading the teacher describes.",
+      "error": null
+    },
+    {
+      "item_id": "x_882f47ff91aa_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Used wrong week for basis of calculation",
+      "references": [
+        "Mis-read the question and proceeded based on subsequent data.",
+        "There were twice as many adult women as adult men, not the other way around."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student used the wrong basis for the calculation. In Step 1 the student takes adult men (600) as the reference and halves it to get women, reversing the stated relationship that women are twice the men. That is the teachers' error, described from the angle of the wrong basis. The wording is vague and 'week' is garbled, so this is a weak match.",
+      "error": null
+    },
+    {
+      "item_id": "x_8fedec8fc69a_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student forgot to calculate yearly food",
+      "references": [
+        "expenditure on food in a year"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers identify the error as the yearly food expenditure being wrong. The student used only one month of food ($100) in the total instead of computing the yearly food cost. The tutor says the student forgot to calculate yearly food, which names the same missing quantity.",
+      "error": null
+    },
+    {
+      "item_id": "x_8fedec8fc69a_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "expenditure on food in a year",
+      "references": [
+        "Student forgot to calculate yearly food"
+      ],
+      "verdict": "same",
+      "rationale": "The student's first wrong step is Step 3, where the $100 monthly food cost is added without being converted to a yearly amount. The tutor's note, 'expenditure on food in a year', identifies the missing yearly food calculation, which matches the teacher's description that the student forgot to calculate yearly food.",
+      "error": null
+    },
+    {
+      "item_id": "x_8fedec8fc69a_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "The student is double counting the first 25 songs.",
+      "references": [
+        "Student forgot to calculate yearly food",
+        "expenditure on food in a year"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says the student is double counting 'the first 25 songs', which refers to objects not in this problem. The actual error is that the student used the monthly food cost ($100) in the yearly total instead of calculating yearly food spending (12 x $100). The tutor names no food-related error, so the explanation does not match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_966930ea870a_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Added days of week twice",
+      "references": [
+        "calculated number of days twice"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student counted the number of days twice. The tutor says the student counted the days of the week twice. Both describe the same error: the 5 school days per week are already in the calculation, and Step 3 multiplies by 5 days again. The tutor's word 'added' is loose, but the named error is the same.",
+      "error": null
+    },
+    {
+      "item_id": "x_966930ea870a_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "calculated number of days twice",
+      "references": [
+        "Added days of week twice"
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's error is counting the days of the week twice. The tutor says the student calculated the number of days twice, which describes the same error. In Step 3 the student multiplies by 5 again after already applying the 5 days in Step 2, so the explanation matches the teacher's description.",
+      "error": null
+    },
+    {
+      "item_id": "x_966930ea870a_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "has double counted one each of the extra yolks",
+      "references": [
+        "Added days of week twice",
+        "calculated number of days twice"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor describes double counting 'extra yolks', which is not a quantity in this notebook-paper problem. The teachers identify the error in Step 3 as counting the days twice, which the tutor's explanation does not name or describe.",
+      "error": null
+    },
+    {
+      "item_id": "x_96a39ef3bafa_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Needed to add 21 days to the 18 days, but subtracted instead",
+      "references": [
+        "The student fails to add three weeks to 18 to get the total number of days before James lifts \"heavy\" again."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor identifies the same error in Step 2: the student should have added the 21 days to the 18 days already counted, but instead subtracted. This matches the teacher's description that the student failed to add three weeks to 18, and the direction of the error is correct.",
+      "error": null
+    },
+    {
+      "item_id": "x_96a39ef3bafa_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The student fails to add three weeks to 18 to get the total number of days before James lifts \"heavy\" again.",
+      "references": [
+        "Needed to add 21 days to the 18 days, but subtracted instead"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student subtracted 18 from 21 when they should have added 21 to 18. The tutor says the student failed to add three weeks (21 days) to the 18 days. That describes the same error from the angle of what was left out and what the correct calculation should be, so it names the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_96a39ef3bafa_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Only 1 point of mean is needed for each sandwich, not 2.",
+      "references": [
+        "Needed to add 21 days to the 18 days, but subtracted instead",
+        "The student fails to add three weeks to 18 to get the total number of days before James lifts \"heavy\" again."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to sandwiches and points of mean, which are not in this problem. It does not identify the student's subtraction of 18 from 21 instead of adding them, so it names a different error entirely.",
+      "error": null
+    },
+    {
+      "item_id": "x_9cde2185acfd_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "(\"half of 1 is 2\",\"half of 1 is 40\")",
+      "references": [
+        "Starting from worng point causing confusion"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation ('half of 1 is 2', 'half of 1 is 40') does not identify the error in Step 0. It refers to halving, which does not appear in this problem, and it does not address the starting point of the bid sequence as the teachers do.",
+      "error": null
+    },
+    {
+      "item_id": "x_a0c913386088_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Talia's mom is currently 39, not 42.",
+      "references": [
+        "(\"half of 1 is 2\",\"half of 1 is 40\")"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation discusses Talia's mom being 39 rather than 42, which refers to people and quantities not present in this pizza problem. It does not identify the student's error in Step 0 (treating the halving of the pizza as keeping 40 slices, or the 2 x 40/2 computation), so it names a different, irrelevant error.",
+      "error": null
+    },
+    {
+      "item_id": "x_a1036f201c95_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "has split the quantity for miles and Davis when need the whole amount",
+      "references": [
+        "The student added 25 texts in twice, instead of once."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'miles and Davis', which are not quantities in this problem, and it does not identify the actual error of counting the 25 texts twice in Step 3. It names no error that matches the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_a23fd2febcfa_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Not every class is three hours long",
+      "references": [
+        "length of third class"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the error is the length of the third class. The tutor says not every class is three hours long, which points to the same mistake: the four-hour class was wrongly treated as 3+4 hours in Step 1. Read with that step, the explanation can only mean the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_a23fd2febcfa_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "length of third class",
+      "references": [
+        "Not every class is three hours long"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor points to the length of the third class, which is the error in Step 1. The student treated the classes as if they were all the same length (3+4=7 per class) instead of two 3-hour classes and one 4-hour class. This matches the teachers' point that not every class is three hours long.",
+      "error": null
+    },
+    {
+      "item_id": "x_a23fd2febcfa_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Needs to also add in the 3 extra baskets",
+      "references": [
+        "Not every class is three hours long",
+        "length of third class"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'extra baskets', which do not appear in this problem. It does not identify the real error in Step 1, where the student added 3+4 to get 7 hours per class instead of treating the two three-hour classes and the one four-hour class separately.",
+      "error": null
+    },
+    {
+      "item_id": "x_a4311deb90b0_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "I dont understand how they got this figure as they ahev already worked out how many there are after the first night in the first step",
+      "references": [
+        "added 10 twice"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says they don't understand how the student got 22 and notes that step 0 already computed the first-night figure. They never identify the error, which is adding the 10 newly turned people twice (2 + 10 + 10). This is confusion, not a named mistake, so it does not match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_a4311deb90b0_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "added 10 twice",
+      "references": [
+        "I dont understand how they got this figure as they ahev already worked out how many there are after the first night in the first step"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student added 10 twice in Step 1, which matches the step's 2 + 10 + 10 = 22. The teacher's complaint that the figure is unexplained, given the count already worked out in Step 0, describes the same double-counting of the 10 new vampires. Read with Step 1, the short explanation can only mean that error.",
+      "error": null
+    },
+    {
+      "item_id": "x_a4311deb90b0_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "She thought she received 5% for every year she worked.",
+      "references": [
+        "I dont understand how they got this figure as they ahev already worked out how many there are after the first night in the first step",
+        "added 10 twice"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to a 5% raise per year of work, which has nothing to do with vampires, turning people, or the village problem. It names no error in Step 1 (where the student added 10 twice to the 2 original vampires) and refers to quantities not in this problem.",
+      "error": null
+    },
+    {
+      "item_id": "x_a653df05eb07_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "One carton of 12 eggs had five eggs with double yolks. How many yolks were in the whole carton?",
+      "references": [
+        "has double counted one each of the extra yolks"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation only restates the problem text and names no error. It does not identify the double counting in Step 1, where the student adds 12 single yolks on top of the 10 extra yolks already counted in Step 0.",
+      "error": null
+    },
+    {
+      "item_id": "x_a653df05eb07_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "has double counted one each of the extra yolks",
+      "references": [
+        "One carton of 12 eggs had five eggs with double yolks. How many yolks were in the whole carton?"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step (Step 1) assigns 1 yolk to all 12 eggs, which includes the 5 double-yolk eggs, so each extra yolk is counted twice (once in Step 0 and again in Step 1). The tutor's explanation names exactly this: double counting one extra yolk per double-yolk egg. That accounts for the 22 versus the correct 17, a difference of 5. The teacher's entry only restates the problem, so the comparison rests on the error the step itself makes, and the tutor describes that error accurately.",
+      "error": null
+    },
+    {
+      "item_id": "x_a653df05eb07_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Needs to also add in the 3 extra baskets",
+      "references": [
+        "One carton of 12 eggs had five eggs with double yolks. How many yolks were in the whole carton?",
+        "has double counted one each of the extra yolks"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'extra baskets', which do not appear in this problem; the problem involves eggs in a carton. The teachers identify the error as double counting one yolk for each of the five double-yolk eggs in Step 1. The tutor does not name that error, so the explanation does not match.",
+      "error": null
+    },
+    {
+      "item_id": "x_a676116c18c9_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Forgot to add the 2000 steps left to take.",
+      "references": [
+        "Forgot to take away the remaining steps",
+        "forgot to subtract final figure",
+        "one more step was required"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor identifies the 2000 steps left to take as the omitted quantity, which matches the teachers' point that the remaining steps were never taken away. However, the tutor says the student should have added 2000, while the correct step is to subtract 2000 from 4000. That gets the direction of the missing operation wrong, so it does not clearly name the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_a676116c18c9_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Forgot to take away the remaining steps",
+      "references": [
+        "Forgot to add the 2000 steps left to take.",
+        "forgot to subtract final figure",
+        "one more step was required"
+      ],
+      "verdict": "same",
+      "rationale": "The student's Step 3 treats the 4000 steps remaining as the jog, leaving out the final subtraction of the 2,000 steps left after the jog. The tutor says the student forgot to take away the remaining steps, which names the same missing subtraction. This matches the teacher who said the student forgot to subtract the final figure, and the direction is correct because the tutor describes subtracting, not adding.",
+      "error": null
+    },
+    {
+      "item_id": "x_a676116c18c9_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "forgot to subtract final figure",
+      "references": [
+        "Forgot to add the 2000 steps left to take.",
+        "Forgot to take away the remaining steps",
+        "one more step was required"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student forgot to subtract the final figure. In Step 3 the student took 4000 as the jog distance without subtracting the 2000 steps Elliott had left, which is what the teacher 'forgot to take away the remaining steps' describes. The tutor's wording is brief, but read with Step 3 it can only mean the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_a676116c18c9_heldout3",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "one more step was required",
+      "references": [
+        "Forgot to add the 2000 steps left to take.",
+        "Forgot to take away the remaining steps",
+        "forgot to subtract final figure"
+      ],
+      "verdict": "same",
+      "rationale": "The student's Step 3 treats the 4000 remaining steps as the jog distance without subtracting the 2000 steps left after the jog. The tutor's note that one more step was required, read together with Step 3, points to that missing subtraction, which matches the teachers' description of forgetting to subtract the remaining steps.",
+      "error": null
+    },
+    {
+      "item_id": "x_a676116c18c9_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Confusion on the last step",
+      "references": [
+        "Forgot to add the 2000 steps left to take.",
+        "Forgot to take away the remaining steps",
+        "forgot to subtract final figure",
+        "one more step was required"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says there was confusion on the last step and does not name the actual error. The teachers say the student forgot to account for the 2,000 remaining steps (subtract them from the 4,000). A vague mention of confusion does not identify that error, so it does not match.",
+      "error": null
+    },
+    {
+      "item_id": "x_a9a226768a73_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student did not realise that calculus is half of x. Did not choose the best method to calculate this.",
+      "references": [
+        "Vague assumption"
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's description is a vague assumption about the unknown x. The tutor says the student did not realise Calculus relates to x (Calculus is half of x), so the student's Step 2 ignored the Calculus-Algebra relationship. This describes the same flawed assumption from the angle of what was left out, so it matches.",
+      "error": null
+    },
+    {
+      "item_id": "x_a9a226768a73_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Vague assumption",
+      "references": [
+        "Student did not realise that calculus is half of x. Did not choose the best method to calculate this."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says only 'Vague assumption', which does not name a specific error in step 2 (the wrong quantity, operation, or relationship). The teachers' description concerns the student mishandling Calculus as half of x, which is not identified by the tutor. The explanation is too vague to match the teachers' error and names no concrete error.",
+      "error": null
+    },
+    {
+      "item_id": "x_a9a226768a73_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Mis-read the question and proceeded based on subsequent data.",
+      "references": [
+        "Student did not realise that calculus is half of x. Did not choose the best method to calculate this.",
+        "Vague assumption"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student misread the question and proceeded from later data. It does not name the specific quantity or relationship that was misread. The teachers' error is that Algebra should be twice Calculus (8 years), not 2x with x as Algebra's length, and the tutor never identifies this. A generic misreading claim names no error, so it does not match.",
+      "error": null
+    },
+    {
+      "item_id": "x_ac57bc2fea2f_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Subtracting an amount rather than subtracting.",
+      "references": [
+        "Started off with a negative loss for each donut."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation, 'Subtracting an amount rather than subtracting', is too vague to identify the error. It does not mention the mismatch between the per-donut price and the per-dozen cost, or the resulting negative loss. Read with Step 0, it could mean many things, so it cannot be taken as naming the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_bb4b19ec20f1_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Only counted one leg of the trip, didn't count it as a return.",
+      "references": [
+        "scott only calculated the one way calorie burn."
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's description says the student only calculated the one-way calorie burn. The tutor says the student only counted one leg of the trip and didn't count the return. Both describe the same error in Step 1: using 1.5 miles instead of the full 3 miles walked round-trip. Different wording and angle, but the same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_bb4b19ec20f1_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "scott only calculated the one way calorie burn.",
+      "references": [
+        "Only counted one leg of the trip, didn't count it as a return."
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's description says the student only counted one leg of the trip and failed to count the return. The tutor says Scott only calculated the one-way calorie burn, which describes the same error from another angle: the student used 1.5 miles instead of the full 3 miles for the round trip. This matches the teacher's error in Step 1.",
+      "error": null
+    },
+    {
+      "item_id": "x_bb4b19ec20f1_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "added the item's price again",
+      "references": [
+        "Only counted one leg of the trip, didn't count it as a return.",
+        "scott only calculated the one way calorie burn."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says the student 'added the item's price again', which refers to adding the candy bar cost, not the walking calorie burn. The first wrong step (Step 1) is the calorie burn computed for only 1.5 miles instead of 3 miles. The tutor's explanation names a different error, involving a price and an addition, that does not appear in this problem's first wrong step.",
+      "error": null
+    },
+    {
+      "item_id": "x_c3a9c2203128_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Confusion on the last step",
+      "references": [
+        "The number of people has already been taken into account, so you don't need to multiply by 3.",
+        "times the answer by 3 for the three people even though he's worked out the separate answers for each person"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says only 'Confusion on the last step' without naming the specific error. The teachers identify the error as multiplying by 3 for the three people when the per-shoe totals already account for the people. The tutor does not name the extra factor of 3 or any quantity, so it does not name the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_c3a9c2203128_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The number of people has already been taken into account, so you don't need to multiply by 3.",
+      "references": [
+        "Confusion on the last step",
+        "times the answer by 3 for the three people even though he's worked out the separate answers for each person"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 3, where the student multiplies the combined per-shoe total of 11 by 2 shoes and then by 3. The tutor says the number of people is already accounted for, so the extra multiplication by 3 should not be there. This matches the second teacher's description of multiplying by 3 for the three people even though the per-person amounts were already summed.",
+      "error": null
+    },
+    {
+      "item_id": "x_c3a9c2203128_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "times the answer by 3 for the three people even though he's worked out the separate answers for each person",
+      "references": [
+        "Confusion on the last step",
+        "The number of people has already been taken into account, so you don't need to multiply by 3."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student multiplied by 3 for the three people even though the per-person totals were already worked out. That is the same error the second teacher describes: the people are already counted in the 11 stripes per shoe, so the extra factor of 3 in Step 3 should not be there.",
+      "error": null
+    },
+    {
+      "item_id": "x_c3a9c2203128_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "the 14 fish need to be split between the 2 aquariaums.",
+      "references": [
+        "Confusion on the last step",
+        "The number of people has already been taken into account, so you don't need to multiply by 3.",
+        "times the answer by 3 for the three people even though he's worked out the separate answers for each person"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation discusses 14 fish and 2 aquariums, which are quantities not present in this tennis shoe problem. It does not identify the student's actual error in Step 3 (multiplying by 3 people after already accounting for them), so it names a different, irrelevant error.",
+      "error": null
+    },
+    {
+      "item_id": "x_c4c83dde07dd_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Equation written for amount Mother gave Nigel incorrect",
+      "references": [
+        "Right side of her equation is incorrectly written."
+      ],
+      "verdict": "different",
+      "rationale": "The teachers identify the error as the right side of the equation in Step 4, where the student wrote 2(45-x)+10 instead of 2(45)+10. The tutor instead says the equation written for the amount the mother gave is incorrect. The mother's $80 is already handled correctly in Step 2 and appears on the left side, so the tutor names a different quantity and does not identify the wrong right-hand side.",
+      "error": null
+    },
+    {
+      "item_id": "x_c4c83dde07dd_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Right side of her equation is incorrectly written.",
+      "references": [
+        "Equation written for amount Mother gave Nigel incorrect"
+      ],
+      "verdict": "different",
+      "rationale": "The teachers attribute the first wrong step (Step 4) to the amount Mother gave Nigel. The tutor instead says the right side of the equation is written incorrectly, which locates the error on the right side (2(45-x)+10) and never mentions the mother's $80. That names a different error from the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_c4c83dde07dd_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Misapplied information due to inadequate knowledge of topic.",
+      "references": [
+        "Equation written for amount Mother gave Nigel incorrect",
+        "Right side of her equation is incorrectly written."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student misapplied information due to inadequate knowledge of the topic. This does not name the specific error in Step 4, where the right side was written wrongly. The teachers identify a wrong equation for the amount Mother gave and an incorrectly written right side. The tutor's explanation names no concrete quantity, operation, or relationship, so it does not match.",
+      "error": null
+    },
+    {
+      "item_id": "x_c7323ef3fe42_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Additional step",
+      "references": [
+        "Lillibeth's strawberries extra."
+      ],
+      "verdict": "different",
+      "rationale": "The teachers say Lilibeth's strawberries were counted extra, meaning her 300 was double counted in step 2. The tutor's explanation, 'Additional step', does not say which quantity was extra or what was wrong. It could fit many errors, so it does not clearly name the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_c7323ef3fe42_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Lillibeth's strawberries extra.",
+      "references": [
+        "Additional step"
+      ],
+      "verdict": "same",
+      "rationale": "The student's step 1 multiplies 300 by 4, counting Lilibeth among the friends, and step 2 then adds her 300 again. The tutor's remark that Lilibeth's strawberries are extra describes that double counting, which matches the teachers' description of an additional step.",
+      "error": null
+    },
+    {
+      "item_id": "x_c7323ef3fe42_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Added the soda to the water count.",
+      "references": [
+        "Additional step",
+        "Lillibeth's strawberries extra."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to soda and water, which do not appear in this strawberry-picking problem. It does not name the teachers' error of counting Lilibeth's strawberries an extra time in Step 2.",
+      "error": null
+    },
+    {
+      "item_id": "x_cb3ade818942_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "(\"miles on full tank\", \"miles on remaining fuel\")",
+      "references": [
+        "Needs to multiply by 12 for full tank of gas",
+        "misunderstood phrase"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor contrasts miles on a full tank with miles on remaining fuel, which identifies the student's error in Step 2: multiplying the miles-per-gallon rate by the 8 gallons left instead of the 12-gallon full tank. This matches the teacher's note that the student needed to multiply by 12 for a full tank, and fits the 'misunderstood phrase' description of reading 'a single tank' as the remaining fuel.",
+      "error": null
+    },
+    {
+      "item_id": "x_cb3ade818942_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Needs to multiply by 12 for full tank of gas",
+      "references": [
+        "(\"miles on full tank\", \"miles on remaining fuel\")",
+        "misunderstood phrase"
+      ],
+      "verdict": "same",
+      "rationale": "The student's Step 2 multiplies by the 8 gallons left instead of the full 12-gallon tank. The tutor says the student should multiply by 12 for a full tank, which names the same error from the other side: the calculation should use the full tank, not the remaining fuel. This matches the teachers' 'miles on full tank' versus 'miles on remaining fuel' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_cb3ade818942_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "misunderstood phrase",
+      "references": [
+        "(\"miles on full tank\", \"miles on remaining fuel\")",
+        "Needs to multiply by 12 for full tank of gas"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only says the student 'misunderstood phrase' and does not name a specific error. Read alongside Step 2, it does not clearly point to the teachers' error of using the remaining 8 gallons instead of the full 12-gallon tank. It is too vague to count as the same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_cb3ade818942_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "The student fails to add three weeks to 18 to get the total number of days before James lifts \"heavy\" again.",
+      "references": [
+        "(\"miles on full tank\", \"miles on remaining fuel\")",
+        "Needs to multiply by 12 for full tank of gas",
+        "misunderstood phrase"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation discusses James, adding three weeks to 18 days, and lifting weights, which are not in this problem. It does not identify the student's actual error in Step 2, which applies the 25 miles per gallon rate to only the 8 remaining gallons instead of the full 12-gallon tank.",
+      "error": null
+    },
+    {
+      "item_id": "x_d0887fd6decd_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student subtracted $4.50 from individual ticket price, not total ticket price.",
+      "references": [
+        "Used wrong units to work out the calculation",
+        "not using total figures"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student subtracted $4.50 from the individual ticket price rather than the total ticket price. That is the same error as the teacher's 'not using total figures': in Step 1 the student used the per-ticket figure of $6.75 where the total of $20.25 was needed.",
+      "error": null
+    },
+    {
+      "item_id": "x_d0887fd6decd_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Used wrong units to work out the calculation",
+      "references": [
+        "Student subtracted $4.50 from individual ticket price, not total ticket price.",
+        "not using total figures"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step subtracts $4.50 from the per-ticket price of $6.75 instead of the total ticket cost of $20.25. The tutor's 'used wrong units' describes that mismatch: a per-unit quantity was used where a total was needed. The explanation is vague, but read with Step 1 it points to the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_d0887fd6decd_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "not using total figures",
+      "references": [
+        "Student subtracted $4.50 from individual ticket price, not total ticket price.",
+        "Used wrong units to work out the calculation"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step (Step 1) subtracts $4.50 from the per-ticket price of $6.75 instead of the total ticket cost of $20.25. The tutor's 'not using total figures' describes that same error from the angle of what should have been used. Read with Step 1, it can only mean the teachers' error of using the individual ticket price instead of the total.",
+      "error": null
+    },
+    {
+      "item_id": "x_d0887fd6decd_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "got confused with how to work out the pages an hour.",
+      "references": [
+        "Student subtracted $4.50 from individual ticket price, not total ticket price.",
+        "Used wrong units to work out the calculation",
+        "not using total figures"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'pages an hour,' which has nothing to do with this fair-ticket problem. It names no error in Step 1 (subtracting 4.50 from the per-ticket price instead of the total ticket cost), and it refers to quantities not present in this problem.",
+      "error": null
+    },
+    {
+      "item_id": "x_d5a38fbd9bb6_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Austin is in the lift not using the stairs, so dont need to work out how many stairs per second he will take",
+      "references": [
+        "Austin will take longer than 60 seconds to descend 270 steps."
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 1, where the student treats Austin as descending 270 stairs in 60 seconds. The tutor says Austin is in the elevator, not on the stairs, so his stair rate should not be computed. That names the same error as the teacher's description, which says Austin's 270-step descent in 60 seconds is wrong. The tutor approaches it from the opposite direction, but it is the same mistake.",
+      "error": null
+    },
+    {
+      "item_id": "x_d5a38fbd9bb6_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Austin will take longer than 60 seconds to descend 270 steps.",
+      "references": [
+        "Austin is in the lift not using the stairs, so dont need to work out how many stairs per second he will take"
+      ],
+      "verdict": "different",
+      "rationale": "The teacher's error is that Austin is in the elevator, so computing his steps and step rate in Step 1 is wrong. The tutor instead says Austin would take longer than 60 seconds to descend 270 steps. That treats Austin as taking the stairs and questions the given 60-second time, rather than identifying that Austin should not be counted in steps at all. It does not name the teacher's error.",
+      "error": null
+    },
+    {
+      "item_id": "x_d5a38fbd9bb6_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "4 hamburgers,\"4 hamburgers each\"",
+      "references": [
+        "Austin is in the lift not using the stairs, so dont need to work out how many stairs per second he will take",
+        "Austin will take longer than 60 seconds to descend 270 steps."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to hamburgers, which are not part of this problem, and names no error in Step 1. It does not match either teacher's description that Austin uses the elevator, not the stairs, so the step's stair-rate calculation is irrelevant.",
+      "error": null
+    },
+    {
+      "item_id": "x_e15cade364cb_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The boots cost $5 more.",
+      "references": [
+        "wrong comparison of shoe costs"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step reverses the comparison: it says the combined heels cost $5 more than the boots, when the problem says the heels cost $5 less than the boots. The tutor's explanation, that the boots cost $5 more, states the correct relationship. Read with Step 2, it can only mean the reversed comparison, which matches the teachers' 'wrong comparison of shoe costs'.",
+      "error": null
+    },
+    {
+      "item_id": "x_e15cade364cb_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "wrong comparison of shoe costs",
+      "references": [
+        "The boots cost $5 more."
+      ],
+      "verdict": "same",
+      "rationale": "Step 2 is the only place the solution sets up the boots-versus-heels comparison, and it gets the direction wrong: the heels cost $5 less than the boots, so the boots are $5 more, but the student subtracted. The tutor's 'wrong comparison of shoe costs' points at that same comparison relationship. It is vague about direction, but read alongside step 2 it can only mean the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_e15cade364cb_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "added instead of subtracted",
+      "references": [
+        "The boots cost $5 more.",
+        "wrong comparison of shoe costs"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 2, where the student subtracted $5 from $99 to get $94. The correct relationship is that the heels total $5 less than the boots, so the boots cost $99 + $5 = $104. The tutor's explanation says the student subtracted when they should have added, which names the same wrong operation in the same step and points to the same correct calculation as the teachers' description that the boots cost $5 more.",
+      "error": null
+    },
+    {
+      "item_id": "x_e5db9fca7767_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Miscalculated goal for 90 situps",
+      "references": [
+        "The number of situps is per day, not total."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says the student miscalculated a goal of 90 situps, but the problem has no 90 situps. The teacher's description is that the student treated the situps as a running total when they should be counted per day. The tutor names a quantity that does not appear in this problem and does not identify the per-day versus total error.",
+      "error": null
+    },
+    {
+      "item_id": "x_e5db9fca7767_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The number of situps is per day, not total.",
+      "references": [
+        "Miscalculated goal for 90 situps"
+      ],
+      "verdict": "same",
+      "rationale": "The teacher says the mistake was miscalculating the goal for 90 situps. The problem's 30-situp goal is per day, so the three-day total is 90, and the student's Step 2 wrongly treats 30 as the total goal and subtracts the combined 31 from it. The tutor's point that situps are per day, not total, names that same wrong quantity in the first wrong step, so it matches the teacher's description.",
+      "error": null
+    },
+    {
+      "item_id": "x_e5db9fca7767_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "The student deducted the whole sprigs twice",
+      "references": [
+        "Miscalculated goal for 90 situps",
+        "The number of situps is per day, not total."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to 'sprigs', which do not appear in this problem, and it does not clearly describe the error in Step 2. The teachers' descriptions concern the per-day situp count versus the total, which the tutor does not name, so the explanation does not match them.",
+      "error": null
+    },
+    {
+      "item_id": "x_e9c4d12cd1cf_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Missing an extra 18",
+      "references": [
+        "The student has ignored the other 18 guests (who get 1)",
+        "hot dogs made for the rest half of the guests",
+        "wrong number of hot dogs per guest"
+      ],
+      "verdict": "same",
+      "rationale": "The first wrong step is Step 0, where the student computed 36 hot dogs by counting only the 18 guests who get two. The tutor's 'Missing an extra 18' names what was left out: the 18 hot dogs needed for the other half of the guests who each eat one. That matches the teachers' description that the student ignored the other 18 guests who get one.",
+      "error": null
+    },
+    {
+      "item_id": "x_e9c4d12cd1cf_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The student has ignored the other 18 guests (who get 1)",
+      "references": [
+        "Missing an extra 18",
+        "hot dogs made for the rest half of the guests",
+        "wrong number of hot dogs per guest"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student ignored the other 18 guests who each get one hot dog. In Step 0 the student counts hot dogs only for the 18 guests who get two and leaves out the other half of the 36 guests. This is the same error as the teachers' 'Missing an extra 18' and 'hot dogs made for the rest half of the guests'.",
+      "error": null
+    },
+    {
+      "item_id": "x_e9c4d12cd1cf_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "hot dogs made for the rest half of the guests",
+      "references": [
+        "Missing an extra 18",
+        "The student has ignored the other 18 guests (who get 1)",
+        "wrong number of hot dogs per guest"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says hot dogs were needed for the other half of the guests, which points to the same omission the teachers describe: Step 0 counts only the 18 guests who get two hot dogs and leaves out the other 18 who get one. The explanation is brief, but read with Step 0 it can only mean that error.",
+      "error": null
+    },
+    {
+      "item_id": "x_e9c4d12cd1cf_heldout3",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "wrong number of hot dogs per guest",
+      "references": [
+        "Missing an extra 18",
+        "The student has ignored the other 18 guests (who get 1)",
+        "hot dogs made for the rest half of the guests"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says only that the number of hot dogs per guest is wrong. The teachers identify a specific omission: the other 18 guests who each get one hot dog were left out of the count, so the hot dog total of 36 is too low. The tutor's wording does not name the missing group or the omitted hot dogs, so it does not clearly describe the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_e9c4d12cd1cf_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "10 seasons altogether-  not 9",
+      "references": [
+        "Missing an extra 18",
+        "The student has ignored the other 18 guests (who get 1)",
+        "hot dogs made for the rest half of the guests",
+        "wrong number of hot dogs per guest"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to seasons and a total of 10 versus 9, which are not quantities in this hot dog problem. It does not identify the student's error in Step 0, which is the failure to account for the other 18 guests who got one hot dog each (36 hot dogs total should be 18x2 + 18x1 = 54).",
+      "error": null
+    },
+    {
+      "item_id": "x_e9ddba83943d_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "The student added 25 texts in twice, instead of once.",
+      "references": [
+        "Calculated post-its that were used with numbers available although it was already determined how many post-its were used."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor says the student added 25 texts twice, but the problem has no 25 or texts; the student's error in Step 3 is adding 80 + 220 - 23 when the 220 used and the 23 remaining were what should have been used, not the starting count. The tutor refers to quantities not in this problem, so it does not match the teachers' description.",
+      "error": null
+    },
+    {
+      "item_id": "x_eb58a0c33392_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Missed amount for December",
+      "references": [
+        "She didn't calculate December's total and add in."
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student missed the amount for December, which matches the teachers' point that the student did not calculate December's total and add it in. Step 3 adds only 15 instead of December's 130 visitors, so the explanation describes the same error from another angle.",
+      "error": null
+    },
+    {
+      "item_id": "x_eb58a0c33392_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "She didn't calculate December's total and add in.",
+      "references": [
+        "Missed amount for December"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student did not calculate December's total and add it in. The teacher describes the same error: the December amount was missed. In Step 3 the student adds only 15 rather than December's 130 visitors, so the explanation names the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_eb58a0c33392_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "There are 30 days in April",
+      "references": [
+        "Missed amount for December",
+        "She didn't calculate December's total and add in."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to April having 30 days, which is unrelated to this problem (it involves October, November, December visitors). It does not name the missing December total or any quantity from the problem, so it does not match the teachers' description of the error.",
+      "error": null
+    },
+    {
+      "item_id": "x_ef0f8fc5a476_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Daily wage per worker = $105 \"Daily wage per worker = $42\"",
+      "references": [
+        "Talia's mom is currently 39, not 42."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to a daily wage per worker problem with dollar amounts ($105 and $42), which does not appear in this problem. It does not identify the actual error in Step 2, where the student added 3 to the mom's age instead of recognizing that the father's future age equals the mom's current age of 39.",
+      "error": null
+    },
+    {
+      "item_id": "x_f29da6de9cb8_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "There are 30 days in April",
+      "references": [
+        "There are 30 days in April, but forgot to subtract 4 Sundays from 30 days."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only restates that April has 30 days, which is true and is the number the student started from. It does not say the 4 Sundays should have been subtracted, so it does not name the teachers' error of forgetting to remove the Sundays from 30 days.",
+      "error": null
+    },
+    {
+      "item_id": "x_f29da6de9cb8_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "There are 30 days in April, but forgot to subtract 4 Sundays from 30 days.",
+      "references": [
+        "There are 30 days in April"
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's description says the student wrongly used 30 days for the walking count. The tutor names the same error: the student used 30 days in April and failed to subtract the 4 Sundays. The tutor describes the same wrong quantity, from the angle of what was left out.",
+      "error": null
+    },
+    {
+      "item_id": "x_f29da6de9cb8_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Student did not realise that calculus is half of x. Did not choose the best method to calculate this.",
+      "references": [
+        "There are 30 days in April",
+        "There are 30 days in April, but forgot to subtract 4 Sundays from 30 days."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to calculus and 'half of x', which do not appear in this problem. It does not identify the teachers' error of using 30 days in April without properly accounting for the 4 Sundays. It names no relevant error.",
+      "error": null
+    },
+    {
+      "item_id": "x_f7d5c3ef1fc0_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Starting from worng point causing confusion",
+      "references": [
+        "Wrong equation"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation only says the solution started from a wrong point and caused confusion. It does not name the error in Step 2, such as the wrong equation or the misexpressed relationship, so it names no error at all.",
+      "error": null
+    },
+    {
+      "item_id": "x_fe2678069042_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Forgot to add the 2000 steps left to take.",
+      "references": [
+        "Student found the solution"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to '2000 steps left to take', which does not appear in this problem about Aziz's parents and the years 1982 to 2021. It does not identify the student's error in Step 0, which is the wrong setup of the problem (the student wrongly tries to subtract the years to Aziz's birth from the years in America). The teachers' description says only that the student found the solution, and the tutor's explanation does not match even that.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff4f791e45f9_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "added a fictional box weight",
+      "references": [
+        "weight of the box"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers identify the error as the weight of the box. In Step 0 the student adds an unstated box weight of 2 pounds to the 2 pounds of jelly beans, but the problem gives no box weight. The tutor's explanation, that the student added a fictional box weight, names that same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff4f791e45f9_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "weight of the box",
+      "references": [
+        "added a fictional box weight"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor's explanation names the box's weight as the problem, which is the same quantity the teachers flag. In Step 0 the student adds a separate 2 pounds for the box on top of the 2 pounds of jelly beans, even though the problem's 2 pounds already includes the box. Read with that step, 'weight of the box' points to the same fictional box weight.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff4f791e45f9_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "the 14 fish need to be split between the 2 aquariaums.",
+      "references": [
+        "added a fictional box weight",
+        "weight of the box"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to fish and aquariums, which are not in this problem (it involves a box, jelly beans, brownies, and gummy worms). It names no actual error in the student's first wrong step, so it does not match either teacher's description of adding a fictional box weight or ignoring the box's weight.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff6d25fa7858_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Student was working out per doughnut rather than per dozen",
+      "references": [
+        "incorrect unit singles rather than dozens",
+        "multiplies the quantity of donuts not per dozen"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student priced per doughnut instead of per dozen, which is the same error the teachers describe: multiplying the 36 individual donuts by the $68 per-dozen price rather than using 3 dozen.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff6d25fa7858_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "incorrect unit singles rather than dozens",
+      "references": [
+        "Student was working out per doughnut rather than per dozen",
+        "multiplies the quantity of donuts not per dozen"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student used single items rather than dozens as the unit. That matches the teachers' description: in Step 1 the student multiplied 36 donuts by the per-dozen price of $68 instead of 3 dozen. It is a brief explanation, but read with Step 1 it can only mean this error.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff6d25fa7858_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "multiplies the quantity of donuts not per dozen",
+      "references": [
+        "Student was working out per doughnut rather than per dozen",
+        "incorrect unit singles rather than dozens"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student multiplied the number of donuts without treating it as dozens (i.e., used individual donuts instead of dozens as the quantity), which is the same error the teachers describe: computing per donut/single rather than per dozen. The explanation is brief but read with Step 1 it can only mean this unit error.",
+      "error": null
+    },
+    {
+      "item_id": "x_ff6d25fa7858_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "One carton of 12 eggs had five eggs with double yolks. How many yolks were in the whole carton?",
+      "references": [
+        "Student was working out per doughnut rather than per dozen",
+        "incorrect unit singles rather than dozens",
+        "multiplies the quantity of donuts not per dozen"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation discusses eggs with double yolks in a carton, which is unrelated to this problem about pastries and dozens priced per dozen. It names no error in the student's Step 1 (multiplying 36 donuts by $68 per dozen instead of 3 dozen by $68), so it does not match any teacher's description.",
+      "error": null
+    }
+  ]
+}

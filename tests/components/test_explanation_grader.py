@@ -54,3 +54,14 @@ def test_invalid_output_returns_explicit_error(monkeypatch):
 def test_judgement_rejects_unknown_label():
     with pytest.raises(ValidationError):
         eg.Judgement(rationale="r", verdict="maybe")
+
+
+def test_reference_solution_is_sent_only_when_the_prompt_asks_for_it():
+    inp = eg.Input(**ITEM, reference_solution="12 + 3 = 15")
+    assert "Reference solution" not in eg.message(inp, eg.uses_reference(eg.load_prompt("explanation_grader/v4")))
+    assert "12 + 3 = 15" in eg.message(inp, eg.uses_reference(eg.load_prompt("explanation_grader/v6")))
+
+
+def test_prompt_needing_a_reference_solution_fails_explicitly_without_one():
+    out = eg.run(eg.Input(**ITEM), model="m", prompt_version="explanation_grader/v6")
+    assert out.verdict is None and "reference solution" in out.error

@@ -1,0 +1,228 @@
+{
+  "component": "profile_aggregator",
+  "split": "dev",
+  "reply_scorer_model": "claude-sonnet-5-5",
+  "reply_scorer_prompt": "reply_scorer/v5",
+  "reply_scorer_effort": "low",
+  "n_assessments": 1,
+  "n_replies": 20,
+  "scorer_errors": 0,
+  "min_occurrences": 3,
+  "margin": 0.0,
+  "margin_chosen_on": "dev",
+  "target": "top-1 >= 0.80, false-weakness <= 0.20 at 20 replies (DM-6)",
+  "summary": {
+    "n": 1,
+    "top1": 1.0,
+    "top1_ci95": [
+      1.0,
+      1.0
+    ],
+    "false_weakness": 0.0,
+    "false_weakness_ci95": [
+      0.0,
+      0.0
+    ],
+    "predicted_weaknesses": 1,
+    "false_weaknesses": 0
+  },
+  "by_length": {
+    "5": {
+      "n": 1,
+      "top1": 1.0,
+      "top1_ci95": [
+        1.0,
+        1.0
+      ],
+      "false_weakness": 0.0,
+      "false_weakness_ci95": [
+        0.0,
+        0.0
+      ],
+      "predicted_weaknesses": 0,
+      "false_weaknesses": 0
+    },
+    "10": {
+      "n": 1,
+      "top1": 0.0,
+      "top1_ci95": [
+        0.0,
+        0.0
+      ],
+      "false_weakness": 1.0,
+      "false_weakness_ci95": [
+        1.0,
+        1.0
+      ],
+      "predicted_weaknesses": 1,
+      "false_weaknesses": 1
+    },
+    "15": {
+      "n": 1,
+      "top1": 0.0,
+      "top1_ci95": [
+        0.0,
+        0.0
+      ],
+      "false_weakness": 1.0,
+      "false_weakness_ci95": [
+        1.0,
+        1.0
+      ],
+      "predicted_weaknesses": 1,
+      "false_weaknesses": 1
+    },
+    "20": {
+      "n": 1,
+      "top1": 1.0,
+      "top1_ci95": [
+        1.0,
+        1.0
+      ],
+      "false_weakness": 0.0,
+      "false_weakness_ci95": [
+        0.0,
+        0.0
+      ],
+      "predicted_weaknesses": 1,
+      "false_weaknesses": 0
+    }
+  },
+  "margin_sweep": {
+    "0.0": {
+      "5": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      },
+      "10": {
+        "top1": 0.0,
+        "false_weakness": 1.0
+      },
+      "15": {
+        "top1": 0.0,
+        "false_weakness": 1.0
+      },
+      "20": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      }
+    },
+    "0.05": {
+      "5": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      },
+      "10": {
+        "top1": 0.0,
+        "false_weakness": 1.0
+      },
+      "15": {
+        "top1": 0.0,
+        "false_weakness": 1.0
+      },
+      "20": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      }
+    },
+    "0.1": {
+      "5": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      },
+      "10": {
+        "top1": 0.0,
+        "false_weakness": 1.0
+      },
+      "15": {
+        "top1": 0.0,
+        "false_weakness": 1.0
+      },
+      "20": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      }
+    },
+    "0.15": {
+      "5": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      },
+      "10": {
+        "top1": 0.0,
+        "false_weakness": 1.0
+      },
+      "15": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      },
+      "20": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      }
+    },
+    "0.2": {
+      "5": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      },
+      "10": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      },
+      "15": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      },
+      "20": {
+        "top1": 1.0,
+        "false_weakness": 0.0
+      }
+    }
+  },
+  "baseline_majority": {
+    "top_weakness": "no_mistake_location",
+    "top1": 1.0
+  },
+  "gold_top": {
+    "no_mistake_location": 1
+  },
+  "predicted_top": {
+    "no_mistake_location": 1
+  },
+  "top1_by_tutor": {
+    "Expert": 1.0
+  },
+  "cost_usd": 0.07,
+  "assessments": [
+    {
+      "assessment_id": "a_dev_Expert_0",
+      "tutor": "Expert",
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
+      "predicted_reported": [
+        "no_mistake_location"
+      ],
+      "gold_rates": {
+        "no_mistake_location": 0.2,
+        "no_guidance": 0.15,
+        "misses_mistake": null,
+        "misexplains_mistake": null,
+        "no_mistake_identification": 0.0,
+        "not_actionable": 0.0
+      },
+      "predicted_rates": {
+        "no_mistake_location": 0.3,
+        "misses_mistake": null,
+        "misexplains_mistake": null,
+        "no_mistake_identification": 0.15,
+        "no_guidance": 0.15,
+        "not_actionable": 0.0
+      }
+    }
+  ]
+}

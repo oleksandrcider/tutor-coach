@@ -30,7 +30,7 @@ Business context and success criteria: `docs/01_business_understanding/`. Read t
 
 ## Stack (reasons in `docs/01_business_understanding/04_project_plan.md`)
 Python 3.11+ with `uv` · Anthropic Python SDK, structured outputs into pydantic models · plain-Python pipeline, no agent framework · Langfuse tracing · Streamlit UI · SQLite + JSONL · scikit-learn metrics · pytest + ruff.
-Model per component is chosen in phase 4.1 by measured comparison on dev; don't hard-code a model id outside config. LLM budget target: ≤ $30 total — use caching and the Batch API for eval runs.
+Model per component is chosen in phase 4.1 by measured comparison on dev; don't hard-code a model id outside config. LLM budget target: ≤ $35 total (raised from $30, D-19) — use caching and the Batch API for eval runs.
 
 ## Project layout
 ```
