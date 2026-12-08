@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}tutor-coach{% endblock %}</title>
-<link rel="preload" href="{{ url_for('static', path='fonts/schibsted-grotesk-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ url_for('static', path='fonts/literata-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ url_for('static', path='app.css') }}">
-<link rel="icon" href="{{ url_for('static', path='favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="bar">
@@ -28,6 +28,6 @@
 <main class="wrap">
 {% block main %}{% endblock %}
 </main>
-<script src="{{ url_for('static', path='app.js') }}" defer></script>
+<script src="/static/app.js" defer></script>
 </body>
 </html>
