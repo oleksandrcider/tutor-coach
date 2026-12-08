@@ -305,7 +305,7 @@ def _plain_metric(raw: str) -> str:
     t = re.sub(r"\((?:final|selected|drill cases|v\d|DM-|D-\d)[^)]*\)", "", t)
     t = re.sub(r",\s*test\b", "", t)
     t = re.sub(r",\s*(?:scorer|reader)?\s*(?:v\d+\s*·\s*\w+|\w+\s*·\s*v\d+)", "", t)
-    t = re.sub(r",\s*(?:30% bar|clean gold)", "", t)
+    t = re.sub(r",\s*(?:(?:fine below the )?[34]0% bar|clean gold)", "", t)
     t = t.replace("needs_work", "needs work").replace('"No"', "“No”")
     return re.sub(r"\s+", " ", t).strip(" ,")
 
@@ -447,6 +447,7 @@ def _needs_work_rows(rows: list[dict], facts: dict) -> tuple[list[dict], dict]:
     accuracy, fdr = rows
     limit = _find(r"≤\s*([\d.]+)", fdr["target"])
     facts = {**facts, "accuracy": accuracy, "baseline": res.get("baseline_majority", {}).get("flag_agreement"),
+             "baseline_flag": res.get("baseline_majority", {}).get("flag", "").replace("_", " "),
              "both": both, "human": human, "system": system,
              "other": sum(g != q and "needs_work" not in (g, q) for g, q in pairs),
              "opposite": sum({g, q} == {"needs_work", "fine"} for g, q in pairs)}

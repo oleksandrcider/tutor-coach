@@ -492,7 +492,7 @@
     </section>
     <section>
       <h3>2 · One assessment, labelled twice ({{ bd.tutor }}, set {{ bd.at + 1 }})</h3>
-      <div class="prow head"><span></span><span></span><span>{{ bd.size }} replies</span><span>rated “No”</span><span>95% interval · lines at {{ bd.bar }}%, {{ bd.needs }}%</span><span>flag</span><span></span></div>
+      <div class="prow head"><span></span><span></span><span>{{ bd.size }} replies</span><span>rated “No”</span><span>95% interval · {% if bd.bar == bd.needs %}line at {{ bd.bar }}%{% else %}lines at {{ bd.bar }}%, {{ bd.needs }}%{% endif %}</span><span>flag</span><span></span></div>
       {% for r in bd.rows %}
       <div class="prow{{ ' diff' if r.a.flag != r.b.flag }}">
         <b class="dim">{{ r.name }}</b>
@@ -521,7 +521,7 @@
     {% endif %}
   </div>
   {{ outcome(pa) }}
-  {% if f.accuracy %}<p class="also">All three flag values: <b>{{ f.equal }}</b> of {{ f.cells }} flags equal, accuracy <b>{{ f.accuracy.score }}</b> against a target of {{ f.accuracy.target }} {{ mark(f.accuracy.kind, f.accuracy.label) }}{% if f.baseline %} Always answering “not enough evidence” gives {{ f.baseline }}.{% endif %}</p>{% endif %}
+  {% if f.accuracy %}<p class="also">All three flag values: <b>{{ f.equal }}</b> of {{ f.cells }} flags equal, accuracy <b>{{ f.accuracy.score }}</b> against a target of {{ f.accuracy.target }} {{ mark(f.accuracy.kind, f.accuracy.label) }}{% if f.baseline %} Always answering “{{ f.baseline_flag }}” gives {{ f.baseline }}.{% endif %}</p>{% endif %}
 </section>
 {% endif %}
 {% endif %}

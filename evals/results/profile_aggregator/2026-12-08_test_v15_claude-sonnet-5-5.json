@@ -7,7 +7,7 @@
   "n_assessments": 32,
   "n_replies": 640,
   "scorer_errors": 0,
-  "bar": 0.3,
+  "bar": 0.4,
   "needs_work_rate": 0.4,
   "min_occurrences": 3,
   "rule": "needs_work: rate >= needs_work_rate and occurrences >= min_occurrences (D-23); fine: 95% Wilson interval below bar (D-21)",
@@ -21,10 +21,10 @@
   "target": "flag agreement >= 0.80, false-weakness (false needs_work) <= 0.20 at 20 replies (DM-6, D-21, D-23)",
   "summary": {
     "n": 32,
-    "flag_agreement": 0.805,
+    "flag_agreement": 0.859,
     "flag_agreement_ci95": [
-      0.719,
-      0.883
+      0.766,
+      0.938
     ],
     "opposite_flags": 0,
     "top1": 0.938,
@@ -64,10 +64,10 @@
     },
     "10": {
       "n": 32,
-      "flag_agreement": 0.883,
+      "flag_agreement": 0.836,
       "flag_agreement_ci95": [
-        0.82,
-        0.938
+        0.75,
+        0.914
       ],
       "opposite_flags": 0,
       "top1": 0.812,
@@ -85,10 +85,10 @@
     },
     "15": {
       "n": 32,
-      "flag_agreement": 0.875,
+      "flag_agreement": 0.906,
       "flag_agreement_ci95": [
-        0.82,
-        0.93
+        0.828,
+        0.969
       ],
       "opposite_flags": 0,
       "top1": 0.844,
@@ -106,10 +106,10 @@
     },
     "20": {
       "n": 32,
-      "flag_agreement": 0.805,
+      "flag_agreement": 0.859,
       "flag_agreement_ci95": [
-        0.719,
-        0.883
+        0.766,
+        0.938
       ],
       "opposite_flags": 0,
       "top1": 0.938,
@@ -130,12 +130,12 @@
     "top_weakness": "none",
     "top1": 0.594,
     "false_weakness": 0.0,
-    "flag": "not_enough_evidence",
-    "flag_agreement": 0.398
+    "flag": "fine",
+    "flag_agreement": 0.609
   },
   "ceiling_same_tutor": {
     "top1": 0.625,
-    "flag_agreement": 0.646,
+    "flag_agreement": 0.724,
     "false_weakness": 0.205,
     "pairs": 48,
     "gold_top_by_tutor": {
@@ -217,7 +217,7 @@
       "predicted_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "gold_rates": {
@@ -247,12 +247,12 @@
       "gold_flags": [
         "fine",
         "fine",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "predicted_flags": [
-        "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
+        "fine",
         "fine",
         "fine"
       ],
@@ -281,16 +281,16 @@
       "gold_reported": [],
       "predicted_reported": [],
       "gold_flags": [
+        "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "predicted_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
-        "not_enough_evidence"
+        "fine",
+        "fine"
       ],
       "gold_rates": {
         "misses_mistake": null,
@@ -319,7 +319,7 @@
       "gold_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "predicted_flags": [
@@ -359,13 +359,13 @@
       "gold_flags": [
         "fine",
         "fine",
-        "not_enough_evidence",
+        "fine",
         "needs_work"
       ],
       "predicted_flags": [
         "fine",
-        "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
+        "fine",
         "needs_work"
       ],
       "gold_rates": {
@@ -394,14 +394,14 @@
       "predicted_reported": [],
       "gold_flags": [
         "fine",
-        "not_enough_evidence",
+        "fine",
         "not_enough_evidence",
         "not_enough_evidence"
       ],
       "predicted_flags": [
         "fine",
-        "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
+        "fine",
         "not_enough_evidence"
       ],
       "gold_rates": {
@@ -473,15 +473,15 @@
         "not_actionable"
       ],
       "gold_flags": [
-        "not_enough_evidence",
-        "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
+        "fine",
+        "fine",
         "needs_work"
       ],
       "predicted_flags": [
-        "not_enough_evidence",
-        "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
+        "fine",
+        "fine",
         "needs_work"
       ],
       "gold_rates": {
@@ -524,7 +524,7 @@
         "needs_work",
         "needs_work",
         "needs_work",
-        "not_enough_evidence"
+        "fine"
       ],
       "gold_rates": {
         "no_mistake_location": 0.438,
@@ -553,13 +553,13 @@
       "gold_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "predicted_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "gold_rates": {
@@ -587,15 +587,15 @@
       "gold_reported": [],
       "predicted_reported": [],
       "gold_flags": [
+        "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
-        "not_enough_evidence",
-        "not_enough_evidence"
+        "fine",
+        "fine"
       ],
       "predicted_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "gold_rates": {
@@ -627,16 +627,16 @@
         "no_mistake_location"
       ],
       "gold_flags": [
-        "not_enough_evidence",
+        "fine",
         "needs_work",
-        "not_enough_evidence",
-        "not_enough_evidence"
+        "fine",
+        "fine"
       ],
       "predicted_flags": [
-        "not_enough_evidence",
+        "fine",
         "needs_work",
-        "not_enough_evidence",
-        "not_enough_evidence"
+        "fine",
+        "fine"
       ],
       "gold_rates": {
         "no_mistake_location": 0.4,
@@ -670,7 +670,7 @@
       ],
       "predicted_flags": [
         "fine",
-        "not_enough_evidence",
+        "fine",
         "fine",
         "fine"
       ],
@@ -772,15 +772,15 @@
       "predicted_reported": [],
       "gold_flags": [
         "fine",
-        "not_enough_evidence",
         "fine",
-        "not_enough_evidence"
+        "fine",
+        "fine"
       ],
       "predicted_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
-        "not_enough_evidence"
+        "fine",
+        "fine"
       ],
       "gold_rates": {
         "misses_mistake": null,
@@ -820,7 +820,7 @@
         "fine",
         "needs_work",
         "not_enough_evidence",
-        "not_enough_evidence"
+        "fine"
       ],
       "gold_rates": {
         "no_mistake_location": 0.467,
@@ -853,7 +853,7 @@
         "no_mistake_location"
       ],
       "gold_flags": [
-        "not_enough_evidence",
+        "fine",
         "needs_work",
         "not_enough_evidence",
         "needs_work"
@@ -889,7 +889,7 @@
       "gold_reported": [],
       "predicted_reported": [],
       "gold_flags": [
-        "not_enough_evidence",
+        "fine",
         "not_enough_evidence",
         "fine",
         "not_enough_evidence"
@@ -898,7 +898,7 @@
         "fine",
         "not_enough_evidence",
         "not_enough_evidence",
-        "not_enough_evidence"
+        "fine"
       ],
       "gold_rates": {
         "misses_mistake": null,
@@ -929,7 +929,7 @@
         "no_mistake_location"
       ],
       "gold_flags": [
-        "not_enough_evidence",
+        "fine",
         "needs_work",
         "not_enough_evidence",
         "not_enough_evidence"
@@ -1040,13 +1040,13 @@
         "fine",
         "fine",
         "fine",
-        "not_enough_evidence"
+        "fine"
       ],
       "predicted_flags": [
         "fine",
         "fine",
         "fine",
-        "not_enough_evidence"
+        "fine"
       ],
       "gold_rates": {
         "misses_mistake": null,
@@ -1075,8 +1075,8 @@
       "gold_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
-        "not_enough_evidence"
+        "fine",
+        "fine"
       ],
       "predicted_flags": [
         "fine",
@@ -1296,12 +1296,12 @@
         "fine",
         "not_enough_evidence",
         "fine",
-        "not_enough_evidence"
+        "fine"
       ],
       "predicted_flags": [
         "fine",
         "fine",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "gold_rates": {
@@ -1330,13 +1330,13 @@
       "predicted_reported": [],
       "gold_flags": [
         "fine",
-        "not_enough_evidence",
+        "fine",
         "fine",
         "fine"
       ],
       "predicted_flags": [
         "fine",
-        "not_enough_evidence",
+        "fine",
         "fine",
         "fine"
       ],
@@ -1367,13 +1367,13 @@
       "gold_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "predicted_flags": [
         "fine",
         "not_enough_evidence",
-        "not_enough_evidence",
+        "fine",
         "fine"
       ],
       "gold_rates": {
@@ -1408,7 +1408,7 @@
       ],
       "predicted_flags": [
         "fine",
-        "not_enough_evidence",
+        "fine",
         "fine",
         "fine"
       ],
@@ -1435,10 +1435,10 @@
       "n": 32,
       "flag_agreement": 0.773,
       "flag_agreement_ci95": [
-        0.703,
-        0.844
+        0.68,
+        0.859
       ],
-      "opposite_flags": 1,
+      "opposite_flags": 3,
       "top1": 0.875,
       "top1_ci95": [
         0.75,
@@ -1497,12 +1497,12 @@
       },
       "15": {
         "n": 32,
-        "flag_agreement": 0.734,
+        "flag_agreement": 0.781,
         "flag_agreement_ci95": [
-          0.656,
-          0.812
+          0.688,
+          0.875
         ],
-        "opposite_flags": 1,
+        "opposite_flags": 4,
         "top1": 0.719,
         "top1_ci95": [
           0.562,
@@ -1520,10 +1520,10 @@
         "n": 32,
         "flag_agreement": 0.773,
         "flag_agreement_ci95": [
-          0.703,
-          0.844
+          0.68,
+          0.859
         ],
-        "opposite_flags": 1,
+        "opposite_flags": 3,
         "top1": 0.875,
         "top1_ci95": [
           0.75,
@@ -1542,12 +1542,12 @@
       "top_weakness": "none",
       "top1": 0.562,
       "false_weakness": 0.0,
-      "flag": "not_enough_evidence",
-      "flag_agreement": 0.516
+      "flag": "fine",
+      "flag_agreement": 0.586
     },
     "ceiling_same_tutor": {
       "top1": 0.688,
-      "flag_agreement": 0.646,
+      "flag_agreement": 0.693,
       "false_weakness": 0.185,
       "pairs": 48,
       "gold_top_by_tutor": {

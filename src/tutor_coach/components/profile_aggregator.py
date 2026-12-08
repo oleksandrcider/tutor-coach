@@ -5,7 +5,7 @@ weakness is occurrences / opportunities (drills where it was applicable), with a
 gets a flag from data/taxonomy.yaml `profile_flag`:
 - needs_work when the rate itself is at or above config `profile.needs_work_rate` (40%) and the weakness was shown
   in at least config `profile.min_occurrences` drills (3), so a short run can't flag on 1 of 1 or 2 of 5 (D-23);
-- fine when the whole interval is below config `profile.bar` (30%, D-21);
+- fine when the whole interval is below config `profile.bar` (40%, D-24; 30% under D-21);
 - not_enough_evidence otherwise (more drills would tell).
 Only needs_work counts as reported. Reported weaknesses are ranked by rate, then occurrences, then taxonomy order;
 the top weakness is the first of them, or "none". The overall error rate (all occurrences / all opportunities) is

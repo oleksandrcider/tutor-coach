@@ -32,11 +32,11 @@ effort:
   feedback_faithfulness_judge: high   # calibration 2026-12-06: clean texts flagged 61.7% at low, 3.3% at high
 
 # Profile aggregator (DM-6): per weakness, the rate with a 95% Wilson interval. needs_work when the rate is at or
-# above needs_work_rate and it was shown in at least min_occurrences drills (D-23), fine when the whole interval is below the bar (D-21), not_enough_evidence otherwise.
+# above needs_work_rate and it was shown in at least min_occurrences drills (D-23), fine when the whole interval is below the bar (D-21; the bar is 40% since D-24, the same line as needs_work_rate), not_enough_evidence otherwise.
 # D-21 replaced D-20's k = 5 / above-overall rule, whose top weakness flipped on sampling noise; D-23 replaced D-21's
 # needs_work test (whole interval above the bar), which needed 11 of 20 drills.
 profile:
-  bar: 0.30              # D-21 (user, 2026-12-06): "fine" needs the whole interval below this
+  bar: 0.40              # D-24 (user, 2026-12-08; was 0.30, D-21): "fine" needs the whole interval below this
   needs_work_rate: 0.40  # D-23 (user, 2026-12-08): "needs work" from this rate up
   min_occurrences: 3     # D-23: and shown in at least this many drills (a short run can't flag on 1 of 1 or 2 of 5)
   z: 1.96              # 95% interval

@@ -1,4 +1,4 @@
-"""Profile aggregator (D-21, D-23): needs_work on the rate, fine on the 95% interval vs the bar, ranking, "none",
+"""Profile aggregator (D-21, D-23, D-24): needs_work on the rate, fine on the 95% interval vs the bar, ranking, "none",
 evidence from feedback."""
 
 from __future__ import annotations
@@ -22,10 +22,10 @@ def profile(spec, **kw) -> pa.Output:
 
 
 def test_misses_flagged_needs_work_when_rate_reaches_needs_work_rate():
-    # 12 of 20 steps wrong: 60% >= 40%; of 8 graded explanations 1 different: 12.5%, interval 2-47% contains 30%
+    # 12 of 20 steps wrong: 60% >= 40%; of 8 graded explanations 1 different: 12.5%, interval 2-47% contains the 40% bar
     spec = [(True, None)] * 12 + [(False, False)] * 7 + [(False, True)]
     out = profile(spec)
-    assert out.top_weakness == M and (out.bar, out.needs_work_rate) == (0.3, 0.4) and out.overall_rate == round(13 / 28, 3)
+    assert out.top_weakness == M and (out.bar, out.needs_work_rate) == (0.4, 0.4) and out.overall_rate == round(13 / 28, 3)
     top = out.weaknesses[0]
     assert (top.occurrences, top.opportunities, top.drill_ids[:2], top.flag) == (12, 20, ["d0", "d1"], ProfileFlag.needs_work)
     assert top.ci95 == (0.387, 0.781) and "at or above 40% and in at least 3 drills" in out.rationale
@@ -35,10 +35,16 @@ def test_misses_flagged_needs_work_when_rate_reaches_needs_work_rate():
 
 
 def test_low_rate_is_fine_and_borderline_is_not_enough_evidence():
-    out = profile([(False, False)] * 20)                        # 0 of 20: interval 0-16% < 30%
+    out = profile([(False, False)] * 20)                        # 0 of 20: interval 0-16% < 40%
     assert out.top_weakness == NO_WEAKNESS and all(s.flag == ProfileFlag.fine for s in out.weaknesses if s.rate is not None)
     out = profile([(True, None)] * 6 + [(False, False)] * 14)   # 30%: below 40%, the interval contains the bar
     assert out.top_weakness == NO_WEAKNESS and out.weaknesses[0].flag == ProfileFlag.not_enough_evidence
+
+
+def test_fine_needs_the_whole_interval_below_the_bar():
+    """D-24 (bar 40%, was 30%): 3 of 20 (interval 5-36%) is fine; 4 of 20 (8-42%) is not enough evidence."""
+    flag_of = lambda k: profile([(True, None)] * k + [(False, False)] * (20 - k)).weaknesses[0].flag
+    assert (flag_of(3), flag_of(4)) == (ProfileFlag.fine, ProfileFlag.not_enough_evidence)
 
 
 def test_needs_work_starts_at_the_needs_work_rate():
@@ -61,7 +67,7 @@ def test_ranking_by_rate_and_bar_from_config():
     out = profile(spec)            # misses 11/20 = 55%, misexplains 8/9 = 89%
     assert out.top_weakness == X and [s.weakness for s in out.weaknesses if s.reported] == [X, M]
     empty = pa.Input(tutor_id="t", drills=[])
-    assert (empty.bar, empty.needs_work_rate, empty.min_occurrences) == (0.3, 0.4, 3)       # D-21, D-23
+    assert (empty.bar, empty.needs_work_rate, empty.min_occurrences) == (0.4, 0.4, 3)       # D-24, D-23
     high = profile(spec, needs_work_rate=0.6)  # misses' 55% is now below it
     assert [s.weakness for s in high.weaknesses if s.reported] == [X]
 

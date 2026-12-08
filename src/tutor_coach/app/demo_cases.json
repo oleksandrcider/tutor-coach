@@ -3,7 +3,7 @@
   "tutor": "Olena Kovalenko",
   "length": "Short run · 5 drills",
   "command": "TUTOR_COACH_DB=var/demo.sqlite3 uv run tutor-coach-app",
-  "note": "Rehearsed through the real pipeline (reply scorer v15); the profile was replayed under the D-21 rule and not replayed under D-23 (needs work from a 40% rate in at least 3 drills); from the recorded counts it is unchanged. Source: docs/06_deployment/demo_script.md.",
+  "note": "Rehearsed through the real pipeline (reply scorer v15); the profile was replayed under the D-21 rule and not replayed under D-23 (needs work from a 40% rate in at least 3 drills) or D-24 (fine bar 40%); from the recorded counts it is unchanged. Source: docs/06_deployment/demo_script.md.",
   "cases": [
     {
       "n": 1,

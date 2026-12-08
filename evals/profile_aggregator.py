@@ -4,7 +4,7 @@ as the profile built from human labels?
 Protocol (docs/01_business_understanding/03_data_mining_goals.md, "Profile check (DM-6)"): MRBench's 8 repliers act
 as tutors in disjoint 20-reply assessments (data/processed/profile_assessments_<split>.jsonl; dev 40, test 32).
 Per assessment the aggregator runs twice with the same rule (config `profile`: needs_work from a 40% rate in at least 3 replies, D-23;
-fine when the 95% interval is below the 30% bar, D-21):
+fine when the 95% interval is below the 40% bar, D-21 and D-24):
 - gold: MRBench's human label per reply and dimension (all labels; the D-17 clean set is for the scorer's per-label
   metric, the profile protocol uses the human labels as they are);
 - predicted: the reply scorer's labels (config model and prompt), the dialogue as context, as the annotators saw it.
@@ -28,7 +28,7 @@ Metrics (D-21):
   gold flag (flag agreement);
 - ceiling: how often a tutor's gold profile matches itself across two different assessments of the same tutor
   (all pairs), for top-1 and for flags. With 20 replies per assessment even perfect labels can't do much better.
-Nothing is tuned here: the bar and the needs-work rate were chosen by the user (D-21, D-23) and apply to both profiles.
+Nothing is tuned here: the bar and the needs-work rate were chosen by the user (D-21, D-23, D-24) and apply to both profiles.
 
     uv run python -m evals.run profile_aggregator --limit 1     # pilot: first assessment only
     uv run python -m evals.run profile_aggregator               # dev: all 40 assessments
@@ -199,7 +199,7 @@ def run(split: str = "dev", model: str | None = None, limit: int | None = None, 
         "n_assessments": len(assessments), "n_replies": len(needed), "scorer_errors": len(needed) - len(pred_labels),
         "bar": CONFIG["profile"]["bar"], "needs_work_rate": CONFIG["profile"]["needs_work_rate"],
         "min_occurrences": CONFIG["profile"]["min_occurrences"],
-        "rule": "needs_work: rate >= needs_work_rate and occurrences >= min_occurrences (D-23); fine: 95% Wilson interval below bar (D-21)",
+        "rule": "needs_work: rate >= needs_work_rate and occurrences >= min_occurrences (D-23); fine: 95% Wilson interval below bar (D-21, bar from D-24)",
         "gold": "clean (debatable labels dropped from both profiles)" if clean else "raw human labels",
         "labels_set_aside": ({d: sum(1 for i in needed if review.get(i) and review[i][d] != CLEAR)
                               for d in REPLY_DIMENSIONS} if review is not None else None),

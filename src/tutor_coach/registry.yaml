@@ -56,7 +56,7 @@
   eval: evals/feedback_generator.py   # judges: evals/feedback_judges.py, calibration: evals/feedback_judges_calibration.py
 - name: profile_aggregator
   purpose: turn one tutor's per-drill evidence into a flag per weakness (needs work / fine / not enough evidence yet) with the drills behind it
-  input: per-drill evidence from feedback_generator output (diagnosis; reply weaknesses when the reply was scored) + bar, needs_work_rate, min_occurrences and z from config (D-21, D-23)
+  input: per-drill evidence from feedback_generator output (diagnosis; reply weaknesses when the reply was scored) + bar, needs_work_rate, min_occurrences and z from config (D-21, D-23, D-24)
   output: Profile (top weakness = highest-rate needs_work or none, per-weakness occurrences / opportunities / rate / 95% Wilson interval / flag / drill ids, overall rate, bar, needs_work_rate, min_occurrences, rationale)
   model_call: false       # counting and ranking; deterministic by AGENTS.md
   tool_calls: []

@@ -7,7 +7,7 @@
       "explanation": 0.0001816
     },
     "cost_note": "The explanation grader's call was identical to one made earlier the same day (same model, prompt version and input), so this run served it from the cache at no cost; first_call_cost_usd is what that call cost when it was first made.",
-    "profile_recomputed": "2026-12-08: the profile block was recomputed by profile_aggregator from the same evidence under the D-23 rule (deterministic, no LLM call); everything else is as recorded."
+    "profile_recomputed": "2026-12-08: the profile block was recomputed by profile_aggregator from the same evidence under the D-23 rule, bar set to 0.4 under D-24 (deterministic, no LLM call); everything else is as recorded."
   },
   "selection": {
     "drill_ids": [
@@ -223,7 +223,7 @@
       }
     ],
     "overall_rate": 0.167,
-    "bar": 0.3,
+    "bar": 0.4,
     "needs_work_rate": 0.4,
     "min_occurrences": 3,
     "n_drills": 1,

@@ -177,3 +177,11 @@
 - Caveat: test had been read under D-21 and the effect of a 40% rate was estimated on dev before the run, so the test numbers are not clean
 - The minimum changes nothing at 20 replies (same numbers on dev and test); at 5 replies false needs_work falls from 6 of 40 to 1 of 22 on dev
 - Open: the 5-drill demo rehearsal in `docs/06_deployment/demo_script.md` has not been replayed under D-23; from its recorded counts the profile is unchanged
+
+## 2026-12-08 — Slice S2: Phase 5 → 1 → 4 → 5 (back-loop, D-24: fine bar at 40%)
+- Trigger: after D-23 the 30% bar decided only *fine*; a rate of 30–39% could never be *fine* or *needs work* with any number of drills. User: "so maybe 40?"
+- Decision (user, D-24): *fine* when the whole 95% interval is below 40% (config `profile.bar` 0.30 → 0.40), the same line as `needs_work_rate`; *needs work* and DM-6 targets unchanged
+- Phase 4: config only; no change to `profile_aggregator` code (docstring, tests, app legend and deck wording follow the config); `walkthrough.json` records bar 0.4
+- Result (scorer v15 from cache, $0, no LLM calls; dev first; test hashes verified): flag agreement dev 0.812 → 0.863 (CI 0.781–0.931), test 0.805 → 0.859 (CI 0.766–0.938); false needs_work unchanged (0.188 / 0.111); 0 opposite flags at 20 replies. Baseline flag 0.619 / 0.609 (was 0.481 / 0.398), ceiling 0.75 / 0.724. The 30%-bar results are kept as `2026-12-08_{dev,test}_bar30_v15_claude-sonnet-5-5.json`
+- Caveat: chosen after the D-21 and D-23 test results had been read, so the test numbers are not clean; 40% is not derived from data. Part of the gain is the baseline moving: more flags are *fine* on both sides
+- Open: one opposite flag on dev at 10 replies (none under the 30% bar), not analysed; the 5-drill demo rehearsal is unchanged from its recorded counts (0–2 of 5 is still *not enough evidence*)
