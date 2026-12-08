@@ -1,0 +1,10 @@
+.git
+.venv
+.cache
+.env
+var
+.impeccable
+**/__pycache__
+**/*.pyc
+.DS_Store
+tests

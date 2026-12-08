@@ -29,8 +29,8 @@ Business context and success criteria: `docs/01_business_understanding/`. Read t
 | Report, README, demo video | `report-and-demo` |
 
 ## Stack (reasons in `docs/01_business_understanding/04_project_plan.md`)
-Python 3.11+ with `uv` · Anthropic Python SDK, structured outputs into pydantic models · plain-Python pipeline, no agent framework · Langfuse tracing · Streamlit UI · SQLite + JSONL · scikit-learn metrics · pytest + ruff.
-Model per component is chosen in phase 4.1 by measured comparison on dev; don't hard-code a model id outside config. LLM budget target: ≤ $35 total (raised from $30, D-19) — use caching and the Batch API for eval runs.
+Python 3.11+ with `uv` · Anthropic Python SDK, structured outputs into pydantic models · plain-Python pipeline, no agent framework · Langfuse tracing · FastAPI + Jinja2 web app (server-rendered; `PRODUCT.md` → Stack) · SQLite + JSONL · scikit-learn metrics · pytest + ruff.
+Model per component is chosen in phase 4.1 by measured comparison on dev; don't hard-code a model id outside config. LLM budget target: ≤ $100 total (raised from $30, D-19) — use caching for eval runs (no Batch API, D-19).
 
 ## Project layout
 ```
@@ -42,7 +42,7 @@ prompts/<component>/vN.md
 evals/               <component>.py, gold/, results/
 scripts/             re-runnable data scripts
 tests/
-docs/0N_<phase>/     CRISP-DM docs; docs/crisp-dm-log.md
+docs/0N_<phase>/     CRISP-DM docs; docs/crisp-dm-log.md; docs/06_deployment/demo_script.md
 ```
 
 ## Hard rules

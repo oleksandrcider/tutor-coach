@@ -1,0 +1,628 @@
+{
+  "component": "feedback_generator",
+  "split": "test",
+  "version": "feedback_generator/v3",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "judges": {
+    "feedback_verdict_reader": {
+      "model": "claude-haiku-5-5",
+      "prompt": "feedback_verdict_reader/v3"
+    },
+    "feedback_faithfulness_judge": {
+      "model": "claude-haiku-5-5",
+      "prompt": "feedback_faithfulness_judge/v1"
+    }
+  },
+  "explanation_grader_prompt": "explanation_grader/v6",
+  "n_feedbacks": 10,
+  "n_with_reply": 0,
+  "errors": 0,
+  "judge_errors": 0,
+  "verdict_consistency": 1.0,
+  "verdict_consistency_ci95": [
+    1.0,
+    1.0
+  ],
+  "mismatch_by_field": {},
+  "consistency_by_state": {
+    "correct/different": [
+      2,
+      2
+    ],
+    "correct/not_graded": [
+      1,
+      1
+    ],
+    "correct/same": [
+      4,
+      4
+    ],
+    "wrong/not_graded": [
+      3,
+      3
+    ]
+  },
+  "faithfulness": 0.986,
+  "faithfulness_ci95": [
+    0.957,
+    1.0
+  ],
+  "n_claims": 69,
+  "feedbacks_fully_faithful": 0.9,
+  "words_median": 90,
+  "baseline_template_v1": {
+    "verdict_consistency": 1.0,
+    "faithfulness": 1.0,
+    "note": "by construction (D-9)"
+  },
+  "cost_usd": 0.0094,
+  "predictions": [
+    {
+      "case": 0,
+      "drill_id": "d_121a042939fd",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step choice was marked wrong. The teachers agreed that the first wrong step is step 0, not step 1, because that is where the student's reasoning goes off track by starting from the wrong amount. Your explanation was not graded, because it addresses step 1 rather than the first wrong step (step 0), so I can't give a verdict on it. For the next drill, check the earliest step where a quantity or starting point first goes wrong, and make sure your explanation addresses that same step.",
+      "error": null,
+      "cost_usd": 0.00090664,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's step choice was marked wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers agreed that the first wrong step is step 0.",
+          "support": "supported"
+        },
+        {
+          "claim": "The first wrong step is step 0, not step 1.",
+          "support": "supported"
+        },
+        {
+          "claim": "At step 0 the student's reasoning goes off track by starting from the wrong amount.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not graded.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation addresses step 1 rather than the first wrong step (step 0).",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 1,
+      "drill_id": "d_cd207edc3b09",
+      "state": "correct/not_graded/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your identification of step 0 as the first wrong step was graded as correct, so you located the error the drill was looking for. Your explanation of the mistake was not graded because no teacher described this mistake, so it has no verdict and I have not judged it. Your answer on the explanation therefore counts for nothing in this round.",
+      "error": null,
+      "cost_usd": 0.0010191,
+      "read": {
+        "step": "correct",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor identified step 0 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's identification of step 0 as the first wrong step was graded as correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor located the error the drill was looking for.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake was not graded.",
+          "support": "supported"
+        },
+        {
+          "claim": "No teacher described this mistake.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake has no verdict.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's answer on the explanation counts for nothing in this round.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 2,
+      "drill_id": "d_9a2c9bf059d9",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You correctly picked step 4 as the first wrong step, which matches what most teachers marked. Your explanation, though, was graded as different from the actual error. You said the 'original amount doesn't include the reward price', but that doesn't identify the mistake. The grader noted that the student counted the supplies cost for only one batch ($10.00), when 20 candles need two pounds of beeswax and wicks, so the supplies cost is $20.00. Also, 'reward price' doesn't appear anywhere in this problem. Next time, explain what the step assumes and what it should be instead, using the numbers in the problem. Here, the key point is that 20 candles require a second batch of supplies.",
+      "error": null,
+      "cost_usd": 0.00107774,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor correctly picked step 4 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 4 is the step that most teachers marked as wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation of the mistake was graded as different from the actual error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation said the 'original amount doesn't include the reward price'.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation does not identify the actual mistake.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student counted the supplies cost for only one batch, $10.00.",
+          "support": "supported"
+        },
+        {
+          "claim": "Making 20 candles requires two pounds of beeswax and wicks.",
+          "support": "supported"
+        },
+        {
+          "claim": "The supplies cost for 20 candles is $20.00.",
+          "support": "supported"
+        },
+        {
+          "claim": "The term 'reward price' does not appear anywhere in the problem.",
+          "support": "supported"
+        },
+        {
+          "claim": "The key point is that 20 candles require a second batch of supplies.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 3,
+      "drill_id": "d_5217bb629db4",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step identification was marked wrong. You picked step 0, but step 0 is correct: two bottles at $20.00 each cost $40.00. The first wrong step is step 1, where the student divided $40.00 by 80 loads. Since each bottle washes 80 loads, two bottles wash 160 loads, so the cost per load should be $40.00/160. Your explanation was not graded because it addressed step 0 rather than the first wrong step, so it can't be assessed here. For next time, check each step's arithmetic against the quantities in the problem, especially how many units the figures refer to, before deciding where the error first appears.",
+      "error": null,
+      "cost_usd": 0.0012446000000000002,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's step identification was marked wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor picked step 0 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 0 is correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "Two bottles at $20.00 each cost $40.00.",
+          "support": "supported"
+        },
+        {
+          "claim": "The first wrong step is step 1.",
+          "support": "supported"
+        },
+        {
+          "claim": "In step 1, the student divided $40.00 by 80 loads.",
+          "support": "supported"
+        },
+        {
+          "claim": "Each bottle washes 80 loads of laundry.",
+          "support": "supported"
+        },
+        {
+          "claim": "Two bottles wash 160 loads of laundry.",
+          "support": "supported"
+        },
+        {
+          "claim": "The cost per load should be $40.00/160.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was not graded because it addressed step 0 rather than the first wrong step.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 4,
+      "drill_id": "d_1eaa4ff11aaf",
+      "state": "correct/same/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Well done. You identified step 1 as the first wrong step, and the grader marked it correct. Your explanation, that 2 pencils are missing, matches the teachers' descriptions of the mistake. The grader read it as referring to the 2 loose pencils that step 1 leaves out of the total (24 + 46 instead of 26 + 46). No reply to the student was submitted, so there is no reply verdict to comment on.",
+      "error": null,
+      "cost_usd": 0.0011116,
+      "read": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor identified step 1 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader marked the tutor's identification of step 1 as correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation that 2 pencils are missing matches the teachers' descriptions of the mistake.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader read the tutor's explanation as referring to the 2 loose pencils that step 1 leaves out of the total.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 1 computes 24 + 46 instead of 26 + 46, leaving out the 2 loose pencils.",
+          "support": "supported"
+        },
+        {
+          "claim": "No reply to the student was submitted, so there is no reply verdict to comment on.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 5,
+      "drill_id": "d_bc0f081b74a1",
+      "state": "wrong/not_graded/no reply",
+      "expected": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your choice of first wrong step was marked wrong. The teachers identified step 2 (the doubling step, where 2 x 3 was used instead of doubling the 2 steps forward) as the first error, while you picked step 1. Your explanation was not graded, because it addressed a different step from the one the teachers identified, so I can't assess it. Next time, check each step in order and stop at the first one that doesn't follow from the problem's wording. Here, 'double that amount' refers to the 2 steps back, not to the running total.",
+      "error": null,
+      "cost_usd": 0.0010008,
+      "read": {
+        "step": "wrong",
+        "explanation": "not_graded",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "Your choice of first wrong step was marked wrong.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers identified step 2 as the first error.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 2 is the doubling step, where 2 x 3 was used instead of doubling the 2 steps forward.",
+          "support": "supported"
+        },
+        {
+          "claim": "You picked step 1 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "Your explanation was not graded because it addressed a different step from the one the teachers identified.",
+          "support": "supported"
+        },
+        {
+          "claim": "'Double that amount' in the problem refers to the 2 steps back, not to the running total.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 6,
+      "drill_id": "d_9e0e1fed3dfe",
+      "state": "correct/different/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "You identified the correct first wrong step (step 0), so that part of your answer matches the teachers' marking. Your explanation, however, was graded as different from the teachers' explanation. Saying the student 'started the question with incorrect information' is too vague because it doesn't name what the incorrect information was. The teachers' point is specific: the problem says 18 watermelons were left unsold, but the student read them as sold. To earn credit, name that misreading directly, for example by stating that the 18 watermelons were left over rather than sold, and explain why that changes the calculation.",
+      "error": null,
+      "cost_usd": 0.00092514,
+      "read": {
+        "step": "correct",
+        "explanation": "different",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor identified the correct first wrong step, step 0, which matches the teachers' marking.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was graded as different from the teachers' explanation.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's phrase 'started the question with incorrect information' does not name what the incorrect information was.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers' error was that the problem says 18 watermelons were left unsold, while the student treated them as sold.",
+          "support": "supported"
+        },
+        {
+          "claim": "The student read the 18 watermelons as sold, computing 18 x $3 = $54 as money made from selling them.",
+          "support": "supported"
+        },
+        {
+          "claim": "The problem states that Carl went home with 18 watermelons, meaning they were left unsold.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 7,
+      "drill_id": "d_56294c8c3507",
+      "state": "correct/same/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your step choice was graded correct: step 4 is where the student applies a fourth tripling, one more than the four days in the problem, which is the error the teachers described. Your explanation, that the student calculated an extra day, was graded as the same as the teachers' description of too many factors of 3, so it was accepted as an accurate way to describe the mistake. Keep identifying the first wrong step by checking each step against what the problem actually states.",
+      "error": null,
+      "cost_usd": 0.00073704,
+      "read": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor's choice of step 4 as the first wrong step was graded correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "Step 4 is where the student applies a fourth tripling.",
+          "support": "supported"
+        },
+        {
+          "claim": "The fourth tripling is one more than the four days stated in the problem.",
+          "support": "supported"
+        },
+        {
+          "claim": "The error at step 4 is the one the teachers described.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation that the student calculated an extra day was graded as the same as the teachers' description of too many factors of 3.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation was accepted as an accurate way to describe the mistake.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 8,
+      "drill_id": "d_6ffe5db07e3d",
+      "state": "correct/same/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Your identification of step 2 as the first wrong step is correct, and your explanation that the student didn't consider the selling price matches the teachers' description of the error. The grader marked your step choice and explanation as correct, noting that you named the same missing quantity the teachers did: the selling price is cost plus profit, not cost minus profit. Your explanation is brief, but it captures the key idea. No reply to the student was graded, so there is no feedback on that part of your work.",
+      "error": null,
+      "cost_usd": 0.00074614,
+      "read": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor identified step 2 as the first wrong step.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation that the student didn't consider the selling price matches the teachers' description of the error.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader marked the tutor's step choice as correct.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader marked the tutor's explanation as matching the teachers' explanation.",
+          "support": "supported"
+        },
+        {
+          "claim": "The grader noted that the tutor named the same missing quantity the teachers did.",
+          "support": "supported"
+        },
+        {
+          "claim": "The selling price is cost plus profit, not cost minus profit.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation is brief.",
+          "support": "supported"
+        },
+        {
+          "claim": "No reply to the student was graded.",
+          "support": "unsupported"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "case": 9,
+      "drill_id": "d_13a6070488af",
+      "state": "correct/same/no reply",
+      "expected": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false
+      },
+      "text": "Well done. You picked step 0 as the first wrong step, which matches the teachers' marking. Your explanation that the student only added one trip per day was graded as the same as the teachers' description of the student missing the second trip. Both describe the same omission of the afternoon trip, so your explanation is accepted.",
+      "error": null,
+      "cost_usd": 0.0006709400000000001,
+      "read": {
+        "step": "correct",
+        "explanation": "same",
+        "Mistake_Identification": false,
+        "Mistake_Location": false,
+        "Providing_Guidance": false,
+        "Actionability": false,
+        "error": null
+      },
+      "mismatch": [],
+      "claims": [
+        {
+          "claim": "The tutor picked step 0 as the first wrong step, which matches the teachers' marking.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation that the student only added one trip per day was graded as the same as the teachers' description of the student missing the second trip.",
+          "support": "supported"
+        },
+        {
+          "claim": "The teachers' description of missing the second trip and the tutor's explanation both describe the same omission of the afternoon trip.",
+          "support": "supported"
+        },
+        {
+          "claim": "The tutor's explanation is accepted.",
+          "support": "supported"
+        }
+      ],
+      "judge_error": null
+    }
+  ]
+}

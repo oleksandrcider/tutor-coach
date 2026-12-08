@@ -175,16 +175,17 @@ def test_tutor_flow_in_the_browser(client):
 def test_expert_sees_tutors_profile_and_rationale(client):
     client.post("/start", data={"name": "Olena K", "length": 5})
     client.post("/start", data={"name": "Petro", "length": 5})
-    for pos in range(5):
-        answer(client, 1, pos, step=2 if pos < 3 else 1)
+    for pos in range(5):                                      # right step, wrong explanation in all 5 (100%)
+        answer(client, 1, pos, explanation="the units are wrong")
     client.post("/a/1/finish")
     r = client.get("/expert")
-    assert "Olena K" in r.text and "Petro" in r.text and "Misses mistake" in r.text
+    assert "Olena K" in r.text and "Petro" in r.text and "Misexplains mistake" in r.text
     r = client.get("/expert/a/1")
-    assert r.status_code == 200 and "misses_mistake" in r.text and "3 of 5" in r.text
-    assert "Top weakness:</span> Misses mistake" in r.text and "Misses mistake: 3 of 5 drills" in r.text
+    assert r.status_code == 200 and "misexplains_mistake" in r.text and "5 of 5" in r.text
+    assert "Top weakness:</span> Misexplains mistake" in r.text and "Misexplains mistake: 5 of 5 drills" in r.text
+    assert "Needs work" in r.text and "at or above 40% and in at least 3 drills" in r.text and "Not enough evidence yet" in r.text
     r = client.get("/expert/a/1/d/3")
-    assert RATIONALE in r.text and "b should be 3" in r.text and "What is 1 + 2?" in r.text
+    assert RATIONALE in r.text and "the units are wrong" in r.text and "What is 1 + 2?" in r.text
     assert "Tutor&#39;s pick" in r.text and "Your pick" not in r.text
 
 
@@ -220,3 +221,125 @@ def test_unknown_pages(client):
     assert client.get("/a/99").status_code == 404
     client.post("/start", data={"name": "t", "length": 5})
     assert client.get("/a/1/d/42").status_code == 404
+
+
+def test_presentation_page_reads_the_repo(client):
+    """The Presentation page needs no API key and shows what the registry, config and eval summary say."""
+    import yaml
+
+    from tutor_coach.app import presentation
+    from tutor_coach.llm import ROOT
+
+    r = client.get("/presentation")
+    assert r.status_code == 200
+    registry = yaml.safe_load((ROOT / "src/tutor_coach/registry.yaml").read_text())
+    config = yaml.safe_load((ROOT / "src/tutor_coach/config.yaml").read_text())
+    for c in registry:
+        assert c["name"] in r.text
+        if c.get("model_call"):
+            assert config["prompts"][c["name"]] in r.text      # the version the code runs, not a typed-in one
+    ctx = presentation.context()
+    assert set(ctx["evaluation"]["groups"]) == {c["name"] for c in registry}
+    assert all(ctx["evaluation"]["groups"][c["name"]] for c in registry), "every component has an eval row"
+    assert ctx["walk"]["result"]["feedback"]["text"][:40] in r.text
+    assert len(ctx["agent"]["skills"]) == len(list((ROOT / ".claude/skills").glob("*/SKILL.md")))
+
+
+def test_presentation_score_and_verdict_cells():
+    from tutor_coach.app.presentation import _score, _verdict
+
+    assert _score("98.9% (CI 97.9–99.7), 376 of 380")["lead"] == "98.9%"
+    assert _score("**0.875** (0.831–0.912) / 0.878 (0.844–0.908); precision 0.83")["lead"] == "0.875 / 0.878"
+    assert _verdict("**not met**: 4 feedbacks differ")["kind"] == "not"
+    assert _verdict("met (point estimate)")["kind"] == "met"
+    assert _verdict("—")["kind"] == "none"
+    assert _verdict("raw: gold-limited")["label"] == "Raw"
+
+
+def test_presentation_scoreboard_and_demo(client):
+    from tutor_coach.app import presentation
+    names = [c["name"] for c in presentation.components()]
+    board = presentation.evaluation(names)["board"]
+    assert set(board) == set(names)                      # one headline result per component
+    parts = board["reply_scorer"]["row"]["score"]["parts"]
+    assert [name for name, _ in parts] == ["Identification", "Location", "Guidance", "Actionability"]
+    demo = presentation.demo()
+    assert len(demo["cases"]) == 5 and all(c["explanation"] and c["reply"] for c in demo["cases"])
+    html = client.get("/presentation").text
+    assert 'class="tbl board"' in html and demo["tutor"] in html and "9 weeks" in html
+
+
+def test_presentation_is_a_deck_with_final_test_metrics(client):
+    """The page is a slide deck; its metrics slides name results as statistics and show the final test figures only."""
+    import re
+
+    from tutor_coach.app import presentation
+    html = client.get("/presentation").text
+    sections = re.findall(r'<section class="slide" data-sec="([^"]+)"', html)
+    assert list(dict.fromkeys(sections)) == ["Business", "Data", "Scope", "System", "Components", "Prototype", "Results", "AI assistant"]
+    assert sections.count("Components") == 12              # per component: its data in and out, then its metric
+    assert sections.count("Results") == 1                  # all results on one slide
+    ctx = presentation.context()
+    by = {m["name"]: m for m in ctx["metrics"]}
+    assert [r["stat"] for r in by["explanation_grader"]["rows"]] == ["False positive rate", "Recall"]
+    prof = by["profile_aggregator"]
+    assert [r["stat"] for r in prof["rows"]] == ["Precision of “needs work”", "Recall of “needs work”"]
+    f = prof["facts"]
+    assert prof["rows"][0]["score"] == f'{f["both"] / f["system"]:.3f}' and prof["rows"][1]["score"] == f'{f["both"] / f["human"]:.3f}'
+    assert abs(1 - f["both"] / f["system"] - float(f["false"]) / float(f["flagged"])) < 1e-9     # precision is the summary's rate, turned around
+    assert f["accuracy"]["score"] in html and by["drill_selector"]["facts"]["random_rate"] in html
+    assert all(m["rows"] for m in ctx["metrics"]), "every component has a final test result"
+    f = by["explanation_grader"]["facts"]
+    fpr = f["same_bad"] / (f["same_ok"] + f["same_bad"])   # the picture's counts give the reported score
+    assert f"{fpr:.1%}" == by["explanation_grader"]["rows"][0]["score"]
+    metrics_html = "".join(re.findall(r'aria-label="(?:Metrics for|All results).*?</section>\s*(?=<section class="slide"|{|\Z)', html, flags=re.DOTALL))
+    assert metrics_html.count("Verdict") == 6             # five slides with a result table, plus the overview
+    for banned in (r"[Ff]alse penalty", r"Detection", r"\bCI\b", r"\braw\b", r"superseded", r"reviewed references"):
+        assert not re.search(banned, metrics_html), banned
+    assert html.count("<section") == html.count("</section>") and "&gt;" not in re.sub(r"<pre.*?</pre>", "", html, flags=re.DOTALL)
+    assert "few-shot" not in html                           # that split feeds no shipped prompt, so the deck leaves it out
+    assert set(ctx["io"]) == {c["name"] for c in ctx["components"]}     # each component shows its recorded data
+    assert html.count('<pre class="js">') == 2 * len(ctx["components"]) and "&#34;tutor_step&#34;</b>: 2" in html
+    assert ctx["data"]["drill"]["problem"][:40] in html and ctx["data"]["mrbench"]["replies"][0]["text"] in html
+
+
+def test_presentation_shows_how_the_profile_test_set_is_built():
+    """The profile slide's worked assessment is recomputed from the label files and must give the recorded flags."""
+    import json
+
+    from tutor_coach.app import presentation
+    build = presentation._profile_build_example().get("build")
+    if not build:
+        return                                              # result or label files absent in this checkout
+    res = presentation._latest_result("profile_aggregator", "*_test_*.json")
+    rec = next(a for a in res["assessments"] if a["assessment_id"].endswith(f'_{build["tutor"]}_{build["at"]}'))
+    assert [r["a"]["flag"].replace(" ", "_") for r in build["rows"]] == rec["gold_flags"]
+    assert [r["b"]["flag"].replace(" ", "_") for r in build["rows"]] == rec["predicted_flags"]
+    assert len(build["tutors"]) * build["per"] == res["n_assessments"] and all(len(r["a"]["cells"]) == build["size"] for r in build["rows"])
+    reply = presentation._reply_build_example()
+    assert len(reply["dialogue"]) == reply["repliers"] and json.dumps(reply["dialogue"]).count('"x"') % 2 == 0   # left out on both sides
+
+
+def test_password_guards_every_page_when_set(tmp_path, grader, monkeypatch):
+    monkeypatch.setenv("TUTOR_COACH_PASSWORD", "s3cret")
+    c = TestClient(create_app(Store(tmp_path / "app.sqlite3"), POOL))
+    for path in ("/", "/expert", "/static/app.css"):
+        assert c.get(path).status_code == 401
+    assert c.get("/", auth=("anyone", "wrong")).status_code == 401
+    assert c.get("/", headers={"Authorization": "Basic not-base64!"}).status_code == 401
+    assert c.get("/expert", auth=("anyone", "s3cret")).status_code == 200
+
+
+def test_expert_lists_the_test_set_profiles(client):
+    """The Expert tab also shows the DM-6 test profiles (MRBench repliers), built with the current rule."""
+    from tutor_coach.app import eval_profiles
+    profiles = eval_profiles.load()
+    if not profiles:
+        pytest.skip("test-set files or the reply scorer's test result are not in this checkout")
+    r = client.get("/expert")
+    assert "Test-set profiles" in r.text and r.text.count("/expert/test/") == len(profiles) == 32
+    pid, p = next((k, v) for k, v in profiles.items() if v["system"]["top_weakness"] != "none")
+    r = client.get(f"/expert/test/{pid}")
+    assert r.status_code == 200 and p["tutor"] in r.text and "Against the profile from human labels" in r.text
+    assert "Needs work" in r.text and "not a tutor who used the app" in r.text
+    assert client.get("/expert/test/nope").status_code == 404

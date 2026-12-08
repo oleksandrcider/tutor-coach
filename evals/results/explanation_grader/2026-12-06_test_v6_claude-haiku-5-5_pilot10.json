@@ -1,0 +1,174 @@
+{
+  "component": "explanation_grader",
+  "split": "test",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "explanation_grader/v6",
+  "effort": "high",
+  "n": 10,
+  "reviewed": null,
+  "errors": 0,
+  "false_penalty": 0.2,
+  "false_penalty_ci95": [
+    0.0,
+    0.6
+  ],
+  "detection": 1.0,
+  "detection_ci95": [
+    1.0,
+    1.0
+  ],
+  "n_heldout": 5,
+  "n_otherdrill": 5,
+  "verdicts_by_kind": {
+    "heldout": {
+      "same": 4,
+      "different": 1
+    },
+    "otherdrill": {
+      "different": 5
+    }
+  },
+  "baseline_always_same": {
+    "false_penalty": 0.0,
+    "detection": 0.0
+  },
+  "baseline_word_overlap": {
+    "threshold": 0.167,
+    "false_penalty": 0.4,
+    "detection": 1.0,
+    "n_heldout": 5,
+    "n_otherdrill": 5
+  },
+  "cost_usd": 0.0026,
+  "predictions": [
+    {
+      "item_id": "x_8b34a592b46e_heldout2",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "used yards, feet correct",
+      "references": [
+        "student did not convert the legth from yard to feet",
+        "unit used was yards",
+        "width is not area/3"
+      ],
+      "verdict": "same",
+      "rationale": "The tutor says the student used yards where feet were needed, and that feet were correct. This matches the teachers' descriptions that the student did not convert the length from yards to feet and that the unit used was yards. The error is the unconverted 3 yards in the first wrong step, so it is the same error.",
+      "error": null
+    },
+    {
+      "item_id": "x_56294c8c3507_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Too many factors of 3.",
+      "references": [
+        "Student calculated an extra day."
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the student calculated an extra day. The tutor's 'too many factors of 3' describes the same error: the student applied the tripling four times from the starting amount (Steps 1-4 give 81x), when the problem's four days only involve three triplings from the starting population. That is the same extra-day error, described from the angle of the extra multiplication factor.",
+      "error": null
+    },
+    {
+      "item_id": "x_13a6070488af_heldout0",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "Misses the second trip",
+      "references": [
+        "She only added on trip each day."
+      ],
+      "verdict": "same",
+      "rationale": "The teacher's error is that the student counted only one round trip per day, leaving out the second one. The tutor says the student misses the second trip. In Step 0 the student counts only the morning trip (0.5 + 0.5 = 1 mile) and ignores the afternoon trip, so the explanation describes the same omission.",
+      "error": null
+    },
+    {
+      "item_id": "x_2b0d384dd59c_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "The student multiplied the weekly cat litter usage unnecessarily.",
+      "references": [
+        "She misread the question, thinking she needed 15 pounds per day, instead of per week."
+      ],
+      "verdict": "different",
+      "rationale": "The teacher identifies the error as treating 15 pounds as a daily usage rate instead of a weekly one, so the student multiplied by 7 in Step 0. The tutor only says the student multiplied weekly usage unnecessarily. That does not mention a daily-versus-weekly misreading and could describe other mistakes, so it does not clearly name the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_5217bb629db4_heldout1",
+      "kind": "heldout",
+      "gold_different": false,
+      "explanation": "student calculated the loads of laundry for one bottle instead of 2",
+      "references": [
+        "price per bottle, washes per bottle"
+      ],
+      "verdict": "same",
+      "rationale": "The teachers say the mistake is using the washes per bottle (80) instead of the total washes for two bottles. The tutor says the student calculated the loads for one bottle instead of two, which is the same error: Step 1 divides $40 by 80 rather than 160.",
+      "error": null
+    },
+    {
+      "item_id": "x_bd1efd060f04_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Rachel's three less than one-half as many erasers as Tanya's red erasers, which is 5-3=2 erasers.",
+      "references": [
+        "Baker works 7 days a week no 6.",
+        "Monday is included as a day of the week."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation discusses erasers and Rachel's and Tanya's red erasers, which are quantities not present in this pastry problem. It does not identify the student's error of excluding Monday and averaging over 6 days instead of 7.",
+      "error": null
+    },
+    {
+      "item_id": "x_fd3e715b155b_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Ronny, can you tell me why you added the two totals together?",
+      "references": [
+        "Student doubled the time for the third step. It should be equal to the sum of the first and second steps.",
+        "The student should have just added 45 minutes to 45, not multiply 45 x2 and then add to 90."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor only asks the student why they added the two totals together. This does not name the error in Step 3, which is doubling the 45 minutes to get the third step's time instead of setting it equal to 45. It names no error at all, so it does not match the teachers' descriptions.",
+      "error": null
+    },
+    {
+      "item_id": "x_ed4128cfa1c0_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "candles that smell like wet dog and explode \"candles that do not smell like wet dog but explode\"",
+      "references": [
+        "(\"cups per meal\", \"cups per day\")",
+        "(\"number of cups per day\", \"number of cups per meal\")",
+        "60 cups of feed per day,60 cups of feed per meal",
+        "Calculated the total per day, not per meal",
+        "It is not 60 cups per meal, it is 60 cups per day."
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation is unrelated gibberish about candles smelling like wet dog and exploding. It names no error in Step 0 (confusing cups per meal with cups per day) or any other step, so it does not match the teachers' descriptions.",
+      "error": null
+    },
+    {
+      "item_id": "x_7901f25ae747_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "Added the remaining part two times.",
+      "references": [
+        "(\"1/5th the number of cars with valid tickets have permanent parking passes\", \"1/5th the number of cars without valid tickets have permanent parking passes\")"
+      ],
+      "verdict": "different",
+      "rationale": "The teachers' error is that the student took 1/5 of the cars without valid tickets (75) when it should be 1/5 of the cars with valid tickets (225). The tutor's explanation says the student 'added the remaining part two times', which does not match the student's step 2 (a multiplication, 1/5*75) and does not identify the wrong base quantity. It names no part of the teachers' error.",
+      "error": null
+    },
+    {
+      "item_id": "x_fe50a178dd91_otherdrill0",
+      "kind": "otherdrill",
+      "gold_different": true,
+      "explanation": "original amount doesn't include the reward price.",
+      "references": [
+        "45 represents only red candles, not all candles and cannot be divided by total ratio 8.",
+        "Dividing by 8"
+      ],
+      "verdict": "different",
+      "rationale": "The tutor's explanation refers to a 'reward price' and an 'original amount', which do not appear in this candle problem. It does not identify the actual error in Step 1, where the student divided the 45 red candles by the total ratio of 8 instead of recognizing that 45 corresponds only to the red part of the ratio. It names no real error.",
+      "error": null
+    }
+  ]
+}

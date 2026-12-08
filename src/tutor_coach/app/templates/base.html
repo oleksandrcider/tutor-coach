@@ -19,6 +19,7 @@
     <nav class="nav" aria-label="Main">
       <a href="/" {% if section == 'tutor' %}aria-current="page"{% endif %}>Assessment</a>
       <a href="/expert" {% if section == 'expert' %}aria-current="page"{% endif %}>Expert</a>
+      <a href="/presentation" {% if section == 'presentation' %}aria-current="page"{% endif %}>Presentation</a>
     </nav>
     {% block who %}{% endblock %}
   </div>

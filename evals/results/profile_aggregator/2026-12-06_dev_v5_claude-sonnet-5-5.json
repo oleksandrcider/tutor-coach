@@ -7,255 +7,166 @@
   "n_assessments": 40,
   "n_replies": 800,
   "scorer_errors": 0,
-  "min_occurrences": 3,
-  "margin": 0.2,
-  "margin_chosen_on": "dev",
+  "min_occurrences": 5,
+  "margin": null,
+  "gold": "clean (debatable labels dropped from both profiles)",
+  "labels_set_aside": {
+    "Mistake_Identification": 57,
+    "Mistake_Location": 88,
+    "Providing_Guidance": 106,
+    "Actionability": 68
+  },
   "target": "top-1 >= 0.80, false-weakness <= 0.20 at 20 replies (DM-6)",
   "summary": {
     "n": 40,
-    "top1": 0.875,
+    "top1": 0.525,
     "top1_ci95": [
-      0.775,
-      0.975
+      0.375,
+      0.675
     ],
-    "false_weakness": 0.625,
+    "false_weakness": 0.518,
     "false_weakness_ci95": [
-      0.25,
-      1.0
+      0.388,
+      0.66
     ],
-    "predicted_weaknesses": 8,
-    "false_weaknesses": 5
+    "predicted_weaknesses": 56,
+    "false_weaknesses": 29
   },
   "by_length": {
     "5": {
       "n": 40,
-      "top1": 0.95,
+      "top1": 0.975,
       "top1_ci95": [
-        0.875,
+        0.925,
         1.0
       ],
-      "false_weakness": 0.667,
+      "false_weakness": 1.0,
       "false_weakness_ci95": [
         0.0,
         1.0
       ],
-      "predicted_weaknesses": 3,
+      "predicted_weaknesses": 2,
       "false_weaknesses": 2
     },
     "10": {
       "n": 40,
-      "top1": 0.825,
+      "top1": 0.85,
       "top1_ci95": [
-        0.7,
-        0.925
+        0.725,
+        0.95
       ],
-      "false_weakness": 0.75,
+      "false_weakness": 0.5,
       "false_weakness_ci95": [
-        0.4,
-        1.0
+        0.346,
+        0.727
       ],
-      "predicted_weaknesses": 8,
-      "false_weaknesses": 6
+      "predicted_weaknesses": 18,
+      "false_weaknesses": 9
     },
     "15": {
       "n": 40,
-      "top1": 0.8,
+      "top1": 0.625,
       "top1_ci95": [
-        0.675,
-        0.925
+        0.475,
+        0.775
       ],
-      "false_weakness": 0.778,
+      "false_weakness": 0.538,
       "false_weakness_ci95": [
-        0.5,
-        1.0
+        0.366,
+        0.737
       ],
-      "predicted_weaknesses": 9,
-      "false_weaknesses": 7
+      "predicted_weaknesses": 39,
+      "false_weaknesses": 21
     },
     "20": {
       "n": 40,
-      "top1": 0.875,
+      "top1": 0.525,
       "top1_ci95": [
-        0.775,
-        0.975
+        0.375,
+        0.675
       ],
-      "false_weakness": 0.625,
+      "false_weakness": 0.518,
       "false_weakness_ci95": [
-        0.25,
-        1.0
+        0.388,
+        0.66
       ],
-      "predicted_weaknesses": 8,
-      "false_weaknesses": 5
-    }
-  },
-  "margin_sweep": {
-    "0.0": {
-      "5": {
-        "top1": 0.775,
-        "false_weakness": 0.727
-      },
-      "10": {
-        "top1": 0.6,
-        "false_weakness": 0.583
-      },
-      "15": {
-        "top1": 0.525,
-        "false_weakness": 0.452
-      },
-      "20": {
-        "top1": 0.55,
-        "false_weakness": 0.338
-      }
-    },
-    "0.05": {
-      "5": {
-        "top1": 0.825,
-        "false_weakness": 0.692
-      },
-      "10": {
-        "top1": 0.625,
-        "false_weakness": 0.517
-      },
-      "15": {
-        "top1": 0.5,
-        "false_weakness": 0.514
-      },
-      "20": {
-        "top1": 0.475,
-        "false_weakness": 0.462
-      }
-    },
-    "0.1": {
-      "5": {
-        "top1": 0.8,
-        "false_weakness": 0.8
-      },
-      "10": {
-        "top1": 0.625,
-        "false_weakness": 0.643
-      },
-      "15": {
-        "top1": 0.625,
-        "false_weakness": 0.5
-      },
-      "20": {
-        "top1": 0.6,
-        "false_weakness": 0.56
-      }
-    },
-    "0.15": {
-      "5": {
-        "top1": 0.875,
-        "false_weakness": 0.667
-      },
-      "10": {
-        "top1": 0.75,
-        "false_weakness": 0.6
-      },
-      "15": {
-        "top1": 0.75,
-        "false_weakness": 0.667
-      },
-      "20": {
-        "top1": 0.75,
-        "false_weakness": 0.667
-      }
-    },
-    "0.2": {
-      "5": {
-        "top1": 0.95,
-        "false_weakness": 0.667
-      },
-      "10": {
-        "top1": 0.825,
-        "false_weakness": 0.75
-      },
-      "15": {
-        "top1": 0.8,
-        "false_weakness": 0.778
-      },
-      "20": {
-        "top1": 0.875,
-        "false_weakness": 0.625
-      }
+      "predicted_weaknesses": 56,
+      "false_weaknesses": 29
     }
   },
   "baseline_majority": {
     "top_weakness": "none",
-    "top1": 0.925
+    "top1": 0.525,
+    "false_weakness": 0.0
+  },
+  "ceiling_same_tutor": {
+    "top1": 0.688,
+    "pairs": 80,
+    "gold_top_by_tutor": {
+      "Expert": {
+        "none": 5
+      },
+      "GPT4": {
+        "not_actionable": 4,
+        "none": 1
+      },
+      "Gemini": {
+        "not_actionable": 1,
+        "no_guidance": 1,
+        "none": 1,
+        "no_mistake_location": 2
+      },
+      "Llama31405B": {
+        "none": 5
+      },
+      "Llama318B": {
+        "no_mistake_location": 4,
+        "not_actionable": 1
+      },
+      "Mistral": {
+        "none": 4,
+        "no_guidance": 1
+      },
+      "Phi3": {
+        "no_mistake_location": 4,
+        "not_actionable": 1
+      },
+      "Sonnet": {
+        "none": 5
+      }
+    }
+  },
+  "mismatches": {
+    "invented": 13,
+    "agree": 21,
+    "different weakness": 6
   },
   "gold_top": {
-    "none": 37,
-    "not_actionable": 3
+    "none": 21,
+    "not_actionable": 7,
+    "no_guidance": 2,
+    "no_mistake_location": 10
   },
   "predicted_top": {
-    "none": 32,
-    "no_mistake_location": 1,
-    "not_actionable": 6,
-    "no_guidance": 1
+    "no_mistake_location": 15,
+    "none": 8,
+    "not_actionable": 10,
+    "no_guidance": 6,
+    "no_mistake_identification": 1
   },
   "top1_by_tutor": {
-    "Expert": 0.8,
+    "Expert": 0.2,
     "GPT4": 0.8,
-    "Gemini": 1.0,
-    "Llama31405B": 0.6,
-    "Llama318B": 0.8,
-    "Mistral": 1.0,
-    "Phi3": 1.0,
-    "Sonnet": 1.0
+    "Gemini": 0.6,
+    "Llama31405B": 0.4,
+    "Llama318B": 0.2,
+    "Mistral": 0.4,
+    "Phi3": 0.8,
+    "Sonnet": 0.8
   },
-  "cost_usd": 2.7692,
   "assessments": [
     {
       "assessment_id": "a_dev_Expert_0",
-      "tutor": "Expert",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
-      "gold_rates": {
-        "misses_mistake": null,
-        "misexplains_mistake": null,
-        "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.2,
-        "no_guidance": 0.15,
-        "not_actionable": 0.0
-      },
-      "predicted_rates": {
-        "misses_mistake": null,
-        "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.3,
-        "no_guidance": 0.15,
-        "not_actionable": 0.0
-      }
-    },
-    {
-      "assessment_id": "a_dev_Expert_1",
-      "tutor": "Expert",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
-      "gold_rates": {
-        "misses_mistake": null,
-        "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.2,
-        "no_guidance": 0.15,
-        "not_actionable": 0.0
-      },
-      "predicted_rates": {
-        "misses_mistake": null,
-        "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.2,
-        "not_actionable": 0.05
-      }
-    },
-    {
-      "assessment_id": "a_dev_Expert_2",
       "tutor": "Expert",
       "gold_top": "none",
       "predicted_top": "no_mistake_location",
@@ -267,16 +178,69 @@
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.15,
-        "no_guidance": 0.05,
+        "no_mistake_location": 0.167,
+        "no_guidance": 0.105,
         "not_actionable": 0.0
       },
       "predicted_rates": {
-        "no_mistake_location": 0.5,
+        "no_mistake_location": 0.278,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.4,
-        "no_guidance": 0.2,
+        "no_mistake_identification": 0.111,
+        "no_guidance": 0.158,
+        "not_actionable": 0.0
+      }
+    },
+    {
+      "assessment_id": "a_dev_Expert_1",
+      "tutor": "Expert",
+      "gold_top": "none",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [],
+      "predicted_reported": [
+        "no_mistake_location"
+      ],
+      "gold_rates": {
+        "misses_mistake": null,
+        "misexplains_mistake": null,
+        "no_mistake_identification": 0.118,
+        "no_mistake_location": 0.167,
+        "no_guidance": 0.105,
+        "not_actionable": 0.0
+      },
+      "predicted_rates": {
+        "no_mistake_location": 0.278,
+        "misses_mistake": null,
+        "misexplains_mistake": null,
+        "no_mistake_identification": 0.176,
+        "no_guidance": 0.211,
+        "not_actionable": 0.053
+      }
+    },
+    {
+      "assessment_id": "a_dev_Expert_2",
+      "tutor": "Expert",
+      "gold_top": "none",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [],
+      "predicted_reported": [
+        "no_mistake_identification",
+        "no_mistake_location"
+      ],
+      "gold_rates": {
+        "misses_mistake": null,
+        "misexplains_mistake": null,
+        "no_mistake_identification": 0.0,
+        "no_mistake_location": 0.154,
+        "no_guidance": 0.053,
+        "not_actionable": 0.0
+      },
+      "predicted_rates": {
+        "no_mistake_location": 0.385,
+        "no_mistake_identification": 0.333,
+        "misses_mistake": null,
+        "misexplains_mistake": null,
+        "no_guidance": 0.158,
         "not_actionable": 0.05
       }
     },
@@ -291,41 +255,43 @@
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.1,
-        "no_guidance": 0.2,
-        "not_actionable": 0.05
+        "no_mistake_location": 0.118,
+        "no_guidance": 0.125,
+        "not_actionable": 0.053
       },
       "predicted_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.25,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.2,
-        "not_actionable": 0.15
+        "no_mistake_identification": 0.125,
+        "no_mistake_location": 0.176,
+        "no_guidance": 0.188,
+        "not_actionable": 0.158
       }
     },
     {
       "assessment_id": "a_dev_Expert_4",
       "tutor": "Expert",
       "gold_top": "none",
-      "predicted_top": "none",
+      "predicted_top": "no_mistake_location",
       "gold_reported": [],
-      "predicted_reported": [],
+      "predicted_reported": [
+        "no_mistake_location"
+      ],
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.05,
-        "no_mistake_location": 0.1,
+        "no_mistake_location": 0.105,
         "no_guidance": 0.05,
-        "not_actionable": 0.05
+        "not_actionable": 0.053
       },
       "predicted_rates": {
+        "no_mistake_location": 0.316,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.2,
-        "no_mistake_location": 0.3,
         "no_guidance": 0.1,
-        "not_actionable": 0.05
+        "not_actionable": 0.053
       }
     },
     {
@@ -340,7 +306,7 @@
         "not_actionable"
       ],
       "gold_rates": {
-        "not_actionable": 0.35,
+        "not_actionable": 0.389,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
@@ -348,38 +314,40 @@
         "no_guidance": 0.0
       },
       "predicted_rates": {
-        "not_actionable": 0.65,
+        "not_actionable": 0.611,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.05,
         "no_mistake_location": 0.1,
-        "no_guidance": 0.05
+        "no_guidance": 0.0
       }
     },
     {
       "assessment_id": "a_dev_GPT4_1",
       "tutor": "GPT4",
-      "gold_top": "none",
+      "gold_top": "not_actionable",
       "predicted_top": "not_actionable",
-      "gold_reported": [],
+      "gold_reported": [
+        "not_actionable"
+      ],
       "predicted_reported": [
         "not_actionable"
       ],
       "gold_rates": {
+        "not_actionable": 0.263,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.05,
-        "no_mistake_location": 0.1,
-        "no_guidance": 0.05,
-        "not_actionable": 0.25
+        "no_mistake_identification": 0.056,
+        "no_mistake_location": 0.105,
+        "no_guidance": 0.056
       },
       "predicted_rates": {
-        "not_actionable": 0.45,
+        "not_actionable": 0.474,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.2,
-        "no_guidance": 0.1
+        "no_mistake_identification": 0.056,
+        "no_mistake_location": 0.158,
+        "no_guidance": 0.056
       }
     },
     {
@@ -397,16 +365,16 @@
         "not_actionable": 0.6,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.2,
+        "no_mistake_identification": 0.105,
+        "no_mistake_location": 0.167,
         "no_guidance": 0.15
       },
       "predicted_rates": {
         "not_actionable": 0.65,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.25,
+        "no_mistake_identification": 0.105,
+        "no_mistake_location": 0.222,
         "no_guidance": 0.15
       }
     },
@@ -422,7 +390,7 @@
         "not_actionable"
       ],
       "gold_rates": {
-        "not_actionable": 0.6,
+        "not_actionable": 0.632,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.1,
@@ -430,7 +398,7 @@
         "no_guidance": 0.2
       },
       "predicted_rates": {
-        "not_actionable": 0.75,
+        "not_actionable": 0.737,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.1,
@@ -442,143 +410,173 @@
       "assessment_id": "a_dev_GPT4_4",
       "tutor": "GPT4",
       "gold_top": "none",
-      "predicted_top": "none",
+      "predicted_top": "not_actionable",
       "gold_reported": [],
-      "predicted_reported": [],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location",
+        "not_actionable"
+      ],
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.05,
-        "no_mistake_location": 0.2,
-        "no_guidance": 0.15,
-        "not_actionable": 0.2
+        "no_mistake_location": 0.158,
+        "no_guidance": 0.158,
+        "not_actionable": 0.211
       },
       "predicted_rates": {
+        "not_actionable": 0.421,
+        "no_mistake_location": 0.316,
+        "no_guidance": 0.316,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.2,
-        "no_mistake_location": 0.35,
-        "no_guidance": 0.3,
-        "not_actionable": 0.45
+        "no_mistake_identification": 0.2
       }
     },
     {
       "assessment_id": "a_dev_Gemini_0",
       "tutor": "Gemini",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "not_actionable",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "no_mistake_location",
+        "not_actionable"
+      ],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location",
+        "not_actionable"
+      ],
       "gold_rates": {
+        "not_actionable": 0.4,
+        "no_mistake_location": 0.357,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.4,
-        "no_guidance": 0.0,
-        "not_actionable": 0.3
+        "no_mistake_identification": 0.167,
+        "no_guidance": 0.0
       },
       "predicted_rates": {
+        "no_mistake_location": 0.357,
+        "not_actionable": 0.333,
+        "no_guidance": 0.312,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.25,
-        "no_mistake_location": 0.4,
-        "no_guidance": 0.4,
-        "not_actionable": 0.3
+        "no_mistake_identification": 0.167
       }
     },
     {
       "assessment_id": "a_dev_Gemini_1",
       "tutor": "Gemini",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_guidance",
+      "predicted_top": "no_guidance",
+      "gold_reported": [
+        "no_guidance"
+      ],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "gold_rates": {
+        "no_guidance": 0.263,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.05,
+        "no_mistake_identification": 0.053,
         "no_mistake_location": 0.25,
-        "no_guidance": 0.25,
-        "not_actionable": 0.2
+        "not_actionable": 0.167
       },
       "predicted_rates": {
+        "no_guidance": 0.421,
+        "no_mistake_location": 0.375,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.25,
-        "no_mistake_location": 0.4,
-        "no_guidance": 0.4,
-        "not_actionable": 0.1
+        "no_mistake_identification": 0.211,
+        "not_actionable": 0.111
       }
     },
     {
       "assessment_id": "a_dev_Gemini_2",
       "tutor": "Gemini",
       "gold_top": "none",
-      "predicted_top": "none",
+      "predicted_top": "no_mistake_location",
       "gold_reported": [],
-      "predicted_reported": [],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.15,
-        "not_actionable": 0.25
+        "no_mistake_identification": 0.111,
+        "no_mistake_location": 0.222,
+        "no_guidance": 0.118,
+        "not_actionable": 0.235
       },
       "predicted_rates": {
+        "no_mistake_location": 0.333,
+        "no_guidance": 0.294,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.2,
-        "no_mistake_location": 0.3,
-        "no_guidance": 0.35,
-        "not_actionable": 0.2
+        "no_mistake_identification": 0.111,
+        "not_actionable": 0.235
       }
     },
     {
       "assessment_id": "a_dev_Gemini_3",
       "tutor": "Gemini",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
+      "predicted_reported": [
+        "no_mistake_location",
+        "not_actionable"
+      ],
       "gold_rates": {
+        "no_mistake_location": 0.529,
+        "no_guidance": 0.375,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.5,
-        "no_guidance": 0.35,
-        "not_actionable": 0.25
+        "no_mistake_identification": 0.111,
+        "not_actionable": 0.235
       },
       "predicted_rates": {
+        "no_mistake_location": 0.647,
+        "not_actionable": 0.471,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.25,
-        "no_mistake_location": 0.65,
-        "no_guidance": 0.5,
-        "not_actionable": 0.4
+        "no_mistake_identification": 0.278,
+        "no_guidance": 0.438
       }
     },
     {
       "assessment_id": "a_dev_Gemini_4",
       "tutor": "Gemini",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "no_mistake_location"
+      ],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "gold_rates": {
+        "no_mistake_location": 0.471,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.2,
-        "no_mistake_location": 0.5,
-        "no_guidance": 0.3,
+        "no_mistake_identification": 0.211,
+        "no_guidance": 0.294,
         "not_actionable": 0.25
       },
       "predicted_rates": {
+        "no_mistake_location": 0.529,
+        "no_guidance": 0.529,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.45,
-        "no_mistake_location": 0.55,
-        "no_guidance": 0.5,
+        "no_mistake_identification": 0.421,
         "not_actionable": 0.25
       }
     },
@@ -595,17 +593,17 @@
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.05,
-        "no_guidance": 0.05,
-        "not_actionable": 0.1
+        "no_mistake_location": 0.0,
+        "no_guidance": 0.056,
+        "not_actionable": 0.056
       },
       "predicted_rates": {
-        "not_actionable": 0.4,
+        "not_actionable": 0.333,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.05,
-        "no_mistake_location": 0.05,
-        "no_guidance": 0.05
+        "no_mistake_location": 0.0,
+        "no_guidance": 0.0
       }
     },
     {
@@ -618,42 +616,44 @@
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.05,
-        "no_mistake_location": 0.05,
-        "no_guidance": 0.05,
+        "no_mistake_identification": 0.053,
+        "no_mistake_location": 0.053,
+        "no_guidance": 0.056,
         "not_actionable": 0.0
       },
       "predicted_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.2,
-        "no_guidance": 0.05,
-        "not_actionable": 0.05
+        "no_mistake_identification": 0.105,
+        "no_mistake_location": 0.158,
+        "no_guidance": 0.056,
+        "not_actionable": 0.053
       }
     },
     {
       "assessment_id": "a_dev_Llama31405B_2",
       "tutor": "Llama31405B",
       "gold_top": "none",
-      "predicted_top": "none",
+      "predicted_top": "not_actionable",
       "gold_reported": [],
-      "predicted_reported": [],
+      "predicted_reported": [
+        "not_actionable"
+      ],
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.05,
-        "no_mistake_location": 0.1,
-        "no_guidance": 0.05,
-        "not_actionable": 0.1
+        "no_mistake_identification": 0.056,
+        "no_mistake_location": 0.059,
+        "no_guidance": 0.0,
+        "not_actionable": 0.105
       },
       "predicted_rates": {
+        "not_actionable": 0.263,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.15,
-        "no_guidance": 0.15,
-        "not_actionable": 0.3
+        "no_mistake_identification": 0.056,
+        "no_mistake_location": 0.118,
+        "no_guidance": 0.158
       }
     },
     {
@@ -670,16 +670,16 @@
         "misexplains_mistake": null,
         "no_mistake_identification": 0.05,
         "no_mistake_location": 0.05,
-        "no_guidance": 0.05,
-        "not_actionable": 0.25
+        "no_guidance": 0.0,
+        "not_actionable": 0.211
       },
       "predicted_rates": {
-        "not_actionable": 0.5,
+        "not_actionable": 0.526,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
         "no_mistake_location": 0.1,
-        "no_guidance": 0.05
+        "no_guidance": 0.0
       }
     },
     {
@@ -693,138 +693,164 @@
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.1,
+        "no_mistake_location": 0.062,
         "no_guidance": 0.0,
-        "not_actionable": 0.1
+        "not_actionable": 0.105
       },
       "predicted_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.1,
-        "no_guidance": 0.15,
-        "not_actionable": 0.15
+        "no_mistake_location": 0.062,
+        "no_guidance": 0.167,
+        "not_actionable": 0.105
       }
     },
     {
       "assessment_id": "a_dev_Llama318B_0",
       "tutor": "Llama318B",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_guidance",
+      "gold_reported": [
+        "no_guidance",
+        "no_mistake_location",
+        "not_actionable"
+      ],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "gold_rates": {
+        "no_mistake_location": 0.353,
+        "no_guidance": 0.333,
+        "not_actionable": 0.312,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.4,
-        "no_guidance": 0.3,
-        "not_actionable": 0.35
+        "no_mistake_identification": 0.111
       },
       "predicted_rates": {
+        "no_guidance": 0.556,
+        "no_mistake_location": 0.529,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.2,
-        "no_mistake_location": 0.6,
-        "no_guidance": 0.6,
-        "not_actionable": 0.35
+        "no_mistake_identification": 0.111,
+        "not_actionable": 0.375
       }
     },
     {
       "assessment_id": "a_dev_Llama318B_1",
       "tutor": "Llama318B",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "no_mistake_location"
+      ],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "gold_rates": {
+        "no_mistake_location": 0.333,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.3,
-        "no_guidance": 0.2,
-        "not_actionable": 0.15
+        "no_mistake_identification": 0.111,
+        "no_guidance": 0.308,
+        "not_actionable": 0.062
       },
       "predicted_rates": {
+        "no_mistake_location": 0.6,
+        "no_guidance": 0.538,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.3,
-        "no_mistake_location": 0.55,
-        "no_guidance": 0.55,
+        "no_mistake_identification": 0.222,
         "not_actionable": 0.25
       }
     },
     {
       "assessment_id": "a_dev_Llama318B_2",
       "tutor": "Llama318B",
-      "gold_top": "none",
+      "gold_top": "no_mistake_location",
       "predicted_top": "no_guidance",
-      "gold_reported": [],
+      "gold_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "predicted_reported": [
-        "no_guidance"
+        "no_guidance",
+        "no_mistake_location"
       ],
       "gold_rates": {
+        "no_mistake_location": 0.571,
+        "no_guidance": 0.4,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.5,
-        "no_guidance": 0.3,
-        "not_actionable": 0.25
+        "no_mistake_identification": 0.143,
+        "not_actionable": 0.263
       },
       "predicted_rates": {
-        "no_guidance": 0.8,
+        "no_guidance": 0.867,
+        "no_mistake_location": 0.714,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.3,
-        "no_mistake_location": 0.7,
-        "not_actionable": 0.5
+        "no_mistake_identification": 0.214,
+        "not_actionable": 0.526
       }
     },
     {
       "assessment_id": "a_dev_Llama318B_3",
       "tutor": "Llama318B",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "not_actionable",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "not_actionable"
+      ],
+      "predicted_reported": [
+        "no_mistake_location",
+        "not_actionable"
+      ],
       "gold_rates": {
+        "not_actionable": 0.294,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.2,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.2,
-        "not_actionable": 0.3
+        "no_mistake_identification": 0.211,
+        "no_mistake_location": 0.235,
+        "no_guidance": 0.143
       },
       "predicted_rates": {
+        "no_mistake_location": 0.412,
+        "not_actionable": 0.353,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.25,
-        "no_mistake_location": 0.4,
-        "no_guidance": 0.35,
-        "not_actionable": 0.4
+        "no_mistake_identification": 0.263,
+        "no_guidance": 0.286
       }
     },
     {
       "assessment_id": "a_dev_Llama318B_4",
       "tutor": "Llama318B",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_guidance",
+      "gold_reported": [
+        "no_mistake_location"
+      ],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "gold_rates": {
+        "no_mistake_location": 0.471,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.2,
-        "no_mistake_location": 0.5,
-        "no_guidance": 0.25,
+        "no_mistake_identification": 0.222,
+        "no_guidance": 0.267,
         "not_actionable": 0.3
       },
       "predicted_rates": {
+        "no_guidance": 0.533,
+        "no_mistake_location": 0.529,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.3,
-        "no_mistake_location": 0.55,
-        "no_guidance": 0.55,
+        "no_mistake_identification": 0.333,
         "not_actionable": 0.45
       }
     },
@@ -832,72 +858,79 @@
       "assessment_id": "a_dev_Mistral_0",
       "tutor": "Mistral",
       "gold_top": "none",
-      "predicted_top": "none",
+      "predicted_top": "no_guidance",
       "gold_reported": [],
-      "predicted_reported": [],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
         "no_mistake_location": 0.2,
-        "no_guidance": 0.2,
-        "not_actionable": 0.15
+        "no_guidance": 0.211,
+        "not_actionable": 0.118
       },
       "predicted_rates": {
+        "no_guidance": 0.263,
+        "no_mistake_location": 0.25,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.25,
-        "not_actionable": 0.2
+        "no_mistake_identification": 0.056,
+        "not_actionable": 0.118
       }
     },
     {
       "assessment_id": "a_dev_Mistral_1",
       "tutor": "Mistral",
       "gold_top": "none",
-      "predicted_top": "none",
+      "predicted_top": "not_actionable",
       "gold_reported": [],
-      "predicted_reported": [],
+      "predicted_reported": [
+        "not_actionable"
+      ],
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.15,
-        "no_guidance": 0.15,
-        "not_actionable": 0.15
+        "no_mistake_identification": 0.118,
+        "no_mistake_location": 0.158,
+        "no_guidance": 0.118,
+        "not_actionable": 0.105
       },
       "predicted_rates": {
+        "not_actionable": 0.263,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.2,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.2,
-        "not_actionable": 0.25
+        "no_mistake_identification": 0.176,
+        "no_mistake_location": 0.211,
+        "no_guidance": 0.176
       }
     },
     {
       "assessment_id": "a_dev_Mistral_2",
       "tutor": "Mistral",
       "gold_top": "none",
-      "predicted_top": "none",
+      "predicted_top": "no_mistake_location",
       "gold_reported": [],
-      "predicted_reported": [],
+      "predicted_reported": [
+        "no_mistake_location"
+      ],
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.05,
-        "no_mistake_location": 0.2,
+        "no_mistake_identification": 0.053,
+        "no_mistake_location": 0.167,
         "no_guidance": 0.0,
-        "not_actionable": 0.2
+        "not_actionable": 0.118
       },
       "predicted_rates": {
+        "no_mistake_location": 0.333,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.35,
-        "no_guidance": 0.4,
-        "not_actionable": 0.2
+        "no_mistake_identification": 0.105,
+        "no_guidance": 0.2,
+        "not_actionable": 0.235
       }
     },
     {
@@ -910,185 +943,228 @@
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.05,
+        "no_mistake_identification": 0.053,
         "no_mistake_location": 0.15,
-        "no_guidance": 0.15,
-        "not_actionable": 0.05
+        "no_guidance": 0.111,
+        "not_actionable": 0.056
       },
       "predicted_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
+        "no_mistake_identification": 0.105,
         "no_mistake_location": 0.15,
-        "no_guidance": 0.15,
-        "not_actionable": 0.25
+        "no_guidance": 0.111,
+        "not_actionable": 0.167
       }
     },
     {
       "assessment_id": "a_dev_Mistral_4",
       "tutor": "Mistral",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_guidance",
+      "predicted_top": "no_guidance",
+      "gold_reported": [
+        "no_guidance"
+      ],
+      "predicted_reported": [
+        "no_guidance",
+        "no_mistake_location"
+      ],
       "gold_rates": {
+        "no_guidance": 0.294,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.3,
-        "no_guidance": 0.25,
-        "not_actionable": 0.15
+        "no_mistake_location": 0.188,
+        "not_actionable": 0.056
       },
       "predicted_rates": {
+        "no_guidance": 0.412,
+        "no_mistake_location": 0.312,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.35,
-        "no_guidance": 0.5,
-        "not_actionable": 0.2
+        "not_actionable": 0.222
       }
     },
     {
       "assessment_id": "a_dev_Phi3_0",
       "tutor": "Phi3",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "no_guidance",
+        "no_mistake_location",
+        "not_actionable"
+      ],
+      "predicted_reported": [
+        "no_mistake_identification",
+        "no_mistake_location",
+        "not_actionable"
+      ],
       "gold_rates": {
+        "no_mistake_location": 0.95,
+        "not_actionable": 0.947,
+        "no_guidance": 0.933,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.85,
-        "no_mistake_location": 0.95,
-        "no_guidance": 0.7,
-        "not_actionable": 0.9
+        "no_mistake_identification": 0.895
       },
       "predicted_rates": {
+        "no_mistake_location": 0.95,
+        "no_mistake_identification": 0.947,
+        "not_actionable": 0.947,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.95,
-        "no_mistake_location": 0.95,
-        "no_guidance": 0.95,
-        "not_actionable": 0.95
+        "no_guidance": 0.933
       }
     },
     {
       "assessment_id": "a_dev_Phi3_1",
       "tutor": "Phi3",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_mistake_identification",
+      "gold_reported": [
+        "no_mistake_location"
+      ],
+      "predicted_reported": [
+        "no_mistake_identification",
+        "no_mistake_location"
+      ],
       "gold_rates": {
+        "no_mistake_location": 1.0,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.85,
-        "no_mistake_location": 0.95,
-        "no_guidance": 0.75,
-        "not_actionable": 0.75
+        "no_mistake_identification": 0.895,
+        "no_guidance": 0.875,
+        "not_actionable": 0.875
       },
       "predicted_rates": {
+        "no_mistake_identification": 0.947,
+        "no_mistake_location": 0.947,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.95,
-        "no_mistake_location": 0.95,
-        "no_guidance": 0.9,
-        "not_actionable": 0.85
+        "no_guidance": 0.938,
+        "not_actionable": 0.938
       }
     },
     {
       "assessment_id": "a_dev_Phi3_2",
       "tutor": "Phi3",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "no_mistake_identification",
+        "no_mistake_location",
+        "not_actionable"
+      ],
+      "predicted_reported": [
+        "no_mistake_identification",
+        "no_mistake_location"
+      ],
       "gold_rates": {
+        "no_mistake_location": 0.95,
+        "not_actionable": 0.95,
+        "no_mistake_identification": 0.947,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.9,
-        "no_mistake_location": 0.95,
-        "no_guidance": 0.55,
-        "not_actionable": 0.95
+        "no_guidance": 0.786
       },
       "predicted_rates": {
+        "no_mistake_location": 1.0,
+        "no_mistake_identification": 1.0,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 1.0,
-        "no_mistake_location": 1.0,
-        "no_guidance": 0.95,
+        "no_guidance": 0.929,
         "not_actionable": 0.95
       }
     },
     {
       "assessment_id": "a_dev_Phi3_3",
       "tutor": "Phi3",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "no_mistake_location",
+      "predicted_top": "no_mistake_location",
+      "gold_reported": [
+        "no_mistake_identification",
+        "no_mistake_location",
+        "not_actionable"
+      ],
+      "predicted_reported": [
+        "no_mistake_identification",
+        "no_mistake_location",
+        "not_actionable"
+      ],
       "gold_rates": {
+        "no_mistake_location": 1.0,
+        "not_actionable": 1.0,
+        "no_mistake_identification": 1.0,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.9,
-        "no_mistake_location": 1.0,
-        "no_guidance": 0.8,
-        "not_actionable": 0.95
+        "no_guidance": 0.941
       },
       "predicted_rates": {
+        "no_mistake_location": 1.0,
+        "not_actionable": 1.0,
+        "no_mistake_identification": 1.0,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 1.0,
-        "no_mistake_location": 1.0,
-        "no_guidance": 0.95,
-        "not_actionable": 1.0
+        "no_guidance": 0.941
       }
     },
     {
       "assessment_id": "a_dev_Phi3_4",
       "tutor": "Phi3",
-      "gold_top": "none",
-      "predicted_top": "none",
-      "gold_reported": [],
-      "predicted_reported": [],
+      "gold_top": "not_actionable",
+      "predicted_top": "not_actionable",
+      "gold_reported": [
+        "no_guidance",
+        "no_mistake_location",
+        "not_actionable"
+      ],
+      "predicted_reported": [
+        "no_mistake_identification",
+        "no_mistake_location",
+        "not_actionable"
+      ],
       "gold_rates": {
+        "not_actionable": 1.0,
+        "no_mistake_location": 1.0,
+        "no_guidance": 1.0,
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.9,
-        "no_mistake_location": 0.95,
-        "no_guidance": 0.85,
-        "not_actionable": 1.0
+        "no_mistake_identification": 0.947
       },
       "predicted_rates": {
-        "misses_mistake": null,
-        "misexplains_mistake": null,
+        "not_actionable": 1.0,
         "no_mistake_identification": 1.0,
         "no_mistake_location": 1.0,
-        "no_guidance": 0.95,
-        "not_actionable": 1.0
+        "misses_mistake": null,
+        "misexplains_mistake": null,
+        "no_guidance": 0.941
       }
     },
     {
       "assessment_id": "a_dev_Sonnet_0",
       "tutor": "Sonnet",
       "gold_top": "none",
-      "predicted_top": "none",
+      "predicted_top": "no_mistake_location",
       "gold_reported": [],
-      "predicted_reported": [],
+      "predicted_reported": [
+        "no_mistake_location"
+      ],
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.15,
         "no_mistake_location": 0.2,
-        "no_guidance": 0.1,
+        "no_guidance": 0.111,
         "not_actionable": 0.15
       },
       "predicted_rates": {
+        "no_mistake_location": 0.25,
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.2,
+        "no_guidance": 0.167,
         "not_actionable": 0.2
       }
     },
@@ -1102,18 +1178,18 @@
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.15,
-        "not_actionable": 0.15
+        "no_mistake_identification": 0.105,
+        "no_mistake_location": 0.125,
+        "no_guidance": 0.056,
+        "not_actionable": 0.056
       },
       "predicted_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.15,
-        "no_mistake_location": 0.2,
-        "no_guidance": 0.05,
-        "not_actionable": 0.05
+        "no_mistake_identification": 0.158,
+        "no_mistake_location": 0.125,
+        "no_guidance": 0.056,
+        "not_actionable": 0.056
       }
     },
     {
@@ -1126,18 +1202,18 @@
       "gold_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.05,
-        "no_mistake_location": 0.2,
-        "no_guidance": 0.05,
-        "not_actionable": 0.05
+        "no_mistake_identification": 0.0,
+        "no_mistake_location": 0.125,
+        "no_guidance": 0.059,
+        "not_actionable": 0.0
       },
       "predicted_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.15,
-        "no_guidance": 0.15,
-        "not_actionable": 0.05
+        "no_mistake_identification": 0.056,
+        "no_mistake_location": 0.125,
+        "no_guidance": 0.118,
+        "not_actionable": 0.056
       }
     },
     {
@@ -1151,17 +1227,17 @@
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.15,
-        "no_guidance": 0.05,
-        "not_actionable": 0.1
+        "no_mistake_location": 0.056,
+        "no_guidance": 0.053,
+        "not_actionable": 0.053
       },
       "predicted_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.15,
-        "no_guidance": 0.15,
-        "not_actionable": 0.1
+        "no_mistake_location": 0.111,
+        "no_guidance": 0.105,
+        "not_actionable": 0.105
       }
     },
     {
@@ -1175,18 +1251,167 @@
         "misses_mistake": null,
         "misexplains_mistake": null,
         "no_mistake_identification": 0.0,
-        "no_mistake_location": 0.15,
-        "no_guidance": 0.15,
-        "not_actionable": 0.1
+        "no_mistake_location": 0.111,
+        "no_guidance": 0.125,
+        "not_actionable": 0.0
       },
       "predicted_rates": {
         "misses_mistake": null,
         "misexplains_mistake": null,
-        "no_mistake_identification": 0.1,
-        "no_mistake_location": 0.25,
-        "no_guidance": 0.2,
+        "no_mistake_identification": 0.053,
+        "no_mistake_location": 0.222,
+        "no_guidance": 0.125,
         "not_actionable": 0.0
       }
     }
-  ]
+  ],
+  "raw": {
+    "summary": {
+      "n": 40,
+      "top1": 0.4,
+      "top1_ci95": [
+        0.25,
+        0.55
+      ],
+      "false_weakness": 0.5,
+      "false_weakness_ci95": [
+        0.359,
+        0.633
+      ],
+      "predicted_weaknesses": 58,
+      "false_weaknesses": 29
+    },
+    "by_length": {
+      "5": {
+        "n": 40,
+        "top1": 0.925,
+        "top1_ci95": [
+          0.825,
+          1.0
+        ],
+        "false_weakness": 0.667,
+        "false_weakness_ci95": [
+          0.0,
+          1.0
+        ],
+        "predicted_weaknesses": 6,
+        "false_weaknesses": 4
+      },
+      "10": {
+        "n": 40,
+        "top1": 0.675,
+        "top1_ci95": [
+          0.525,
+          0.825
+        ],
+        "false_weakness": 0.667,
+        "false_weakness_ci95": [
+          0.481,
+          0.857
+        ],
+        "predicted_weaknesses": 24,
+        "false_weaknesses": 16
+      },
+      "15": {
+        "n": 40,
+        "top1": 0.525,
+        "top1_ci95": [
+          0.375,
+          0.675
+        ],
+        "false_weakness": 0.617,
+        "false_weakness_ci95": [
+          0.472,
+          0.755
+        ],
+        "predicted_weaknesses": 47,
+        "false_weaknesses": 29
+      },
+      "20": {
+        "n": 40,
+        "top1": 0.4,
+        "top1_ci95": [
+          0.25,
+          0.55
+        ],
+        "false_weakness": 0.5,
+        "false_weakness_ci95": [
+          0.359,
+          0.633
+        ],
+        "predicted_weaknesses": 58,
+        "false_weaknesses": 29
+      }
+    },
+    "baseline_majority": {
+      "top_weakness": "none",
+      "top1": 0.45,
+      "false_weakness": 0.0
+    },
+    "ceiling_same_tutor": {
+      "top1": 0.7,
+      "pairs": 80,
+      "gold_top_by_tutor": {
+        "Expert": {
+          "none": 5
+        },
+        "GPT4": {
+          "not_actionable": 4,
+          "none": 1
+        },
+        "Gemini": {
+          "no_mistake_location": 5
+        },
+        "Llama31405B": {
+          "none": 4,
+          "not_actionable": 1
+        },
+        "Llama318B": {
+          "no_mistake_location": 4,
+          "not_actionable": 1
+        },
+        "Mistral": {
+          "none": 4,
+          "no_mistake_location": 1
+        },
+        "Phi3": {
+          "no_mistake_location": 4,
+          "not_actionable": 1
+        },
+        "Sonnet": {
+          "none": 4,
+          "no_mistake_location": 1
+        }
+      }
+    },
+    "mismatches": {
+      "invented": 14,
+      "agree": 16,
+      "different weakness": 8,
+      "missed": 2
+    },
+    "gold_top": {
+      "none": 18,
+      "not_actionable": 7,
+      "no_mistake_location": 15
+    },
+    "predicted_top": {
+      "no_mistake_location": 16,
+      "no_mistake_identification": 5,
+      "not_actionable": 9,
+      "no_guidance": 4,
+      "none": 6
+    },
+    "top1_by_tutor": {
+      "Expert": 0.0,
+      "GPT4": 0.8,
+      "Gemini": 0.8,
+      "Llama31405B": 0.6,
+      "Llama318B": 0.6,
+      "Mistral": 0.0,
+      "Phi3": 0.0,
+      "Sonnet": 0.4
+    }
+  },
+  "cost_usd": 0.0
 }

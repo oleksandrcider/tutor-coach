@@ -8,6 +8,7 @@ numbers. Risk, stated with every result: the reviewer and the scorer are both Cl
 
     uv run python scripts/review_reply_labels.py --split dev --subset iter --limit 10   # pilot
     uv run python scripts/review_reply_labels.py --split dev --subset iter              # 320-reply iteration subset
+    uv run python scripts/review_reply_labels.py --split dev --subset assess            # DM-6 assessment replies (800)
     uv run python scripts/review_reply_labels.py --split test                           # also writes the test hash
 
 Output: data/processed/reply_label_review_<split>[_<subset>].jsonl, one row per reply (pilots: *_pilot.jsonl).
@@ -29,6 +30,7 @@ from pydantic import create_model
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from evals.profile_aggregator import assessment_reply_ids
 from evals.reply_scorer import iter_dialogues, replies
 from tutor_coach.llm import CONFIG, LLMError, load_prompt, model_for, structured_call
 from tutor_coach.taxonomy import REPLY_DIMENSIONS, TAXONOMY, LabelReview
@@ -64,7 +66,7 @@ def review(item: dict, model: str, prompt_version: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
-    ap.add_argument("--subset", default=None, choices=["iter"])
+    ap.add_argument("--subset", default=None, choices=["iter", "assess"])
     ap.add_argument("--limit", type=int, default=None)
     args = ap.parse_args()
     model, prompt_version = model_for(ROLE), CONFIG["prompts"][ROLE]
@@ -72,6 +74,9 @@ def main() -> None:
     if args.subset == "iter":
         keep = iter_dialogues(args.split)
         items = [i for i in items if i["dialogue_id"] in keep]
+    elif args.subset == "assess":
+        keep = assessment_reply_ids(args.split)
+        items = [i for i in items if i["item_id"] in keep]
     if args.limit:
         items = random.Random(SEED).sample(items, args.limit)
     with ThreadPoolExecutor(max_workers=6) as pool:

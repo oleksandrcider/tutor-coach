@@ -54,9 +54,13 @@ def load_prompt(prompt_version: str) -> str:
     return (ROOT / "prompts" / f"{prompt_version}.md").read_text(encoding="utf-8")
 
 
-def _cost(model: str, input_tokens: int, output_tokens: int) -> float:
+CACHE_WRITE, CACHE_READ = 1.25, 0.10   # prompt-caching price multipliers on input (Anthropic published rates)
+
+
+def _cost(model: str, input_tokens: int, output_tokens: int, cache_write: int = 0, cache_read: int = 0) -> float:
     price = CONFIG["prices"].get(model, {"input": 0.0, "output": 0.0})
-    return (input_tokens * price["input"] + output_tokens * price["output"]) / 1_000_000
+    return ((input_tokens + CACHE_WRITE * cache_write + CACHE_READ * cache_read) * price["input"]
+            + output_tokens * price["output"]) / 1_000_000
 
 
 def _key(payload: dict) -> str:
@@ -79,9 +83,13 @@ def structured_call(*, model: str, prompt_version: str, system: str, user: str, 
 
     global _client
     _client = _client or anthropic.Anthropic()
-    in_tok = out_tok = 0
+    in_tok = out_tok = c_write = c_read = 0
     last_error: Exception | None = None
-    request = {"model": model, "max_tokens": max_tokens, "system": system,
+    # The system prompt is marked for prompt caching: identical across an eval run, so long prompts (few-shot
+    # examples) are paid in full once and at 10% after. Below the model's minimum cacheable length it is a no-op.
+    # Outputs and the local cache key don't change.
+    request = {"model": model, "max_tokens": max_tokens,
+               "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                "messages": [{"role": "user", "content": user}],
                "output_format": output_model, "output_config": {"effort": effort}}
     for _attempt in range(2):  # retry once on invalid output, then fail explicitly
@@ -95,6 +103,8 @@ def structured_call(*, model: str, prompt_version: str, system: str, user: str, 
         served_model = getattr(response, "model", model)
         in_tok += response.usage.input_tokens
         out_tok += response.usage.output_tokens
+        c_write += getattr(response.usage, "cache_creation_input_tokens", None) or 0
+        c_read += getattr(response.usage, "cache_read_input_tokens", None) or 0
         if response.stop_reason == "refusal":
             raise LLMError(f"refusal: {getattr(response, 'stop_details', None)}")
         if response.stop_reason == "max_tokens":
@@ -110,9 +120,9 @@ def structured_call(*, model: str, prompt_version: str, system: str, user: str, 
             continue
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"output": output.model_dump(), "input_tokens": in_tok, "output_tokens": out_tok,
-                                    "model": model, "served_model": served_model,
+                                    "cache_write_tokens": c_write, "cache_read_tokens": c_read, "model": model, "served_model": served_model,
                                     "prompt_version": prompt_version}, ensure_ascii=False),
                         encoding="utf-8")
         return CallResult(output, served_model, prompt_version, in_tok, out_tok,
-                          _cost(model, in_tok, out_tok), cached=False)
+                          _cost(model, in_tok, out_tok, c_write, c_read), cached=False)
     raise LLMError(f"invalid output after retry: {last_error}")

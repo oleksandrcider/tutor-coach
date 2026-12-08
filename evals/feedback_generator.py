@@ -245,6 +245,7 @@ def run(split: str = "dev", model: str | None = None, limit: int | None = None, 
         "predictions": rows,
     }
     tag = (f"{version.split('/')[1]}_{model}" + ("" if result["effort"] == "low" else f"_{result['effort']}")
+           + (f"_reader-{reader}" if (reader := model_for("feedback_verdict_reader")) != "claude-haiku-5-5" else "")
            + (f"_pilot{limit}" if limit else ""))
     result["path"] = str(save_result("feedback_generator", split, tag, result))
     return result

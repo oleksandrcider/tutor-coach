@@ -175,7 +175,8 @@ def run(split: str = "dev", n: int = 60, workers: int = 6, judge_model: str | No
                            for (k, kind, _), f, c in zip(injected, dirty_flag, dirty, strict=True)],
     }
     tag = f"calibration_{(reader_prompt or CONFIG['prompts']['feedback_verdict_reader']).split('/')[1]}-" \
-          f"{CONFIG['prompts']['feedback_faithfulness_judge'].split('/')[1]}_{judge_model or model_for('feedback_faithfulness_judge')}" + (f"_{judge_effort}" if judge_effort else "") + (f"_reader-{reader_effort}" if reader_effort else "")
+          f"{CONFIG['prompts']['feedback_faithfulness_judge'].split('/')[1]}_{judge_model or model_for('feedback_faithfulness_judge')}" + (f"_{judge_effort}" if judge_effort else "") + (f"_reader-{reader_effort}" if reader_effort else "") \
+          + (f"_reader-{rm}" if (rm := model_for("feedback_verdict_reader")) != "claude-haiku-5-5" else "")
     result["path"] = str(save_result("feedback_generator", split, tag, result))
     return result
 

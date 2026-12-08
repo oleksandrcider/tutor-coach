@@ -73,3 +73,33 @@ def test_reference_solution_sent_only_when_prompt_asks():
     assert "12 eggs in all" in rs.message(inp, with_reference=True)
     assert "<reference_solution>" not in rs.message(rs.Input(**DIALOGUE), with_reference=True)
     assert rs.uses_reference("You may also get a correct Reference solution.") and not rs.uses_reference("Rate it.")
+
+
+def test_per_dimension_mode_makes_one_call_per_dimension(monkeypatch):
+    systems = []
+
+    def fake(**kw):
+        systems.append(kw["system"])
+        d = next(d for d in REPLY_DIMENSIONS if f"dimension {d}," in kw["system"])
+        label = "No" if d == "Actionability" else "Yes"
+        return CallResult(kw["output_model"](rationale=f"why {d}", label=label), kw["model"], kw["prompt_version"],
+                          100, 20, 0.001, cached=False)
+
+    monkeypatch.setattr(rs, "structured_call", fake)
+    assert rs.per_dimension("reply_scorer/v14") and not rs.per_dimension("reply_scorer/v12")
+    out = rs.run(rs.Input(**DIALOGUE), model="m", prompt_version="reply_scorer/v14")
+    assert len(systems) == 4 and all("{labels}" not in s and "{dimension}" not in s for s in systems)
+    assert out.labels["Actionability"] == ReplyLabel("No") and out.labels["Mistake_Identification"] == ReplyLabel("Yes")
+    assert out.cost_usd == 0.004 and "why Mistake_Location" in out.rationale
+
+
+def test_per_dimension_mode_one_failure_is_an_explicit_error(monkeypatch):
+    def fake(**kw):
+        if "dimension Mistake_Location," in kw["system"]:
+            raise LLMError("invalid output after retry")
+        return CallResult(kw["output_model"](rationale="r", label="Yes"), kw["model"], kw["prompt_version"], 1, 1, 0.0,
+                          cached=False)
+
+    monkeypatch.setattr(rs, "structured_call", fake)
+    out = rs.run(rs.Input(**DIALOGUE), model="m", prompt_version="reply_scorer/v14")
+    assert out.labels is None and "invalid output" in out.error

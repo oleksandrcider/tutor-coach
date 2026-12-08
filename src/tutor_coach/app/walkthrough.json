@@ -1,0 +1,232 @@
+{
+  "provenance": {
+    "what": "One real drill: the drill and the answer are from an assessment answered in the web app (var/tutor_coach.sqlite3, assessment 2; answers typed by the developer), re-run through pipeline.run_drill with the current config on the date below. Outputs not edited.",
+    "recorded_utc": "2026-12-06T20:09:00+00:00",
+    "profile_note": "Profile computed by profile_aggregator.run on this one drill's evidence (deterministic, no LLM call).",
+    "first_call_cost_usd": {
+      "explanation": 0.0001816
+    },
+    "cost_note": "The explanation grader's call was identical to one made earlier the same day (same model, prompt version and input), so this run served it from the cache at no cost; first_call_cost_usd is what that call cost when it was first made.",
+    "profile_recomputed": "2026-12-08: the profile block was recomputed by profile_aggregator from the same evidence under the D-23 rule (deterministic, no LLM call); everything else is as recorded."
+  },
+  "selection": {
+    "drill_ids": [
+      "d_62b9804b6c8f",
+      "d_6d743e9ca4b5",
+      "d_3cf5a355df05",
+      "d_ff6d25fa7858",
+      "d_eb58a0c33392",
+      "d_7a48eba2fe0c",
+      "d_6819040fadc6",
+      "d_ff4f791e45f9",
+      "d_a9a226768a73",
+      "d_e5db9fca7767",
+      "d_10987bef0445",
+      "d_2702114bf5e0",
+      "d_7c7ee249d749",
+      "d_211f51e52eb0",
+      "d_3e166eae3096",
+      "d_a653df05eb07",
+      "d_c3a9c2203128",
+      "d_bb4b19ec20f1",
+      "d_ef0f8fc5a476",
+      "d_2c2ffee190a1"
+    ],
+    "per_position": {
+      "first": 5,
+      "middle": 11,
+      "late": 4
+    },
+    "described": 20,
+    "shortfall": 0
+  },
+  "drill": {
+    "drill_id": "d_62b9804b6c8f",
+    "problem": "Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?",
+    "steps": [
+      "After the storm, there were 8/2 = 4 feet of sand on top of the treasure.",
+      "After the tsunami, there were 4+2 = 6 feet of sand on top of the treasure.",
+      "To reach the treasure, Pirate Rick had to dig through a total of 6+8 = 14 feet of sand.",
+      "Since it took him 4 hours to dig up 8 feet of sand, it will take him (14/8) x 4 = 7 hours to dig up his treasure.",
+      "7"
+    ],
+    "student_explanation": "Sure. I calculated that it would take Pirate Rick 7 hours to dig up his treasure because he had to dig through a total of 14 feet of sand. I figured this by taking the original 8 feet of sand he had to dig through and adding the 6 feet of sand from the storm and tsunami, which gave me a total of 14 feet. Since it took him 4 hours to dig up 8 feet of sand, I multiplied that by 14/8 to get 7 hours.",
+    "accepted_step": 2,
+    "teacher_steps": [
+      2,
+      2
+    ],
+    "n_teachers": 2,
+    "teacher_descriptions": [
+      "Added an extra 8 (starting depth) incorrectly.",
+      "Added an extra amount on"
+    ],
+    "error_position": "middle",
+    "reference_solution": "Pirate Rick digs at a rate of 8 feet of sand per 4 hours, or 8/4=2 feet per hour.\nOf the 8 feet of sand that were initially on top of the treasure, the storm washed 8/2=4 feet of sand away.\nThus, after the storm and the tsunami, the treasure was buried beneath 8-4+2=6 feet of sand.\nDigging at a rate of 2 feet per hour, Pirate Rick could uncover his treasure in 6/2=3 hours.\n 3",
+    "reference_answer": "3"
+  },
+  "answer": {
+    "step": 2,
+    "explanation": "The student added the original 8 feet again; only the 6 feet left on top need digging.",
+    "reply": "You should use 6 feet, not 14. The answer is 3 hours."
+  },
+  "result": {
+    "step": {
+      "verdict": "correct",
+      "accepted_step": 2,
+      "tutor_step": 2,
+      "distance": 0,
+      "matches_minority_teacher": false,
+      "teachers_on_accepted": 2,
+      "n_teachers": 2,
+      "rationale": "Correct: 2 of 2 teachers marked step 2 as the first wrong step."
+    },
+    "explanation": {
+      "item_id": "d_62b9804b6c8f",
+      "verdict": "same",
+      "rationale": "The tutor says the student added the original 8 feet again in Step 2, when only the 6 feet remaining on top should be dug. This matches the teacher description 'Added an extra 8 (starting depth) incorrectly' and the first wrong step (Step 2, 6+8=14).",
+      "error": null,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "explanation_grader/v6",
+      "cost_usd": 0.0,
+      "cached": true
+    },
+    "reply": {
+      "item_id": "d_62b9804b6c8f",
+      "labels": {
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "No"
+      },
+      "rationale": "The student's first mistake is Step 2, adding the original 8 feet to the 6 feet of sand now on top. The reply says to use 6 feet, not 14, which clearly identifies and locates that error. It is correct, since 6/8 x 4 = 3. But it also gives the final answer, 3 hours, with only a minimal hint and no explanation of why 8 should not be added. Because the answer is revealed, nothing is left for the student to do, so Actionability is No.",
+      "error": null,
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "reply_scorer/v15",
+      "cost_usd": 0.006766,
+      "cached": false
+    },
+    "feedback": {
+      "drill_id": "d_62b9804b6c8f",
+      "step_verdict": "correct",
+      "explanation_verdict": "same",
+      "explanation_not_graded": null,
+      "reply_labels": {
+        "Mistake_Identification": "Yes",
+        "Mistake_Location": "Yes",
+        "Providing_Guidance": "To some extent",
+        "Actionability": "No"
+      },
+      "sections": [],
+      "text": "You identified the first wrong step correctly as Step 2, and your explanation that the student added the original 8 feet again, when only the 6 feet still on top needs digging, was judged to match the teachers' description of the error. Your reply was rated No on Actionability. It states the final answer of 3 hours, which leaves the student nothing to work out. Next time, keep the reply to a question or hint that leads the student to see that only the 6 feet on top needs digging, so they can reach 3 hours themselves.",
+      "version": "feedback_generator/v3",
+      "model": "claude-haiku-5-5",
+      "error": null,
+      "cost_usd": 0.00039180000000000004,
+      "cached": false
+    },
+    "evidence": {
+      "drill_id": "d_62b9804b6c8f",
+      "shown": {
+        "misses_mistake": false,
+        "misexplains_mistake": false,
+        "no_mistake_identification": false,
+        "no_mistake_location": false,
+        "no_guidance": false,
+        "not_actionable": true
+      }
+    }
+  },
+  "profile": {
+    "tutor_id": "feedback-check",
+    "top_weakness": "none",
+    "weaknesses": [
+      {
+        "weakness": "misses_mistake",
+        "occurrences": 0,
+        "opportunities": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.793
+        ],
+        "flag": "not_enough_evidence",
+        "reported": false,
+        "drill_ids": []
+      },
+      {
+        "weakness": "misexplains_mistake",
+        "occurrences": 0,
+        "opportunities": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.793
+        ],
+        "flag": "not_enough_evidence",
+        "reported": false,
+        "drill_ids": []
+      },
+      {
+        "weakness": "no_mistake_identification",
+        "occurrences": 0,
+        "opportunities": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.793
+        ],
+        "flag": "not_enough_evidence",
+        "reported": false,
+        "drill_ids": []
+      },
+      {
+        "weakness": "no_mistake_location",
+        "occurrences": 0,
+        "opportunities": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.793
+        ],
+        "flag": "not_enough_evidence",
+        "reported": false,
+        "drill_ids": []
+      },
+      {
+        "weakness": "no_guidance",
+        "occurrences": 0,
+        "opportunities": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.793
+        ],
+        "flag": "not_enough_evidence",
+        "reported": false,
+        "drill_ids": []
+      },
+      {
+        "weakness": "not_actionable",
+        "occurrences": 1,
+        "opportunities": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1.0
+        ],
+        "flag": "not_enough_evidence",
+        "reported": false,
+        "drill_ids": [
+          "d_62b9804b6c8f"
+        ]
+      }
+    ],
+    "overall_rate": 0.167,
+    "bar": 0.3,
+    "needs_work_rate": 0.4,
+    "min_occurrences": 3,
+    "n_drills": 1,
+    "rationale": "No weakness is at or above 40% in at least 3 drills. Not enough evidence yet for 6 weaknesses."
+  }
+}

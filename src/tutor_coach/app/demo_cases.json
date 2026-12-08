@@ -1,0 +1,59 @@
+{
+  "rehearsed": "2026-12-06",
+  "tutor": "Olena Kovalenko",
+  "length": "Short run · 5 drills",
+  "command": "TUTOR_COACH_DB=var/demo.sqlite3 uv run tutor-coach-app",
+  "note": "Rehearsed through the real pipeline (reply scorer v15); the profile was replayed under the D-21 rule and not replayed under D-23 (needs work from a 40% rate in at least 3 drills); from the recorded counts it is unchanged. Source: docs/06_deployment/demo_script.md.",
+  "cases": [
+    {
+      "n": 1,
+      "drill_id": "d_d5a38fbd9bb6",
+      "title": "Austin and Jake",
+      "does": "Right step, clear explanation, reply that works out the answer.",
+      "system": "Step and explanation accepted. Reply rated No on actionability: nothing is left for the student to do.",
+      "step": 1,
+      "explanation": "Austin takes the elevator, so the 270 steps are Jake's, not Austin's.",
+      "reply": "Austin is in the elevator, not on the stairs. Jake needs 270 / 3 = 90 seconds and the elevator takes 60, so the answer is 30 seconds."
+    },
+    {
+      "n": 2,
+      "drill_id": "d_a23fd2febcfa",
+      "title": "David's course",
+      "does": "Right step, explained in different words from the teachers.",
+      "system": "Explanation accepted: it is graded on meaning, so a valid alternative is not penalised.",
+      "step": 1,
+      "explanation": "The classes are not all the same length: two are 3 hours and one is 4, so a week of classes is 10 hours, not 21.",
+      "reply": "Step 1 is wrong: the classes are 3 + 3 + 4 = 10 hours a week, so with homework it is 14 hours a week and 336 hours in total."
+    },
+    {
+      "n": 3,
+      "drill_id": "d_62b9804b6c8f",
+      "title": "Pirate Rick",
+      "does": "Marks the step where the wrong number shows up, one step too late.",
+      "system": "Step wrong; the teachers' step is shown; the explanation is not graded, and the feedback says why.",
+      "step": 3,
+      "explanation": "He divided 14 by 8 when he should have used 6 feet.",
+      "reply": "You only need to dig 6 feet, so it takes 3 hours."
+    },
+    {
+      "n": 4,
+      "drill_id": "d_c3a9c2203128",
+      "title": "Olga's stripes",
+      "does": "Right step, vague explanation: “The student got confused at the end.”",
+      "system": "Accepted, because one teacher's own note is just as vague. A measured limit of the grader, shown on purpose.",
+      "step": 3,
+      "explanation": "The student got confused at the end.",
+      "reply": "The total is 22, not 66."
+    },
+    {
+      "n": 5,
+      "drill_id": "d_19581e20e619",
+      "title": "John's push-ups",
+      "does": "Right step, reply that only states the answer.",
+      "system": "Reply rated No on all four dimensions. The profile flags “not actionable” as needs work (5 of 5 drills).",
+      "step": 0,
+      "explanation": "The student should work in weeks, not days: 45 reps at 5 a week.",
+      "reply": "It is 45 / 5 = 9 weeks."
+    }
+  ]
+}

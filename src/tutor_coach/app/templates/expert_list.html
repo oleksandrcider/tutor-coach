@@ -38,4 +38,30 @@
   <p class="muted">A tutor appears here as soon as they start an assessment on the <a href="/">Assessment</a> page. Their profile is built when they finish the last drill.</p>
 </div>
 {% endif %}
+{% if test_profiles %}
+<section class="section">
+  <h2 class="h2">Test-set profiles</h2>
+  <p class="muted" style="margin-bottom: 12px">Not tutors who used the app: MRBench's {{ test_profiles | map(attribute="tutor") | unique | list | length }} repliers (one human expert, seven language models) standing in for tutors, {{ test_profiles | length }} assessments of 20 real replies each. The profile is built from the reply scorer's ratings, with the current rule. These are the profiles behind the test result on the Presentation page.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Replier</th><th>Set</th><th>Top weakness</th><th>Needs work</th><th>Same flags as from human labels</th><th><span class="visually-hidden">Open</span></th></tr></thead>
+    <tbody>
+    {% for p in test_profiles %}
+      {% set s = flags(p.system) %}{% set h = flags(p.human) %}
+      {% set ns = namespace(same=0, work=[]) %}
+      {% for w in REPLY %}{% if s[w] == h[w] %}{% set ns.same = ns.same + 1 %}{% endif %}{% if s[w] == 'needs_work' %}{% set ns.work = ns.work + [weakness(w).name] %}{% endif %}{% endfor %}
+      <tr>
+        <td><b>{{ p.tutor }}</b></td>
+        <td>{{ p.set }}</td>
+        <td>{% if p.system.top_weakness != NO_WEAKNESS %}<b>{{ weakness(p.system.top_weakness).name }}</b>{% else %}<span class="muted">None stands out</span>{% endif %}</td>
+        <td>{% if ns.work %}{{ ns.work | join(", ") }}{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td>{{ ns.same }} of {{ REPLY | length }}</td>
+        <td class="num" style="white-space: nowrap"><a href="/expert/test/{{ p.id }}">Open profile</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

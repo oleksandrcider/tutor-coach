@@ -18,6 +18,7 @@ NoteReview = StrEnum("NoteReview", {v: v for v in TAXONOMY["teacher_note_review"
 LabelReview = StrEnum("LabelReview", {v: v for v in TAXONOMY["reply_label_review"]})
 ReplyLabel = StrEnum("ReplyLabel", {v.replace(" ", "_"): v for v in TAXONOMY["reply_quality"]["labels"]})
 ClaimSupport = StrEnum("ClaimSupport", {v: v for v in TAXONOMY["claim_support"]})
+ProfileFlag = StrEnum("ProfileFlag", {v: v for v in TAXONOMY["profile_flag"]})
 READ_NOT_GRADED: str = TAXONOMY["feedback_reading"]["not_graded"]
 READ_UNCLEAR: str = TAXONOMY["feedback_reading"]["unclear"]
 REPLY_DIMENSIONS: list[str] = TAXONOMY["reply_quality"]["dimensions"]

@@ -1,0 +1,34 @@
+{
+  "component": "drill_selector",
+  "split": "dev",
+  "n_pool": 73,
+  "pool_positions": {
+    "middle": 40,
+    "late": 16,
+    "first": 17
+  },
+  "pool_described": 66,
+  "system": {
+    "assessments": 500,
+    "coverage_rate": 1.0,
+    "mean_described_share": 1.0,
+    "mean_max_position_deviation": 0.019,
+    "unused_drills": 7,
+    "use_min": 0,
+    "use_max": 184
+  },
+  "baseline_random": {
+    "assessments": 500,
+    "coverage_rate": 0.098,
+    "mean_described_share": 0.906,
+    "mean_max_position_deviation": 0.101,
+    "unused_drills": 0,
+    "use_min": 115,
+    "use_max": 163
+  },
+  "full_disjoint_assessments_per_tutor": 3,
+  "deterministic": true,
+  "coverage_rule": "every position >= 3 drills and every drill gradable (D-22)",
+  "model": null,
+  "prompt_version": null
+}

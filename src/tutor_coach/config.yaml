@@ -8,7 +8,7 @@ models:
   teacher_note_reviewer: claude-opus-5-5       # D-14: blind review of explanation-grader references; stronger than the grader
   reply_label_reviewer: claude-opus-5-5        # D-17: blind review of MRBench labels; never sees the scorer's output
   feedback_generator: claude-haiku-5-5        # D-18 starting point (cheapest); comparison on dev pending (phase 4.1)
-  feedback_verdict_reader: claude-haiku-5-5   # DM-5 judge: recovers the verdicts from the feedback text alone
+  feedback_verdict_reader: claude-sonnet-5-5   # DM-5 judge: recovers the verdicts from the feedback text alone. Haiku until 2026-12-06: all 4 dev consistency misses were Haiku misreadings; Sonnet fixed 3 of 4
   feedback_faithfulness_judge: claude-haiku-5-5   # DM-5 judge: checks the text's claims against the sources
 
 # Selected prompt version per LLM component (iterations keep older versions in prompts/)
@@ -17,10 +17,10 @@ prompts:
   step_verifier: step_verifier/v1
   teacher_note_reviewer: teacher_note_review/v1
   reply_label_reviewer: reply_label_review/v2   # v1 "at least as defensible" set aside 81% of Sonnet disagreements; v2 "clearly more defensible"
-  reply_scorer: reply_scorer/v5               # v5 = v3 + judge location/guidance against the actual mistake (kept 2026-12-06 on 2-run means)
+  reply_scorer: reply_scorer/v15              # v15 = v12 + re-asking, probing or restarting after a wrong answer recognises the mistake (kept 2026-12-06: identification F1 0.83 -> 0.88, Expert identification rate 0.15 -> 0.04). v12 remind-only = actionability No; v11 carried-on correction; v10 misdirected hint; v9 narrowed answer rule
   feedback_generator: feedback_generator/v3   # shown to tutors since 2026-12-06 (user decision, D-18): dev verdict consistency 98.9% against a 100% target, faithfulness 0.972. template/v1 is the baseline
   feedback_generator_llm: feedback_generator/v3   # the LLM version the eval runs by default. v1 task only; v2 + assess only what the verdicts cover; v3 + only No is a reply failure; v4 + 'different' is a graded verdict (not kept)
-  feedback_verdict_reader: feedback_verdict_reader/v3   # v2 + reply dimensions are about the reply only; v3 + report, don't re-grade (calibration 2026-12-06)
+  feedback_verdict_reader: feedback_verdict_reader/v4   # v4 + partial / "To some extent" / improvement suggestion is not a failure (all 3 Sonnet-reader dev misses, 2026-12-06); v3 + report, don't re-grade; v2 + reply dimensions are about the reply only
   feedback_faithfulness_judge: feedback_faithfulness_judge/v1
 
 # Reasoning effort per LLM component (sent as output_config.effort; part of the cache key)
@@ -28,15 +28,18 @@ effort:
   reply_scorer: low
   explanation_grader: high   # 2026-12-06: v6 · high selected (low → high cut reviewed false penalty 10.6% → 4.5%, more lenient)
   feedback_generator: high            # 2026-12-06: v3 verdict consistency 96.6% at low, 98.9% at high (dev, n 380)
-  feedback_verdict_reader: high       # calibration 2026-12-06: with v3, 120 of 120 stated verdicts recovered
+  feedback_verdict_reader: high       # calibration 2026-12-06: v3 and v4 (Sonnet), 120 of 120 stated verdicts recovered
   feedback_faithfulness_judge: high   # calibration 2026-12-06: clean texts flagged 61.7% at low, 3.3% at high
 
-# Profile aggregator (DM-6): a weakness is reported when it occurs in >= min_occurrences drills and its rate
-# exceeds the tutor's overall error rate by more than margin ("clearly above", agreed rule, k = 3).
-# margin starts at 0 (simplest); it is measured and tuned on MRBench's repliers in S2 (DM-6), never on test.
+# Profile aggregator (DM-6): per weakness, the rate with a 95% Wilson interval. needs_work when the rate is at or
+# above needs_work_rate and it was shown in at least min_occurrences drills (D-23), fine when the whole interval is below the bar (D-21), not_enough_evidence otherwise.
+# D-21 replaced D-20's k = 5 / above-overall rule, whose top weakness flipped on sampling noise; D-23 replaced D-21's
+# needs_work test (whole interval above the bar), which needed 11 of 20 drills.
 profile:
-  min_occurrences: 3
-  margin: 0.20      # chosen on dev by DM-6 top-1 (evals/profile_aggregator.py, 2026-12-06)
+  bar: 0.30              # D-21 (user, 2026-12-06): "fine" needs the whole interval below this
+  needs_work_rate: 0.40  # D-23 (user, 2026-12-08): "needs work" from this rate up
+  min_occurrences: 3     # D-23: and shown in at least this many drills (a short run can't flag on 1 of 1 or 2 of 5)
+  z: 1.96              # 95% interval
 
 # USD per 1M tokens, for cost logging (Anthropic published rates, checked 2026-11-29)
 prices:

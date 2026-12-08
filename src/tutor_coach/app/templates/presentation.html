@@ -1,0 +1,677 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}Presentation · tutor-coach{% endblock %}
+
+{% macro mark(kind, label) -%}
+<span class="ev-mark {{ kind }}"><i></i>{{ label }}</span>
+{%- endmacro %}
+
+{% macro lab(label) -%}
+<b class="lab {{ 'no' if label == 'No' else ('some' if label != 'Yes' else 'yes') }}">{{ label }}</b>
+{%- endmacro %}
+
+{# the results of one component: statistical name, what it means here, score, target, verdict #}
+{% macro results(mt) %}
+<table class="res">
+  <thead><tr><th>Metric</th><th>Score</th><th>Target</th><th>Verdict</th></tr></thead>
+  <tbody>
+    {% for r in mt.rows %}
+    <tr>
+      <th scope="row">{{ r.stat }}<span>{{ r.means }}</span></th>
+      <td class="res-score">{% if r.parts %}<span class="res-parts">{% for name, value in r.parts %}<span><b>{{ value }}</b>{{ name }}</span>{% endfor %}</span>{% else %}<b>{{ r.score }}</b>{% endif %}</td>
+      <td class="res-target">{{ r.target }}</td>
+      <td>{{ mark(r.kind, r.label) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+
+
+{% block main %}
+<script>document.documentElement.classList.add("deck-on");</script>
+<div class="deck">
+<div class="stage">
+
+{# ---- business ------------------------------------------------------------------------------------------ #}
+<section class="slide" data-sec="Business" aria-label="The business problem">
+  <header><h2>Good maths tutors are scarce, and training a novice takes an expert's time.</h2></header>
+  <div class="cols c3 big">
+    <section class="col">
+      <h3>The problem</h3>
+      <p>Novices fail at three things: pinpointing where a student's solution goes wrong, explaining the mistake, and replying in a way that helps the student fix it.</p>
+    </section>
+    <section class="col">
+      <h3>What companies do today</h3>
+      <p>Experts run case-study sessions to find each newcomer's gaps. A company pays for that or does not hire novices.</p>
+    </section>
+    <section class="col">
+      <h3>The business goal</h3>
+      <p>Reduce the cost of training novice tutors by lowering the time experts spend on it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="slide" data-sec="Business" aria-label="The idea">
+  <header><h2>The idea: an assessment that does the expert's first pass.</h2></header>
+  <div class="cols c-32">
+    <ol class="seq">
+      <li><span class="num">1</span><p>A novice works through drills. Each drill is a word problem and a real student's worked solution with a mistake in it.</p></li>
+      <li><span class="num">2</span><p>For each drill the tutor picks the first wrong step, says what is wrong in it, and writes a reply to the student.</p></li>
+      <li><span class="num">3</span><p>Each answer is graded against what real teachers marked and wrote. The tutor reads feedback after every drill.</p></li>
+      <li><span class="num">4</span><p>The expert gets a profile: which weaknesses need work, with the tutor's own answers as evidence.</p></li>
+    </ol>
+    <section class="col">
+      <h3>It works if</h3>
+      <ul class="pts">
+        <li>The profile's flags agree with the flags from human labels in at least 80% of cases, and at most 20% of its “needs work” flags are false.</li>
+        <li>A valid alternative answer is not penalised.</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+{# ---- data ---------------------------------------------------------------------------------------------- #}
+{% if data.drill %}
+{% set d = data.drill %}
+<section class="slide" data-sec="Data" aria-label="StepVerify, one real example">
+  <header><h2>StepVerify: worked solutions by a simulated student, with the first wrong step marked by teachers.</h2></header>
+  <div class="cols c-32">
+    <div>
+      <p class="prob">{{ d.problem }}</p>
+      <ol class="sol" aria-label="The student's solution">
+        {% for s in d.steps[:-1] %}
+        <li class="{{ 'is-key' if loop.index0 == d.accepted_step }}"><span class="num">{{ loop.index0 }}</span><span>{{ s }}</span>{% if loop.index0 == d.accepted_step %}<b>{{ d.teacher_steps | length }} of {{ d.n_teachers }} teachers: first wrong step</b>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <section class="col">
+      <h3>What the teachers added</h3>
+      <dl class="kv">
+        <div><dt>First wrong step <span>the answer key for the tutor's pick</span></dt><dd class="sans">Step {{ d.accepted_step }}, marked by {{ d.teacher_steps | length }} teachers</dd></div>
+        <div><dt>What is wrong <span>the reference for the tutor's explanation</span></dt>{% for t in d.teacher_descriptions %}<dd>“{{ t }}”</dd>{% endfor %}</div>
+        <div><dt>Error category <span>kept, never graded: teachers agree 30% of the time</span></dt><dd class="sans">{{ d.teacher_categories[0] }}</dd></div>
+        <div><dt>A teacher's reply to the student</dt><dd>“{{ d.teacher_reply }}”</dd></div>
+      </dl>
+    </section>
+  </div>
+  <p class="foot">The student is a language model; the teachers are people. <b>160</b> drills kept: the ones where two or more teachers agree on the first wrong step.</p>
+</section>
+{% endif %}
+
+{% if data.mrbench %}
+{% set mb = data.mrbench %}
+<section class="slide" data-sec="Data" aria-label="MRBench, one real example">
+  <header><h2>MRBench: replies to a simulated student's mistake, each rated by a person on four dimensions.</h2></header>
+  <div class="cols c-12">
+    <div>
+      <p class="prob">{{ mb.problem.split("\n")[0] }}</p>
+      <ol class="sol plain" aria-label="The student's solution">
+        {% for s in mb.solution[1:-1] %}<li><span>{{ s | replace("Student: ", "") }}</span></li>{% endfor %}
+      </ol>
+      {% if mb.shares %}
+      <div class="skew">
+        <h3>The labels are mostly “Yes”</h3>
+        {% for d in mb.shares %}<div class="skew-row"><span>{{ d.name }}</span><span class="share tri"><i style="flex:{{ d.yes }}"></i><i class="some" style="flex:{{ d.some }}"></i><i class="bad" style="flex:{{ d.no }}"></i></span><b>{{ '%.0f' | format(d.no * 100) }}% No</b></div>{% endfor %}
+        <p class="small-note"><span class="key yes"></span>Yes <span class="key some"></span>To some extent <span class="key no"></span>No, over all {{ '{:,}'.format(mb.shares[0].n) }} replies</p>
+      </div>
+      {% endif %}
+    </div>
+    <div>
+    <table class="tbl replies">
+      <caption>3 of the {{ mb.n_replies }} replies to this student, with their human ratings</caption>
+      <thead><tr><th>From</th><th>Reply to the student</th>{% for dim in mb.dims %}<th class="dim">{{ dim }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for r in mb.replies %}
+        <tr><th scope="row">{{ r.tutor }}</th><td class="say">{{ r.text }}</td>{% for _, label in r.labels %}<td class="dim">{{ lab(label) }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <table class="tbl meanings">
+      <thead><tr><th>Dimension</th><th>What the rater asks</th><th>A “No” looks like</th></tr></thead>
+      <tbody>
+        {% for d in mb.meanings %}<tr><th scope="row">{{ d.name }}</th><td>{{ d.asks }}</td><td>{{ d.no }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <p class="foot"><b>224</b> dialogues, each answered by one expert and seven language models: <b>1,792</b> rated replies. Both datasets are split by problem: dev for tuning, test for the final results.</p>
+</section>
+{% endif %}
+
+{# ---- scope --------------------------------------------------------------------------------------------- #}
+<section class="slide" data-sec="Scope" aria-label="Scope">
+  <header><h2>What the system judges, and what it leaves out.</h2></header>
+  <div class="cols c2 big">
+    <section class="col">
+      <h3>In scope</h3>
+      <ul class="pts">
+        <li>Finding the first wrong step in a student's worked solution.</li>
+        <li>Saying what is wrong in it, graded on meaning against the teachers' descriptions.</li>
+        <li>The reply to the student, rated on four reply-quality dimensions.</li>
+        <li>Feedback after each drill, and a weakness profile with evidence for the expert.</li>
+      </ul>
+    </section>
+    <section class="col">
+      <h3>Left out, and why</h3>
+      <ul class="pts">
+        <li>Why the student made the mistake: teachers agree on the cause only 30% of the time.</li>
+        <li>The tutor's remediation strategy: the data has no reliable labels for it.</li>
+        <li>Hand labelling and real novices: dataset annotations stand in for the experts, MRBench's repliers for the tutors.</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+{% set mx = {} %}{% for mt in metrics %}{% set _ = mx.update({mt.name: mt}) %}{% endfor %}
+{% set cx = {} %}{% for c in components %}{% set _ = cx.update({c.name: c}) %}{% endfor %}
+{# each component: the data, any filter, the split, how it is measured, then metric, score, target, verdict #}
+{% macro basis(data, filter, split) %}
+<dl class="basis">
+  <div><dt>Data</dt><dd>{{ data }}</dd></div>
+  <div><dt>Filter</dt><dd>{{ filter }}</dd></div>
+  <div><dt>Split</dt><dd>{{ split }}</dd></div>
+</dl>
+{% endmacro %}
+{% macro outcome(mt) %}
+<div class="cols c-23 tight outcome">
+  <p class="why">{{ mt.why }}</p>
+  {{ results(mt) }}
+</div>
+{% endmacro %}
+{% set drills_split = "74 test drills. Tuning used the 73 dev drills only." %}
+{% set replies_split = "99 test dialogues. Tuning used the 106 dev dialogues only." %}
+
+
+{# ---- system -------------------------------------------------------------------------------------------- #}
+<section class="slide" data-sec="System" aria-label="How the system works">
+  <header><h2>{{ components | length }} components. {{ n_llm }} of them call a model.</h2>
+    <p class="sub">Counting and matching are plain code. A model is used only where meaning has to be judged.</p></header>
+  <figure class="flow">
+    <svg viewBox="0 0 1284 300" role="img" aria-labelledby="flow-t">
+      <title id="flow-t">Data flow: drills are picked for the tutor; the tutor's answers go to three graders; their verdicts go to the feedback writer; feedback returns to the tutor and feeds the profile, which the expert reads.</title>
+      <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l8 4-8 4z" fill="#16181d"/></marker></defs>
+      <g class="flow-e">
+        <path d="M151 164h37"/><path d="M366 164h56"/>
+        <path d="M564 164h56"/><path d="M564 152c30 0 28-80 58-80"/><path d="M564 176c30 0 28 80 58 80"/>
+        <path d="M812 164h56"/><path d="M812 72c30 0 28 80 58 80"/><path d="M812 256c30 0 28-80 58-80"/>
+        <path d="M1046 164h56"/><path d="M1189 192v38"/>
+        <path class="back" d="M958 136V10H494v124"/>
+      </g>
+      <g class="flow-l">
+        <text x="394" y="156" text-anchor="middle">drills</text>
+        <text x="556" y="214" text-anchor="end">answers</text>
+        <text x="880" y="214">verdicts</text>
+        <text x="726" y="28" text-anchor="middle">feedback after each drill</text>
+        <text x="1180" y="216" text-anchor="end">where to focus</text>
+      </g>
+      {% set box = {"drill_selector": (190, 136), "step_grader": (622, 44), "explanation_grader": (622, 136),
+                    "reply_scorer": (622, 228), "feedback_generator": (870, 136), "profile_aggregator": (1104, 136)} %}
+      {% set wide = {"step_grader": 190, "explanation_grader": 190, "reply_scorer": 190, "profile_aggregator": 170} %}
+      <g class="flow-b data"><rect x="1" y="136" width="150" height="56"/><text x="76" y="160" text-anchor="middle">Teacher-marked</text><text x="76" y="178" text-anchor="middle">student solutions</text></g>
+      <g class="flow-b who"><rect x="424" y="136" width="140" height="56"/><text x="494" y="169" text-anchor="middle">Novice tutor</text></g>
+      <g class="flow-b who"><rect x="1104" y="232" width="170" height="56"/><text x="1189" y="265" text-anchor="middle">Expert tutor</text></g>
+      {% for c in components if c.name in box %}
+      {% set x, y = box[c.name] %}
+      <g class="flow-b {{ 'llm' if c.llm else 'code' }}"><rect x="{{ x }}" y="{{ y }}" width="{{ wide.get(c.name, 176) }}" height="56"/>
+        <text class="n" x="{{ x + 12 }}" y="{{ y + 35 }}">{{ c.n }}</text><text x="{{ x + 36 }}" y="{{ y + 33 }}">{{ c.verb }}</text></g>
+      {% endfor %}
+    </svg>
+    <figcaption><span class="flow-key llm"></span>LLM call <span class="flow-key code"></span>plain code <span class="flow-key back"></span>back to the tutor. The explanation is graded only when the tutor picked the teachers' step.</figcaption>
+  </figure>
+</section>
+
+{% if walk %}
+{% set w = walk.drill %}
+<section class="slide" data-sec="System" aria-label="One real answer">
+  <header><h2>One real answer, followed through all six components.</h2>
+    <p class="sub">Run through the pipeline on {{ walk.provenance.recorded_utc[:10] }} and stored unedited.</p></header>
+  <div class="cols c-32">
+    <ol class="sol" aria-label="The student's solution">
+      {% for s in w.steps[:-1] %}
+      <li class="{{ 'is-key' if loop.index0 == w.accepted_step }}"><span class="num">{{ loop.index0 }}</span><span>{{ s }}</span>{% if loop.index0 == w.accepted_step %}<b>The teachers' step, and the tutor's pick</b>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    <section class="col">
+      <h3>The tutor's answer</h3>
+      <dl class="kv">
+        <div><dt>First wrong step</dt><dd class="sans">Step {{ walk.answer.step }}</dd></div>
+        <div><dt>What is wrong in it</dt><dd>{{ walk.answer.explanation }}</dd></div>
+        <div><dt>Reply to the student</dt><dd>{{ walk.answer.reply }}</dd></div>
+      </dl>
+    </section>
+  </div>
+</section>
+{% endif %}
+
+{% for c in components %}
+{% set x = io.get(c.name) %}
+<section class="slide" data-sec="Components" aria-label="{{ c.verb }}: data in and out">
+  <header><h2><span class="num">{{ c.n }}</span>{{ c.verb }}</h2>
+    <p class="sub">{{ c.purpose | replace(" (D-6)", "") }}.</p>
+    <p class="how-run">{% if c.llm %}<b class="spot">LLM call</b><span class="code">{{ c.model }}</span><span class="code">{{ c.prompt }}</span><span>effort {{ c.effort }} · {{ c.n_prompts }} prompt versions tried</span>{% else %}<b>Plain code</b><span>deterministic, no model call</span>{% endif %}<span class="code">{{ c.name }}</span></p></header>
+  {% if x %}
+  <div class="cols c2 io">
+    <section class="col"><h3>In</h3><pre class="js">{{ x.in }}</pre></section>
+    <section class="col"><h3>Out</h3><pre class="js">{{ x.out }}</pre></section>
+  </div>
+  {% else %}
+  <dl class="kv side"><div><dt>In</dt><dd class="sans">{{ c.input }}</dd></div><div><dt>Out</dt><dd class="sans">{{ c.output }}</dd></div></dl>
+  {% endif %}
+  {% if loop.last and walk %}<p class="foot">LLM cost of this drill: <b>${{ '%.4f' | format(walk.cost) }}</b>.</p>{% endif %}
+</section>
+{% if c.name == "drill_selector" %}
+{% set ds = mx.get("drill_selector") %}
+{% if ds %}{% set f = ds.facts %}
+<section class="slide" data-sec="Components" aria-label="Metrics for picking the drills">
+  <header><h2><span class="num">{{ cx.drill_selector.n }}</span>Picking the drills: a rule the code must hold, next to random picking.</h2></header>
+  {{ basis("The pool of test drills.", "None.", drills_split) }}
+  <div class="build b-sel">
+    <section>
+      <h3>1 · The pool, by where the mistake is</h3>
+      {% for pos, k in f.pool %}<div class="wrow"><span>{{ pos }} step{{ 's' if pos != 'first' }} <b>{{ k }}</b></span><div class="waffle">{% for _ in range(k) %}<i></i>{% endfor %}</div></div>{% endfor %}
+    </section>
+    <section>
+      <h3>2 · One assessment of 20, drawn by seed</h3>
+      {% for pos, k in f.picked %}<div class="wrow"><span>{{ pos }} <b>{{ k }}</b></span><div class="waffle">{% for _ in range(k) %}<i></i>{% endfor %}</div></div>{% endfor %}
+      <p class="small-note">{{ f.described }} have a teacher's note.</p>
+    </section>
+    <section>
+      <h3>3 · Does it count?</h3>
+      <p class="check">At least {{ f.minimum }} drills at every position</p>
+      <p class="check">All {{ f.size }} drills have an explanation that can be graded</p>
+    </section>
+    <section>
+      <h3>4 · Repeated {{ f.n }} times</h3>
+      <div class="waffle fine">{% for _ in range(f.n | int) %}<i></i>{% endfor %}</div>
+      <p class="small-note">The selector: <b>{{ f.n }}</b> of {{ f.n }} count.</p>
+      {% if f.random_ok %}<div class="waffle fine">{% for _ in range(f.random_ok) %}<i></i>{% endfor %}{% for _ in range(f.n | int - f.random_ok) %}<i class="bad"></i>{% endfor %}</div>
+      <p class="small-note">Picking 20 at random: <b>{{ f.random_ok }}</b> of {{ f.n }} count ({{ f.random_rate }}).</p>{% endif %}
+      <p class="small-note"><b>Coverage</b> = assessments that count ÷ all assessments</p>
+    </section>
+  </div>
+  {{ outcome(ds) }}
+</section>
+{% endif %}
+{% endif %}
+{% if c.name == "step_grader" %}
+{% set sg = mx.get("step_grader") %}
+{% if sg %}{% set f = sg.facts %}
+<section class="slide" data-sec="Components" aria-label="Metrics for grading the step">
+  <header><h2><span class="num">{{ cx.step_grader.n }}</span>Grading the step: how often real teachers agree with the key.</h2></header>
+  {{ basis("Every teacher's own pick of the first wrong step on the test drills: " ~ f.n ~ " picks.", "None.", drills_split) }}
+  <div class="build b-step">
+    {% if f.drill %}
+    <section>
+      <h3>1 · One drill, {{ f.drill.teacher_steps | length }} teachers</h3>
+      {% for st in f.drill.teacher_steps %}<span class="note {{ 'a' if st == f.drill.accepted_step else 'b' }}">Teacher {{ loop.index }} marked step {{ st }}</span>{% endfor %}
+      <p class="small-note">The key is <b>step {{ f.drill.accepted_step }}</b>, the step most teachers chose.</p>
+    </section>
+    <section>
+      <h3>2 · Each pick graded as if a tutor made it</h3>
+      {% for st in f.drill.teacher_steps %}<div class="pick"><span class="note {{ 'a' if st == f.drill.accepted_step else 'b' }}">step {{ st }}</span><span>against the key, step {{ f.drill.accepted_step }}</span><b class="lab {{ 'yes' if st == f.drill.accepted_step else 'no' }}">{{ 'correct' if st == f.drill.accepted_step else 'wrong' }}</b></div>{% endfor %}
+    </section>
+    {% endif %}
+    {% if f.total %}
+    <section>
+      <h3>3 · All {{ f.total }} teacher picks</h3>
+      <div class="waffle">{% for _ in range(f.total - f.wrong) %}<i></i>{% endfor %}{% for _ in range(f.wrong) %}<i class="bad"></i>{% endfor %}</div>
+      <p class="small-note"><b>{{ f.total - f.wrong }}</b> of {{ f.total }} marked correct. All {{ f.wrong }} others are one step away from the key. <b>Agreement</b> = picks marked correct ÷ all picks</p>
+      <p class="small-note">The figure is on the high side: each teacher's own pick helped set the key, and drills where teachers did not agree are not in the pool.</p>
+    </section>
+    {% endif %}
+  </div>
+  {{ outcome(sg) }}
+</section>
+{% endif %}
+{% endif %}
+{% if c.name == "explanation_grader" %}
+{% set eg = mx.get("explanation_grader") %}
+{% if eg %}{% set f = eg.facts %}
+<section class="slide" data-sec="Components" aria-label="Metrics for grading the explanation">
+  <header><h2><span class="num">{{ cx.explanation_grader.n }}</span>Grading the explanation: pairs built from teachers' notes.</h2></header>
+  {{ basis("No labelled tutor explanations exist. Teachers' notes stand in for them.",
+           "Notes that name no concrete error are removed by a second model: a vague note is rightly judged “different”.", drills_split) }}
+  <div class="build">
+    <section class="bd-src">
+      <h3>1 · Teachers' notes</h3>
+      <div class="drill a"><b>Drill A</b>{% if f.pair %}<span class="note a">{{ f.pair.same.note }}</span>{% for t in f.pair.same.refs %}<span class="note a">{{ t }}</span>{% endfor %}{% endif %}</div>
+      <div class="drill b"><b>Drill B</b>{% if f.pair %}<span class="note b">{{ f.pair.other.note }}</span>{% endif %}</div>
+    </section>
+    <section class="bd-pairs">
+      <h3>2 · Pairs built from them</h3>
+      <div class="pr">
+        <div><span class="role">as the tutor's explanation</span>{% if f.pair %}<span class="note a">{{ f.pair.same.note }}</span>{% endif %}</div>
+        <div><span class="role">graded against</span>{% if f.pair %}{% for t in f.pair.same.refs %}<span class="note a">{{ t }}</span>{% endfor %}{% endif %}</div>
+        <p>Two notes on <b>the same drill</b>. The answer must be <b>same</b>.</p>
+      </div>
+      <div class="pr">
+        <div><span class="role">as the tutor's explanation</span>{% if f.pair %}<span class="note b">{{ f.pair.other.note }}</span>{% endif %}</div>
+        <div><span class="role">graded against</span>{% if f.pair %}<span class="note a">{{ f.pair.other.refs[0] }}</span>{% if f.pair.other.refs | length > 1 %}<span class="note a more">+ {{ f.pair.other.refs | length - 1 }} more</span>{% endif %}{% endif %}</div>
+        <p>A note from <b>another drill</b>. The answer must be <b>different</b>.</p>
+      </div>
+    </section>
+    <section class="bd-keep">
+      <h3>3 · Filter</h3>
+      {% if f.built_same %}<p class="count"><b>{{ f.built_same }}</b> same pairs<br><b>{{ f.built_diff }}</b> different pairs</p>{% endif %}
+      <p class="sieve">Vague notes removed</p>
+      {% if f.same_ok is defined %}<p class="count"><b>{{ f.same_ok + f.same_bad }}</b> same pairs<br><b>{{ f.diff_ok + f.diff_bad }}</b> different pairs</p>{% endif %}
+    </section>
+    {% if f.same_ok is defined %}
+    <section class="bd-got">
+      <h3>4 · What the grader said</h3>
+      <div class="waffle" role="img" aria-label="{{ f.same_ok }} of {{ f.same_ok + f.same_bad }} same pairs judged same">{% for _ in range(f.same_ok) %}<i></i>{% endfor %}{% for _ in range(f.same_bad) %}<i class="bad"></i>{% endfor %}</div>
+      <p><b>{{ f.same_bad }}</b> of {{ f.same_ok + f.same_bad }} same pairs judged “different” <span class="calc">false positive rate</span></p>
+      <div class="waffle" role="img" aria-label="{{ f.diff_ok }} of {{ f.diff_ok + f.diff_bad }} different pairs judged different">{% for _ in range(f.diff_ok) %}<i></i>{% endfor %}{% for _ in range(f.diff_bad) %}<i class="bad"></i>{% endfor %}</div>
+      <p><b>{{ f.diff_ok }}</b> of {{ f.diff_ok + f.diff_bad }} different pairs judged “different” <span class="calc">recall</span></p>
+    </section>
+    {% endif %}
+  </div>
+  {{ outcome(eg) }}
+</section>
+{% endif %}
+{% endif %}
+{% if c.name == "reply_scorer" %}
+{% set rs = mx.get("reply_scorer") %}
+{% if rs %}{% set f = rs.facts %}{% set row = rs.rows[0] if rs.rows else none %}
+<section class="slide" data-sec="Components" aria-label="Metrics for rating the reply">
+  <header><h2><span class="num">{{ cx.reply_scorer.n }}</span>Rating the reply: the scorer's label against the human label.</h2></header>
+  {{ basis("MRBench: 8 replies per dialogue, each rated by a person.",
+           "Human labels a second model judged debatable are left out" ~ (": " ~ f.kept | join(" / ") ~ " of " ~ f.n ~ " kept." if f.kept else "."), replies_split) }}
+  <div class="build b-reply">
+    {% if f.dialogue %}
+    <section>
+      <h3>1 · One dialogue: {{ f.repliers }} replies, each labelled twice</h3>
+      <table class="lbl">
+        <tr><th></th><th colspan="4">A person's labels</th><td class="gap"></td><th colspan="4">The scorer's labels</th></tr>
+        <tr class="dimrow"><th>Reply by</th>{% for l in f.letters %}<td title="{{ f.dims[loop.index0] }}">{{ l }}</td>{% endfor %}<td class="gap"></td>{% for l in f.letters %}<td title="{{ f.dims[loop.index0] }}">{{ l }}</td>{% endfor %}</tr>
+        {% for r in f.dialogue %}
+        <tr><th>{{ r.replier }}</th>{% for c in r.human %}<td><i class="c{{ c }}">{{ "×" if c == "x" else c }}</i></td>{% endfor %}<td class="gap"></td>{% for c in r.scorer %}<td><i class="c{{ c }} s{{ " off" if c != r.human[loop.index0] }}">{{ "×" if c == "x" else c }}</i></td>{% endfor %}</tr>
+        {% endfor %}
+      </table>
+      <p class="small-note"><b>1</b> = rated “No”. <b>0</b> = “Yes” or “To some extent”. <b>×</b> = debatable label, left out.</p>
+      <p class="small-note"><b>{{ f.dialogues }}</b> test dialogues × <b>{{ f.repliers }}</b> repliers = <b>{{ f.n }}</b> replies.</p>
+    </section>
+    {% endif %}
+    {% if f.cm %}
+    <section>
+      <h3>2 · Count the pairs over all replies ({{ f.dims[0] }} shown)</h3>
+      <p class="small-note">{{ f.cm.n }} of {{ f.n }} replies have a kept label on this dimension.</p>
+      <table class="cm">
+        <tr><td></td><th>Person: 1</th><th>Person: 0</th></tr>
+        <tr><th>Scorer: 1</th><td class="hit"><b>{{ f.cm.tp }}</b></td><td><b>{{ f.cm.fp }}</b></td></tr>
+        <tr><th>Scorer: 0</th><td><b>{{ f.cm.fn }}</b></td><td class="rest">{{ f.cm.tn }}</td></tr>
+      </table>
+      <p class="small-note"><b>Precision</b> = {{ f.cm.tp }} ÷ ({{ f.cm.tp }} + {{ f.cm.fp }}) · <b>Recall</b> = {{ f.cm.tp }} ÷ ({{ f.cm.tp }} + {{ f.cm.fn }}) · <b>F1</b> is their harmonic mean</p>
+    </section>
+    {% endif %}
+    {% if row %}
+    <section>
+      <h3>3 · The same for every dimension</h3>
+      <table class="tbl prf">
+        <thead><tr><th>Dimension</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+        <tbody>
+          {% for name, value in row.parts %}
+          <tr><th scope="row">{{ name }}</th>{% set di = loop.index0 %}{% for kind, vals in (("precision", f.precision), ("recall", f.recall)) %}<td{% if f.weakest and f.weakest.kind == kind and f.weakest.i == di %} class="low"{% endif %}>{{ vals[di] if vals | length > di else "" }}</td>{% endfor %}<td class="res-score"><b>{{ value }}</b></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="verdict-line">Target: F1 {{ row.target }} {{ mark(row.kind, row.label) }}</p>
+    </section>
+    {% endif %}
+  </div>
+  <p class="why wide">{{ rs.why }}{% if f.weakest %} Weakest: {{ f.weakest.dim }} {{ f.weakest.kind }}, {{ f.weakest.value }}.{% endif %}</p>
+  {% if f.debatable %}
+  <div class="deb">
+    <h3>Human labels left out as debatable: {{ f.debatable | length }} examples</h3>
+    {% for d in f.debatable %}
+    <section>
+      <p class="say">“{{ d.reply }}”</p>
+      <p class="deb-lab">A person rated {{ d.dim }} {{ lab(d.label) }}</p>
+      <p class="small-note">{{ d.why }}</p>
+    </section>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+{% endif %}
+{% if c.name == "feedback_generator" %}
+{% set fg = mx.get("feedback_generator") %}
+{% if fg %}{% set f = fg.facts %}
+<section class="slide" data-sec="Components" aria-label="Metrics for writing the feedback">
+  <header><h2><span class="num">{{ cx.feedback_generator.n }}</span>Writing the feedback: two checks on a text a model wrote.</h2></header>
+  {{ basis("Feedback written for the test drills" ~ (": " ~ f.n ~ " texts." if f.n else ".") ~ " The tutor's step is varied per drill.", "None. No text includes a rated reply.", drills_split) }}
+  <div class="build b-fb">
+    <section class="span2">
+      <h3>1 · A feedback text</h3>
+      {% if walk %}<p class="note a say">{{ walk.result.feedback.text | truncate(210, False, " …") }}</p>{% endif %}
+    </section>
+    <section>
+      <h3>2a · A second model reads only the text</h3>
+      {% if walk %}<span class="note b">step: {{ walk.result.feedback.step_verdict }}</span><span class="note b">explanation: {{ walk.result.feedback.explanation_verdict }}</span><span class="note b">criticised: {{ walk.reply_no | join(", ") }}</span>{% endif %}
+    </section>
+    <section>
+      <h3>3a · All recovered verdicts equal the graders'?</h3>
+      {% if f.n %}<div class="waffle fine">{% for _ in range(f.ok | int) %}<i></i>{% endfor %}{% for _ in range(f.n | int - f.ok | int) %}<i class="bad"></i>{% endfor %}</div>
+      <p class="small-note"><b>{{ f.ok }}</b> of {{ f.n }} texts. <b>Accuracy</b> = texts fully recovered ÷ all texts</p>{% endif %}
+    </section>
+    <section>
+      <h3>2b · A judge splits the text into claims</h3>
+      <span class="note b">“You identified the first wrong step correctly as Step 2”</span>
+      <span class="note b">“It states the final answer of 3 hours”</span>
+      {% if f.claims %}<p class="small-note">{{ f.claims }} claims in all</p>{% endif %}
+    </section>
+    <section>
+      <h3>3b · Is each claim backed by what the writer was given?</h3>
+      {% if f.faithful %}<span class="share"><i style="flex:{{ f.faithful }}"></i><i class="bad" style="flex:{{ 1 - f.faithful | float }}"></i></span>
+      <p class="small-note"><b>Precision</b> = supported claims ÷ all claims</p>{% endif %}
+    </section>
+  </div>
+  {{ outcome(fg) }}
+</section>
+{% endif %}
+{% endif %}
+{% if c.name == "profile_aggregator" %}
+{% set pa = mx.get("profile_aggregator") %}
+{% if pa %}{% set f = pa.facts %}
+<section class="slide" data-sec="Components" aria-label="Metrics for building the profile">
+  <header><h2><span class="num">{{ cx.profile_aggregator.n }}</span>Building the profile: the same replies, profiled twice.</h2></header>
+  {{ basis("MRBench's 8 repliers stand in for tutors: one human expert, seven language models.",
+           "Debatable human labels are left out of both profiles.", replies_split) }}
+  <div class="build b-prof">
+    {% if f.build %}{% set bd = f.build %}
+    <section>
+      <h3>1 · {{ bd.tutors | length }} repliers × {{ bd.per }} sets</h3>
+      <table class="sets">
+        <tr><th></th>{% for k in range(bd.per) %}<td>set {{ k + 1 }}</td>{% endfor %}</tr>
+        {% for t in bd.tutors %}<tr><th>{{ t }}</th>{% for k in range(bd.per) %}<td><i class="{{ 'on' if t == bd.tutor and k == bd.at }}">{{ bd.size }}</i></td>{% endfor %}</tr>{% endfor %}
+      </table>
+      <p class="small-note">The {{ bd.dialogues }} test dialogues are cut into {{ bd.per }} sets of {{ bd.size }} ({{ bd.left }} left over). One replier's replies to one set are <b>one assessment</b>: {{ bd.tutors | length }} × {{ bd.per }} = <b>{{ f.n }}</b>.</p>
+    </section>
+    <section>
+      <h3>2 · One assessment, labelled twice ({{ bd.tutor }}, set {{ bd.at + 1 }})</h3>
+      <div class="prow head"><span></span><span></span><span>{{ bd.size }} replies</span><span>rated “No”</span><span>95% interval · lines at {{ bd.bar }}%, {{ bd.needs }}%</span><span>flag</span><span></span></div>
+      {% for r in bd.rows %}
+      <div class="prow{{ ' diff' if r.a.flag != r.b.flag }}">
+        <b class="dim">{{ r.name }}</b>
+        {% for key, x in (("A", r.a), ("B", r.b)) %}
+        <span class="ab">{{ key }}</span>
+        <span class="strip {{ key | lower }}">{% for c in x.cells %}<i class="c{{ c }}"></i>{% endfor %}</span>
+        <span class="cnt"><b>{{ x.k }}</b> of {{ x.n }}</span>
+        <span class="track {{ key | lower }}"><u style="left:{{ bd.bar }}%"></u><u style="left:{{ bd.needs }}%"></u><i style="left:{{ x.lo }}%;width:{{ (x.hi - x.lo) | round(1) }}%"></i><s style="left:{{ x.rate }}%"></s></span>
+        <span class="fl">{{ x.flag }}</span>
+        {% endfor %}
+        <span class="eq">{{ '≠' if r.a.flag != r.b.flag else '=' }}</span>
+      </div>
+      {% endfor %}
+      <p class="small-note"><b>A</b> = a person's labels. <b>B</b> = the scorer's labels. Filled = rated “No”; a dot = left out. “Needs work” = “No” rate of {{ bd.needs }}% or more, in at least {{ bd.least }} replies. “Fine” = whole interval below {{ bd.bar }}%.</p>
+    </section>
+    {% endif %}
+    {% if f.both %}
+    <section>
+      <h3>3 · “Needs work” in all {{ f.cells }} flags</h3>
+      <div class="waffle w18">{% for _ in range(f.both) %}<i></i>{% endfor %}{% for _ in range(f.system - f.both) %}<i class="bad"></i>{% endfor %}</div>
+      <p class="small-note">B flags <b>{{ f.system }}</b>. A confirms <b>{{ f.both }}</b>. <b>Precision</b></p>
+      <div class="waffle w18">{% for _ in range(f.both) %}<i></i>{% endfor %}{% for _ in range(f.human - f.both) %}<i class="bad"></i>{% endfor %}</div>
+      <p class="small-note">A flags <b>{{ f.human }}</b>. B finds <b>{{ f.both }}</b>. <b>Recall</b></p>
+      {% if f.opposite == 0 %}<p class="small-note">Never “needs work” in one and “fine” in the other.</p>{% endif %}
+    </section>
+    {% endif %}
+  </div>
+  {{ outcome(pa) }}
+  {% if f.accuracy %}<p class="also">All three flag values: <b>{{ f.equal }}</b> of {{ f.cells }} flags equal, accuracy <b>{{ f.accuracy.score }}</b> against a target of {{ f.accuracy.target }} {{ mark(f.accuracy.kind, f.accuracy.label) }}{% if f.baseline %} Always answering “not enough evidence” gives {{ f.baseline }}.{% endif %}</p>{% endif %}
+</section>
+{% endif %}
+{% endif %}
+{% endfor %}
+
+{# ---- prototype ----------------------------------------------------------------------------------------- #}
+<section class="slide" data-sec="Prototype" aria-label="The working prototype">
+  <header><h2>The prototype runs locally from one command.</h2></header>
+  <div class="cols c2">
+    <section class="col">
+      <h3>What is running</h3>
+      <pre class="cmd"><code>uv run tutor-coach-app</code></pre>
+      <dl class="kv side">
+        <div><dt>Interface</dt><dd class="sans">FastAPI, server-rendered: the tutor's assessment and the expert's review.</dd></div>
+        <div><dt>Storage</dt><dd class="sans">SQLite. An unfinished assessment resumes.</dd></div>
+        <div><dt>Tracing</dt><dd class="sans">One trace per drill: component, model, prompt version, tokens, cost.</dd></div>
+        <div><dt>Failure</dt><dd class="sans">Model output is validated; after one retry, grading fails openly and nothing is saved.</dd></div>
+      </dl>
+    </section>
+    {% if demo %}
+    <section class="col">
+      <h3>To repeat the demo</h3>
+      <pre class="cmd"><code>{{ demo.command }}</code></pre>
+      <ol class="seq sm">
+        <li><span class="num">1</span><p>Start on a fresh database with the command above.</p></li>
+        <li><span class="num">2</span><p>Enter the name <b>{{ demo.tutor }}</b>. The name decides which drills are picked.</p></li>
+        <li><span class="num">3</span><p>Choose <b>{{ demo.length }}</b> and type the five prepared answers.</p></li>
+      </ol>
+      <div class="actions">
+        <a class="btn" href="/">Open the live app {{ m.icon("arrow") }}</a>
+        <a href="/expert">Expert view</a>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</section>
+
+{% if demo %}
+<section class="slide" data-sec="Prototype" aria-label="Five prepared cases">
+  <header><h2>Five prepared answers, and what the system does with each.</h2></header>
+  <table class="tbl cases">
+    <thead><tr><th>Drill</th><th>The tutor does</th><th>The system answers</th></tr></thead>
+    <tbody>
+      {% for c in demo.cases %}<tr><th scope="row"><span class="num">{{ c.n }}</span>{{ c.title }}</th><td>{{ c.does }}</td><td>{{ c.system }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="slide" data-sec="Prototype" aria-label="The five answers, word for word">
+  <header><h2>The five answers, word for word.</h2>
+</header>
+  <table class="tbl answers">
+    <thead><tr><th>Drill</th><th>Step</th><th>What is wrong in it</th><th>Reply to the student</th></tr></thead>
+    <tbody>
+      {% for c in demo.cases %}<tr><th scope="row"><span class="num">{{ c.n }}</span>{{ c.title }}</th><td class="step">{{ c.step }}</td><td class="say">{{ c.explanation }}</td><td class="say">{{ c.reply }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{# ---- metrics: final test results only ------------------------------------------------------------------ #}
+
+<section class="slide" data-sec="Results" aria-label="All results">
+  <header><h2>Every component has its own metric, target and result.</h2></header>
+  <table class="tbl board">
+    <thead><tr><th>Component</th><th>Metric</th><th>Score</th><th>Target</th><th>Verdict</th></tr></thead>
+    {% for c in components if mx.get(c.name) and mx[c.name].rows %}
+    <tbody>
+      {% for r in mx[c.name].rows %}
+      <tr>
+        {% if loop.first %}<th scope="rowgroup" rowspan="{{ mx[c.name].rows | length }}"><span class="num">{{ c.n }}</span>{{ c.verb }}</th>{% endif %}
+        <td>{{ r.stat }}</td>
+        <td class="res-score">{% if r.parts %}<span class="res-parts">{% for name, value in r.parts %}<span><b>{{ value }}</b>{{ name }}</span>{% endfor %}</span>{% else %}<b>{{ r.score }}</b>{% endif %}</td>
+        <td class="res-target">{{ r.target }}</td>
+        <td>{{ mark(r.kind, r.label) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endfor %}
+  </table>
+</section>
+
+{# ---- AI coding assistant ------------------------------------------------------------------------------- #}
+<section class="slide" data-sec="AI assistant" aria-label="How the coding agent was set up">
+  <header><h2>The coding agent is steered by files in the repo, not by repeated prompting.</h2></header>
+  <div class="cols c2">
+    <section class="col">
+      <h3>What was expected of it from the start</h3>
+      <dl class="kv side">
+        <div><dt>Process</dt><dd class="sans">CRISP-DM in thin vertical slices, with a logged gate check before leaving a phase.</dd></div>
+        <div><dt>Iteration</dt><dd class="sans">Simplest version first. One change per version, kept only if the eval improves.</dd></div>
+        <div><dt>Done means</dt><dd class="sans">Tests pass, the eval was re-run, docs match the code, and the agent says what it did not verify.</dd></div>
+      </dl>
+    </section>
+    <section class="col">
+      <h3>How it is structured</h3>
+      <ol class="seq sm">
+        <li><span class="num">1</span><p><b>One instruction file.</b> <span class="code">AGENTS.md</span> holds the process, the hard rules and the definition of done.</p></li>
+        <li><span class="num">2</span><p><b>{{ agent.skills | length }} skills.</b> <span class="code">.claude/skills/</span> has one written procedure per recurring job.</p></li>
+        <li><span class="num">3</span><p><b>Records it must keep.</b> The phase log, every prompt version and every eval result.</p></li>
+      </ol>
+    </section>
+  </div>
+</section>
+
+<section class="slide" data-sec="AI assistant" aria-label="Hard rules and skills">
+  <header><h2>{{ agent.rules | length }} hard rules and {{ agent.skills | length }} skills.</h2></header>
+  <div class="cols c2">
+    <section class="col">
+      <h3>Hard rules <span class="code">AGENTS.md</span></h3>
+      <ul class="pts sm">{% for p in agent.setup[2].points %}<li>{{ p }}</li>{% endfor %}</ul>
+    </section>
+    <section class="col">
+      <h3>Skills <span class="code">.claude/skills/</span></h3>
+      <table class="tbl skills">
+        <tbody>{% for s in agent.skills %}<tr><td>{{ s.when }}</td><td><span class="code">{{ s.name }}</span></td></tr>{% endfor %}</tbody>
+      </table>
+    </section>
+  </div>
+</section>
+
+<section class="slide" data-sec="AI assistant" aria-label="Findings">
+  <header><h2>Findings: where the agent needed correcting.</h2></header>
+  <div class="finds">
+    <section class="col">
+      <h3>It tuned a setting that also changed the answer key</h3>
+      <p>The profile eval tuned a margin that also applied to the reference profiles and emptied them. The margin was removed and the measure became a flag per weakness.</p>
+    </section>
+    <section class="col">
+      <h3>Its first label review agreed with the scorer too easily</h3>
+      <p>It set aside 81% of the scorer's disagreements as debatable. A stricter rule replaced it.</p>
+    </section>
+    <section class="col">
+      <h3>A judge was wrong, not the component it judged</h3>
+      <p>4 dev feedbacks looked inconsistent with the graders. All 4 were the judge misreading the text; the judge was fixed.</p>
+    </section>
+    <section class="col">
+      <h3>Docs drifted from the code</h3>
+      <p>The instruction file named a UI framework that had been replaced. These slides now read their figures from the repo's files.</p>
+    </section>
+  </div>
+</section>
+
+</div>
+<footer class="rail" aria-label="Slides">
+  <ol class="rail-secs"></ol>
+  <span class="rail-count" aria-live="polite"></span>
+  <button type="button" class="rail-btn" data-go="-1" aria-label="Previous slide">{{ m.icon("back") }}</button>
+  <button type="button" class="rail-btn" data-go="1" aria-label="Next slide">{{ m.icon("arrow") }}</button>
+  <a class="rail-app" href="/">Open the app</a>
+</footer>
+</div>
+{% endblock %}

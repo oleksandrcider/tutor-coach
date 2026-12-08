@@ -72,3 +72,28 @@ def test_label_review_message_shows_gold_but_no_prediction():
     text = mod.message(item)
     assert "Look at step 2." in text and "<reference_solution>" in text and "Mistake_Location: Yes" in text
     assert "pred" not in text and "No" not in text
+
+
+def test_system_prompt_is_cached_and_cache_tokens_are_priced(monkeypatch):
+    from types import SimpleNamespace
+
+    from pydantic import BaseModel
+
+    from tutor_coach import llm
+
+    class Out(BaseModel):
+        x: int
+
+    sent = {}
+
+    def parse(**req):
+        sent.update(req)
+        usage = SimpleNamespace(input_tokens=100, output_tokens=10, cache_creation_input_tokens=0,
+                                cache_read_input_tokens=1000)
+        return SimpleNamespace(model="m", usage=usage, stop_reason="end_turn", parsed_output=Out(x=1))
+
+    monkeypatch.setattr(llm, "_client", SimpleNamespace(messages=SimpleNamespace(parse=parse)))
+    monkeypatch.setitem(llm.CONFIG["prices"], "m", {"input": 1.0, "output": 10.0})
+    res = llm.structured_call(model="m", prompt_version="p/v1", system="s", user="u", output_model=Out)
+    assert sent["system"] == [{"type": "text", "text": "s", "cache_control": {"type": "ephemeral"}}]
+    assert res.cost_usd == (100 + 0.1 * 1000 + 10 * 10) / 1_000_000

@@ -1,0 +1,20 @@
+{
+  "component": "feedback_generator",
+  "split": "test",
+  "version": "template/v1",
+  "explanation_grader_prompt": "explanation_grader/v6",
+  "n_feedbacks": 276,
+  "n_drills": 74,
+  "faithfulness": 1.0,
+  "n_claims": 1798,
+  "feedbacks_fully_faithful": 1.0,
+  "verdict_consistency": 1.0,
+  "cases_by_state": {
+    "correct/different": 84,
+    "correct/no_descriptions": 8,
+    "correct/same": 98,
+    "wrong/step_wrong": 86
+  },
+  "failures": [],
+  "example": "**Your step**\n\nRight step. You picked step 3; 2 of 2 teachers marked step 3 as the first wrong step.\n\n**Your explanation**\n\nYour explanation doesn't name the mistake the teachers describe, or doesn't name a specific mistake.\nYou wrote: \"The student is missing the part of the question that asks how many more and what that actually means.\"\nWhat the teachers wrote:\n- \"needed to add the 20 proir to dividing\"\n\n**Reference solution**\n\nIf Giselle had 20 doves that laid 3 eggs each, the total number of eggs in the birdhouse is 20*3 = 60 eggs.\nIf 3/4 of the eggs hatched into birds, their total number is 3/4*60 = 45\nIn the birdhouse, there are 20 initial doves + 45 new squabs = 65 birds\nAnswer: 65"
+}

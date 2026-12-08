@@ -9,7 +9,7 @@ Covers CRISP-DM tasks 1.2 *Assess situation* and 1.4 *Produce project plan*. Agr
 | Resource | Available |
 |---|---|
 | People | One developer (student), with an AI coding assistant (Claude Code) steered by `AGENTS.md` and the skills in `.claude/skills/` |
-| LLM | Anthropic API, small budget (target ≤ $35 for the whole project; raised from $30 on 2026-12-06, D-19) |
+| LLM | Anthropic API, small budget (target ≤ $100 for the whole project; raised from $30 to $35, $50, $80, then $100, on 2026-12-06, D-19) |
 | Compute | Laptop; no GPU needed (prompted models only, no fine-tuning) |
 | Data | StepVerify and MRBench (public research datasets) |
 | Experts | None available — expert judgement comes from dataset annotations (StepVerify teachers, MRBench annotators); no hand labelling (D-8) |
@@ -57,7 +57,7 @@ Prices from Anthropic's published API rates (checked 2026-11-29). Token counts a
 | Orchestration | Plain Python pipeline (no agent framework) | The flow is fixed and code-controlled (drill → grade step → grade explanation → score reply → feedback → profile); an agent loop adds cost and makes evaluation harder |
 | Model per component | Decided in phase 4.1 by comparing Haiku 5.5 / Sonnet 5.5 / Opus 5.5 on ~30 dev items per component, choosing the cheapest model that meets the target | Cost-benefit above: accuracy first, but eval budget is limited |
 | Tracing | Langfuse (Cloud, free tier), plus local JSON lines | Traces per drill with prompt version, model, tokens and cost; eval scores in the same UI; shown in the demo. `src/tutor_coach/tracing.py` exports to Langfuse when `LANGFUSE_PUBLIC_KEY`/`LANGFUSE_SECRET_KEY` are set, metadata only by default; local traces always work |
-| UI | Streamlit | Fastest way to build drill, feedback and expert profile pages in Python |
+| UI | FastAPI with server-rendered Jinja2 templates (planned as Streamlit; changed 2026-12-05) | Every request calls `tutor_coach.pipeline` in-process, forms work without a client framework, and FastAPI's TestClient covers the flow in pytest (`PRODUCT.md` → Stack) |
 | Storage | SQLite (tutor answers, verdicts, profiles); JSONL for datasets and gold sets | Zero setup, runs locally |
 | Metrics | scikit-learn (P/R/F1, Cohen's κ), bootstrap CIs in numpy | Standard, citable implementations |
 | Quality | pytest, ruff | Required by `AGENTS.md` "before saying done" |

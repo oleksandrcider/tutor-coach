@@ -35,7 +35,7 @@
   output: one label per dimension (Yes / To some extent / No) + rationale, or an explicit error
   model_call: true        # judging whether a reply identifies, locates and guides is about meaning, not keywords
   model: claude-sonnet-5-5
-  prompt_version: reply_scorer/v5
+  prompt_version: reply_scorer/v15
   effort: low
   tool_calls: []
   upstream: [drill_selector]
@@ -55,9 +55,9 @@
   downstream: []
   eval: evals/feedback_generator.py   # judges: evals/feedback_judges.py, calibration: evals/feedback_judges_calibration.py
 - name: profile_aggregator
-  purpose: turn one tutor's per-drill evidence into ranked weaknesses with the drills behind each, or "none"
-  input: per-drill evidence from feedback_generator output (diagnosis; reply weaknesses when the reply was scored) + k and margin from config
-  output: Profile (top weakness, per-weakness occurrences / opportunities / rate / drill ids, overall rate, rationale)
+  purpose: turn one tutor's per-drill evidence into a flag per weakness (needs work / fine / not enough evidence yet) with the drills behind it
+  input: per-drill evidence from feedback_generator output (diagnosis; reply weaknesses when the reply was scored) + bar, needs_work_rate, min_occurrences and z from config (D-21, D-23)
+  output: Profile (top weakness = highest-rate needs_work or none, per-weakness occurrences / opportunities / rate / 95% Wilson interval / flag / drill ids, overall rate, bar, needs_work_rate, min_occurrences, rationale)
   model_call: false       # counting and ranking; deterministic by AGENTS.md
   tool_calls: []
   upstream: [feedback_generator]

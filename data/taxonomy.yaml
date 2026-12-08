@@ -39,6 +39,11 @@ weaknesses:
     - not_actionable
   none: none
 
+profile_flag:               # per weakness (D-21, D-23)
+  - needs_work              # the rate is at or above the needs-work rate, in enough drills (D-23)
+  - fine                    # the rate's whole 95% interval is below the bar
+  - not_enough_evidence     # neither: more drills needed
+
 weakness_descriptions:      # one line per weakness, shown in the app's profile views (not used for grading)
   misses_mistake: Marks a step other than the one most teachers marked as the first wrong step.
   misexplains_mistake: Finds the right step but explains the mistake wrongly or too vaguely to name it.

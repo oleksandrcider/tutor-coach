@@ -21,7 +21,7 @@ The assessment does not grade *why* the student made the mistake (its cause) or 
 
 ## Success criteria
 
-- On real tutors' answers (MRBench's repliers, 20-reply assessments), the top weakness built from the system's grades matches the one built from human labels in at least 80% of cases
+- On real tutors' answers (MRBench's repliers, 20-reply assessments), the profile built from the system's grades gives each weakness the same flag (needs work / fine / not enough evidence yet) as the profile built from human labels in at least 80% of cases, and at most 20% of its *needs work* flags are false (D-21, 2026-12-06; *needs work* starts at a rate of 40%, D-23, 2026-12-08; replaces "the top weakness matches in at least 80% of cases")
 - The system does not penalize tutors for valid alternatives: an explanation is graded on what it says, not its wording, and a reply on its quality, not on matching one model answer. For the step, only the step most teachers chose counts (D-6)
 
 ## Data

@@ -1,8 +1,9 @@
 """Eval for drill_selector (DM-1). Deterministic: no LLM, no gold set; metrics over many seeded assessments.
 
 Metrics (component-eval references/metrics.md, drill selector):
-- coverage: share of assessments where every error position has >= 3 drills and >= 3 drills are
-  explanation-gradable, so each diagnosis weakness can occur >= k = 3 times (target 100%, DM-1)
+- coverage: share of assessments where every error position has >= 3 drills and every drill is
+  explanation-gradable (has a teacher description), so no drill is lost for the explanation weakness
+  (target 100%, DM-1; D-22 replaced ">= 3 gradable drills" with "all gradable")
 - position share vs pool share (max absolute difference), described share
 - exposure: how evenly drills are used across assessments (unused drills, max/min use)
 - repeat assessments: how many disjoint 20-drill assessments one tutor can take from the pool
@@ -19,7 +20,7 @@ from tutor_coach.components import drill_selector as ds
 from tutor_coach.taxonomy import ErrorPosition
 
 N_ASSESSMENTS = 500
-K = 3
+K = 3   # minimum drills per error position
 
 
 def summarise(assessments: list[list[dict]], pool: list[dict]) -> dict:
@@ -30,7 +31,7 @@ def summarise(assessments: list[list[dict]], pool: list[dict]) -> dict:
     for a in assessments:
         pos = Counter(d["error_position"] for d in a)
         gradable = sum(bool(d["teacher_descriptions"]) for d in a)
-        covered += all(pos[p] >= K for p in positions) and gradable >= K
+        covered += all(pos[p] >= K for p in positions) and gradable == len(a)
         dev.append(max(abs(pos[p] / len(a) - pool_share[p]) for p in positions))
         described.append(gradable / len(a))
         use.update(d["drill_id"] for d in a)
@@ -62,6 +63,7 @@ def run(split: str = "dev", **_) -> dict:
               "pool_described": sum(bool(d["teacher_descriptions"]) for d in pool),
               "system": summarise(system, pool), "baseline_random": summarise(baseline, pool),
               "full_disjoint_assessments_per_tutor": repeats, "deterministic": deterministic,
+              "coverage_rule": f"every position >= {K} drills and every drill gradable (D-22)",
               "model": None, "prompt_version": None}
     result["path"] = str(save_result("drill_selector", split, "det", result))
     return result

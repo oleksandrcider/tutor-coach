@@ -70,8 +70,8 @@ def test_reply_scored_in_drill_framing_and_feeds_feedback_and_profile(graded, mo
 
 def test_one_trace_per_assessment(graded):
     _, traces = graded
-    drills = [{**DRILL, "drill_id": f"d_{i}"} for i in range(3)]
-    answers = [pipeline.Answer(drill_id=f"d_{i}", step=1, explanation="e") for i in range(3)]
+    drills = [{**DRILL, "drill_id": f"d_{i}"} for i in range(5)]       # k = 5 (D-20): 5 drills to report one
+    answers = [pipeline.Answer(drill_id=f"d_{i}", step=1, explanation="e") for i in range(5)]
     _, profile = pipeline.run_assessment("t1", drills, answers)
     assert profile.top_weakness == "misexplains_mistake" and profile.top_weakness != NO_WEAKNESS
     rows = [json.loads(x) for f in traces.iterdir() for x in f.read_text().splitlines()]
@@ -79,7 +79,7 @@ def test_one_trace_per_assessment(graded):
     root = next(r for r in rows if r["component"] == "assessment")
     assert root["parent_id"] is None
     drill_spans = [r for r in rows if r["component"] == "drill"]
-    assert len(drill_spans) == 3 and all(r["parent_id"] == root["span_id"] for r in drill_spans)
+    assert len(drill_spans) == 5 and all(r["parent_id"] == root["span_id"] for r in drill_spans)
     graders = [r for r in rows if r["component"] == "explanation_grader"]
     assert {r["parent_id"] for r in graders} == {r["span_id"] for r in drill_spans}
 

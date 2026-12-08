@@ -174,7 +174,7 @@
 {% macro weakness_table(profile, show_ids=False) %}
 <div class="table-scroll">
 <table>
-  <thead><tr><th>Weakness</th><th class="num">Shown in</th><th style="width:34%">Rate <span class="visually-hidden">on a 0 to 100 percent scale; the black tick is the overall error rate</span></th><th>Status</th></tr></thead>
+  <thead><tr><th>Weakness</th><th class="num">Shown in</th><th style="width:34%">Rate <span class="visually-hidden">on a 0 to 100 percent scale; the shaded band is the 95% interval, the black ticks are the “fine” bar and the “needs work” rate</span></th><th>Status</th></tr></thead>
   <tbody>
   {% for w in profile.weaknesses %}
   {% set info = weakness(w.weakness) %}
@@ -185,18 +185,20 @@
         {% if w.rate is not none %}
         <div class="scale{{ ' rep' if w.reported }}" role="img" aria-label="{{ '%.0f' | format(w.rate * 100) }}%">
           <i style="width: {{ w.rate * 100 }}%"></i>
-          {% if profile.overall_rate is not none %}<em style="left: calc({{ profile.overall_rate * 100 }}% - 1px)"></em>{% endif %}
+          {% if w.ci95 %}<u style="left: {{ w.ci95[0] * 100 }}%; width: {{ (w.ci95[1] - w.ci95[0]) * 100 }}%"></u>{% endif %}
+          <em style="left: calc({{ (profile.bar or BAR) * 100 }}% - 1px)"></em>
+          <em style="left: calc({{ (profile.needs_work_rate or NEEDS_WORK_RATE) * 100 }}% - 1px)"></em>
         </div>
         <div class="scale-axis"><span>0%</span><b style="left: clamp(16px, {{ w.rate * 100 }}%, calc(100% - 24px))">{{ '%.0f' | format(w.rate * 100) }}%</b><span>100%</span></div>
         {% else %}<span class="small muted">No drill could show it</span>{% endif %}
       </td>
-      <td>{% if w.reported %}<span class="tag">Reported</span>{% else %}<span class="tag quiet">Below rule</span>{% endif %}</td>
+      <td>{% if w.flag %}<span class="tag{{ '' if w.flag == 'needs_work' else ' quiet' }}">{{ FLAG_TEXT[w.flag] }}</span>{% if w.ci95 %}<br><span class="small muted">{{ '%.0f' | format(w.ci95[0] * 100) }}–{{ '%.0f' | format(w.ci95[1] * 100) }}%</span>{% endif %}{% endif %}</td>
     </tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
-<p class="small muted" style="margin-top: 8px">Reported when shown in at least 3 drills at a rate above the overall error rate (black tick).
+<p class="small muted" style="margin-top: 8px">“Needs work” when the rate is {{ '%.0f' | format(NEEDS_WORK_RATE * 100) }}% or more (second black tick) and the weakness shows in at least {{ MIN_OCCURRENCES }} drills. “Fine” when the whole 95% interval of the rate (shaded) is below {{ '%.0f' | format(BAR * 100) }}% (first black tick). “Not enough evidence yet” otherwise: more drills would tell.
   A reply weakness is shown in a drill when the reply scorer rates that dimension “{{ WEAK_REPLY_LABEL }}”.</p>
 {% endmacro %}
 

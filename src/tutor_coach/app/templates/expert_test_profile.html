@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}{{ p.tutor }}, set {{ p.set }} · tutor-coach{% endblock %}
+{% block main %}
+<p class="small"><a href="/expert">{{ m.icon("back", 12) }} All tutors</a></p>
+<div class="page-head" style="margin-top: 12px">
+  <div><h1 class="title">{{ p.tutor }} <span class="muted" style="font-weight:400">· test set {{ p.set }}</span></h1>
+  <p class="muted">A test-set profile, not a tutor who used the app: {{ p.replies | length }} real replies by this MRBench replier, rated by the reply scorer. Only reply weaknesses apply; there is no step or explanation to grade.</p></div>
+</div>
+<div class="headline">
+  <div>
+    {% if profile.top_weakness == NO_WEAKNESS %}<h2 class="big none">No weakness stands out</h2>
+    {% else %}<h2 class="big"><span class="big-lead">Top weakness:</span> {{ weakness(profile.top_weakness).name }}</h2>{% endif %}
+    <p class="muted">{{ profile | rationale_text }}</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Replies</dt><dd>{{ profile.n_drills }}</dd></div>
+    <div><dt>Overall error rate</dt><dd>{{ '%.0f' | format((profile.overall_rate or 0) * 100) }}%</dd></div>
+  </dl>
+</div>
+<section class="section">
+  <h2 class="h2">Weaknesses</h2>
+  {{ m.weakness_table(profile, show_ids=True) }}
+  <p class="small muted">Here a drill is one reply. A rating is left out when a blind review judged the human label debatable, so some weaknesses count fewer than {{ profile.n_drills }} replies.</p>
+</section>
+<section class="section">
+  <h2 class="h2">Against the profile from human labels</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Weakness</th><th>From the scorer's ratings</th><th>From human labels</th><th></th></tr></thead>
+    <tbody>
+    {% for w in REPLY %}
+      <tr><td><b>{{ weakness(w).name }}</b></td><td>{{ FLAG_TEXT[system[w]] if system[w] else '—' }}</td><td>{{ FLAG_TEXT[human[w]] if human[w] else '—' }}</td>
+      <td>{% if system[w] == human[w] %}<span class="muted">Same</span>{% else %}<b>Differs</b>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+<section class="section">
+  <h2 class="h2">The {{ p.replies | length }} replies</h2>
+  <p class="hint">Scorer / human rating per dimension. A dot marks a rating left out as debatable.</p>
+  <div class="table-scroll"><table class="ev">
+    <thead><tr><th>#</th><th style="min-width: 340px">Reply</th>{% for d in REPLY_DIMENSIONS %}<th>{{ d | replace("_", " ") | replace("Mistake ", "") | replace("Providing ", "") }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for id, r in p.replies.items() %}
+      <tr>
+        <td class="pos">{{ loop.index }}</td>
+        <td><details><summary><span class="quote">“{{ r.reply | truncate(170) }}”</span></summary><p class="small muted" style="white-space: pre-line; margin-top: 8px">{{ r.history }}</p><p class="small" style="white-space: pre-line; margin-top: 8px"><b>Reply:</b> {{ r.reply }}</p></details></td>
+        {% for d in REPLY_DIMENSIONS %}
+        <td class="small">{% if d in r.left_out %}<span class="muted" title="Left out: the human label was judged debatable">· {{ r.system[d] }} / {{ r.human[d] }}</span>{% else %}<b class="{{ 'm-wrong' if r.system[d] == WEAK_REPLY_LABEL else '' }}">{{ r.system[d] }}</b> / {{ r.human[d] }}{% endif %}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

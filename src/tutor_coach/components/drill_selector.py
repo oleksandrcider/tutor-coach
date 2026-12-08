@@ -2,8 +2,8 @@
 
 Rules (docs/01_business_understanding/03_data_mining_goals.md, DM-1 and D-3):
 - size n (default 20, D-3), no drill twice, drills the tutor has already seen are excluded;
-- drills with a teacher description come first, so every drill can grade the explanation (the
-  misexplains_mistake weakness needs >= k = 3 gradable drills); undescribed drills only fill a shortfall;
+- drills with a teacher description come first, so every drill can grade the explanation (DM-1 coverage
+  asks for all of them, D-22); undescribed drills only fill a shortfall;
 - error positions (first / middle / late) follow the pool's shares, with at least `min_per_position` each when
   the pool allows, so a tutor who misses late mistakes can show it;
 - the order is shuffled so positions don't come in blocks. Same seed -> same assessment.

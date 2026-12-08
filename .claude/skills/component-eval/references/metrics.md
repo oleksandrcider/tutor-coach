@@ -3,7 +3,7 @@
 Pick per component; adjust if the component design changes.
 
 ## Drill selector (deterministic)
-- **Coverage**: every weakness can be observed ≥ 3 times in a drill set; error positions (early / middle / late step) represented
+- **Coverage**: every error position (early / middle / late step) has ≥ 3 drills and every drill is explanation-gradable (D-22)
 - **Balance**: max/min ratio of error-position counts vs the target distribution
 - Why: a drill set where every error sits in the first step can't show a tutor who misses later mistakes
 

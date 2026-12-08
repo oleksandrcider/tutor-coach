@@ -7,20 +7,30 @@ The explanation grader's and the reply scorer's rationales are rendered on exper
 
 from __future__ import annotations
 
+import base64
 import os
 import re
+import secrets
 from collections import Counter
 from pathlib import Path
 
-from fastapi import FastAPI, Form, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from tutor_coach.components.feedback_generator import solution_lines
 from tutor_coach.components.profile_aggregator import REPLY_WEAKNESS_OF, WEAK_REPLY_LABEL
-from tutor_coach.taxonomy import DIAGNOSIS_WEAKNESSES, NO_WEAKNESS, REPLY_DIMENSIONS, REPLY_WEAKNESSES
+from tutor_coach.llm import CONFIG
+from tutor_coach.taxonomy import (
+    DIAGNOSIS_WEAKNESSES,
+    NO_WEAKNESS,
+    REPLY_DIMENSIONS,
+    REPLY_WEAKNESSES,
+    ProfileFlag,
+)
 
+from . import eval_profiles, presentation
 from .service import FULL_LENGTH, LENGTHS, Assessments, FlowError, weakness
 from .store import Store
 
@@ -70,11 +80,28 @@ def create_app(store: Store | None = None, pool: dict[str, dict] | None = None) 
                                  LENGTHS=LENGTHS, DIAGNOSIS=DIAGNOSIS_WEAKNESSES, REPLY=REPLY_WEAKNESSES,
                                  REPLY_DIMENSIONS=REPLY_DIMENSIONS, REPLY_WEAKNESS_OF=REPLY_WEAKNESS_OF,
                                  WEAK_REPLY_LABEL=WEAK_REPLY_LABEL.value,
+                                 BAR=CONFIG["profile"]["bar"], NEEDS_WORK_RATE=CONFIG["profile"]["needs_work_rate"],
+                                 MIN_OCCURRENCES=CONFIG["profile"]["min_occurrences"],
+                                 FLAG_TEXT=dict(zip(ProfileFlag, ["Needs work", "Fine", "Not enough evidence yet"], strict=True)),
                                  tutor_href=lambda aid: lambda pos: f"/a/{aid}/d/{pos}/feedback",
                                  expert_href=lambda aid: lambda pos: f"/expert/a/{aid}/d/{pos}")
     templates.env.filters.update(votes=lambda d: dict(Counter(d["teacher_steps"])), blocks=feedback_blocks,
                                  rationale_text=rationale_text, solution=solution_lines)
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+
+    password = os.getenv("TUTOR_COACH_PASSWORD")
+    if password:  # hosted deployments: one shared password (HTTP Basic, any user name) in front of every page
+        @app.middleware("http")
+        async def require_password(request: Request, call_next):
+            scheme, _, token = request.headers.get("authorization", "").partition(" ")
+            try:
+                given = base64.b64decode(token).decode("utf-8").partition(":")[2] if scheme.lower() == "basic" else ""
+            except ValueError:
+                given = ""
+            if not secrets.compare_digest(given.encode(), password.encode()):
+                return PlainTextResponse("Password required.", status_code=401,
+                                         headers={"WWW-Authenticate": 'Basic realm="tutor-coach", charset="UTF-8"'})
+            return await call_next(request)
 
     def page(request: Request, name: str, status_code: int = 200, **ctx) -> HTMLResponse:
         return templates.TemplateResponse(request, name, ctx, status_code=status_code)
@@ -164,7 +191,17 @@ def create_app(store: Store | None = None, pool: dict[str, dict] | None = None) 
     # ---- expert ------------------------------------------------------------------------------------------
     @app.get("/expert", response_class=HTMLResponse)
     def expert(request: Request):
-        return page(request, "expert_list.html", section="expert", rows=svc.overview())
+        return page(request, "expert_list.html", section="expert", rows=svc.overview(),
+                    test_profiles=list(eval_profiles.load().values()), flags=eval_profiles.flags)
+
+    @app.get("/expert/test/{pid}", response_class=HTMLResponse)
+    def expert_test_profile(request: Request, pid: str):
+        p = eval_profiles.load().get(pid)
+        if p is None:
+            raise HTTPException(status_code=404, detail="No such test profile")
+        shown = {**p["system"], "weaknesses": [w for w in p["system"]["weaknesses"] if w["opportunities"]]}
+        return page(request, "expert_test_profile.html", section="expert", p=p, profile=shown,
+                    system=eval_profiles.flags(p["system"]), human=eval_profiles.flags(p["human"]))
 
     @app.get("/expert/a/{aid}", response_class=HTMLResponse)
     def expert_profile(request: Request, aid: int):
@@ -179,6 +216,11 @@ def create_app(store: Store | None = None, pool: dict[str, dict] | None = None) 
         v = drill_view(a, pos)
         return page(request, "expert_drill.html", section="expert", **v)
 
+    # ---- presentation (course demo): the project on one page, read from the repo's own files ----------------
+    @app.get("/presentation", response_class=HTMLResponse)
+    def presentation_page(request: Request):
+        return page(request, "presentation.html", section="presentation", **presentation.context())
+
     @app.exception_handler(FlowError)
     def flow_error(request: Request, exc: FlowError):
         return page(request, "error.html", 404, section=None, error=str(exc))
@@ -188,5 +230,5 @@ def create_app(store: Store | None = None, pool: dict[str, dict] | None = None) 
 
 def main() -> None:
     import uvicorn
-    uvicorn.run("tutor_coach.app.web:create_app", factory=True, host="127.0.0.1",
+    uvicorn.run("tutor_coach.app.web:create_app", factory=True, host=os.getenv("HOST", "127.0.0.1"),
                 port=int(os.getenv("PORT", "8501")), reload=False)
