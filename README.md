@@ -49,11 +49,13 @@ Drills come from the dev split only. Answers are stored in `var/tutor_coach.sqli
 
 ## Deploy
 
-The app runs as one container (`Dockerfile`) with a volume at `/data` for tutor answers and the LLM cache. `fly.toml` deploys it to Fly.io: one machine that stops when idle.
+The app runs as one container (`Dockerfile`) with a volume at `/data` for tutor answers and the LLM cache. `fly.toml` deploys it to Fly.io: one machine that stops when idle. The `Deploy` GitHub Actions workflow runs the same deploy on every push to `main` or on demand; it needs the repository secret `FLY_API_TOKEN`.
 
 ```bash
 fly launch --copy-config --generate-name --no-deploy
 ```
+
+(Only for a new Fly app; `fly.toml` already names the existing one.)
 
 ```bash
 fly secrets set ANTHROPIC_API_KEY=<key> TUTOR_COACH_PASSWORD=<shared password>
